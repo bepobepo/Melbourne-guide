@@ -2,6 +2,7 @@ import {text} from './guide-copy.js';
 import { completeMp3 } from './mp3.js';
 import { getTrack, assetPath } from './voice-tracks.js';
 import { voiceEndpoint } from './voice-config.js';
+import { isAudioReady } from './audio-ready.js';
 
 const cacheName = 'melbourne-field-guide-audio-v1';
 let disposeCurrent;
@@ -162,7 +163,9 @@ export function mountVoice(container, { id, lang }) {
     resetSource();
     root.remove();
   };
-  if (!track) {
+  // Missing ElevenLabs files are skipped here so the map and text stay usable
+  // and the browser is not asked for a recording that was never generated.
+  if (!track || !isAudioReady(track)) {
     button.hidden = true;
     status.textContent = word('missing');
     return;

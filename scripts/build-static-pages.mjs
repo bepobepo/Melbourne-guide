@@ -104,7 +104,7 @@ function head({ language, kind, title, description, config, depth }) {
     header,main,footer{width:min(44rem,calc(100% - 32px));margin-inline:auto}
     header{padding:18px 0;border-bottom:1px solid #dcded1}
     .brand{font-family:${serifStack};font-size:1.35rem;text-decoration:none}
-    nav{display:flex;gap:14px}
+    nav{display:flex;flex-wrap:wrap;gap:8px 14px}
     nav a[aria-current="page"]{font-weight:700}
     main{padding:28px 0 12px}
     h1,h2,h3{font-family:${serifStack};font-weight:400;line-height:1.15;letter-spacing:-.03em}

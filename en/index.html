@@ -9,11 +9,33 @@
   <link rel="canonical" href="https://bepobepo.github.io/Melbourne-guide/en/">
   <link rel="alternate" hreflang="en" href="https://bepobepo.github.io/Melbourne-guide/en/">
   <link rel="alternate" hreflang="ru" href="https://bepobepo.github.io/Melbourne-guide/ru/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://bepobepo.github.io/Melbourne-guide/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bepobepo.github.io/Melbourne-guide/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://bepobepo.github.io/Melbourne-guide/ja/">
+  <link rel="alternate" hreflang="ko" href="https://bepobepo.github.io/Melbourne-guide/ko/">
+  <link rel="alternate" hreflang="vi" href="https://bepobepo.github.io/Melbourne-guide/vi/">
+  <link rel="alternate" hreflang="id" href="https://bepobepo.github.io/Melbourne-guide/id/">
+  <link rel="alternate" hreflang="hi" href="https://bepobepo.github.io/Melbourne-guide/hi/">
+  <link rel="alternate" hreflang="es" href="https://bepobepo.github.io/Melbourne-guide/es/">
+  <link rel="alternate" hreflang="fr" href="https://bepobepo.github.io/Melbourne-guide/fr/">
+  <link rel="alternate" hreflang="de" href="https://bepobepo.github.io/Melbourne-guide/de/">
+  <link rel="alternate" hreflang="it" href="https://bepobepo.github.io/Melbourne-guide/it/">
   <link rel="alternate" hreflang="x-default" href="https://bepobepo.github.io/Melbourne-guide/en/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Melbourne Field Guide">
   <meta property="og:locale" content="en_AU">
   <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:title" content="An audio guide to Melbourne, in English · Melbourne Field Guide">
   <meta property="og:description" content="A free self-guided map and audio walk through central Melbourne, made for my mum. Read the stops and listen on your phone. This does not book a person to guide you.">
   <meta property="og:url" content="https://bepobepo.github.io/Melbourne-guide/en/">
@@ -33,7 +55,7 @@
     @font-face{font-family:"DM Sans";src:url("../assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
     @font-face{font-family:"DM Serif Text";src:url("../assets/fonts/dm-serif-text-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
     *{box-sizing:border-box}
-    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif}
+    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif}
     a{color:inherit}
     a:focus-visible{outline:3px solid #aa5837;outline-offset:3px}
     .skip{position:absolute;left:12px;top:-40px;background:#fff;padding:8px 12px}
@@ -42,7 +64,7 @@
     header,main,footer{width:min(44rem,calc(100% - 32px));margin-inline:auto}
     header{padding:18px 0;border-bottom:1px solid #dcded1}
     .brand{font-family:'DM Serif Text', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-size:1.35rem;text-decoration:none}
-    nav{display:flex;gap:14px}
+    nav{display:flex;flex-wrap:wrap;gap:8px 14px}
     nav a[aria-current="page"]{font-weight:700}
     main{padding:28px 0 12px}
     h1,h2,h3{font-family:'DM Serif Text', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-weight:400;line-height:1.15;letter-spacing:-.03em}
@@ -66,7 +88,7 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <a class="brand" href="../?lang=en">Melbourne Field Guide</a>
-    <nav aria-label="Language"><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a></nav>
+    <nav aria-label="Language"><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../it/" hreflang="it" lang="it">Italiano</a></nav>
   </header>
   <main id="content">
     

@@ -76,3 +76,9 @@ await write('photo-credits.html', renderCredits(text, sections, JSON.parse(await
 
 const { generateStaticPages } = await import('./build-static-pages.mjs');
 await generateStaticPages(root, config);
+
+const { allTracks } = await import('../voice-tracks.js');
+const { readyIdsFromDirectory, audioReadyModule } = await import('./audio-ready.mjs');
+const { fileURLToPath } = await import('node:url');
+const readyIds = await readyIdsFromDirectory(fileURLToPath(new URL('audio/', root)), allTracks());
+await write('audio-ready.js', audioReadyModule(readyIds));

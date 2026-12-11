@@ -8,6 +8,13 @@ import { completeMp3 } from '../mp3.js';
 import { synthesize } from '../backend/inworld.js';
 import { synthesizeElevenLabs } from '../backend/elevenlabs.js';
 import { allTracks, assetPath } from '../voice-tracks.js';
+import { audioReadyModule, readyIdsFromDirectory } from './audio-ready.mjs';
+
+// Placeholder ElevenLabs voices are not recorded unless a key is present.
+export function tracksForRun(tracks, env = process.env) {
+  if (String(env.ELEVENLABS_API_KEY || '').trim()) return tracks;
+  return tracks.filter(track => track.provider !== 'elevenlabs');
+}
 
 async function inspectMp3(file) {
   const bytes = await readFile(file);
@@ -66,12 +73,19 @@ export async function generateAudio({ directory, apiKey, tracks = allTracks(), r
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
     const directory = resolve(process.argv[2] || 'audio');
+    const selected = tracksForRun(allTracks());
+    const skipped = allTracks().length - selected.length;
+    if (skipped) {
+      console.log('Skipped ' + skipped + ' ElevenLabs tracks. Set ELEVENLABS_API_KEY and replace the placeholder voice IDs in languages.js before recording them.');
+    }
     const result = await generateAudio({
       directory,
+      tracks: selected,
       apiKey: process.env.INWORLD_API_KEY,
       keyFor: track => track.provider === 'elevenlabs' ? process.env.ELEVENLABS_API_KEY : process.env.INWORLD_API_KEY,
       render: (track, key) => track.provider === 'elevenlabs' ? synthesizeElevenLabs(track, key) : synthesize(track, key),
     });
+    await writeFile(new URL('../audio-ready.js', import.meta.url), audioReadyModule(await readyIdsFromDirectory(directory, allTracks())));
     console.log('Recordings ready. Generated ' + result.generated + ', reused ' + result.reused + '.');
   } catch (error) {
     console.error((process.env.GITHUB_ACTIONS ? '::error::' : '') + error.message.replace(/[\r\n]/g, ' '));

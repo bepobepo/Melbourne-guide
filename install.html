@@ -10,12 +10,13 @@
     @font-face { font-family: "DM Sans"; src: url("./assets/fonts/dm-sans-latin-400-normal.woff2"); font-display: swap }
     @font-face { font-family: "DM Serif Text"; src: url("./assets/fonts/dm-serif-text-latin-400-normal.woff2"); font-display: swap }
     * { box-sizing: border-box }
-    body { margin: 0; background: #f7f5ed; color: #203f34; font: 1rem/1.55 'DM Sans', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif }
+    body { margin: 0; background: #f7f5ed; color: #203f34; font: 1rem/1.55 'DM Sans', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif }
     main { margin: auto; padding: 1.25rem clamp(1.1rem, 5vw, 3.4rem) 3rem; max-width: 46rem }
     header, nav, .brand { display: flex; align-items: center; gap: .75rem }
     header { flex-wrap: wrap; justify-content: space-between; border-bottom: 1px solid #c8c9b9; padding-bottom: 1rem }
     .brand { text-decoration: none; font: 1.3rem 'DM Serif Text', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif }
     img { border-radius: .4rem }
+    nav { flex-wrap: wrap; max-width: 100% }
     nav a { padding-block: .6rem }
     a { color: inherit; text-underline-offset: .2em }
     a:focus-visible { outline: 3px solid #ac552c; outline-offset: 3px }
@@ -34,7 +35,7 @@
   <main>
     <header>
       <a class="brand" href="./"><img src="./icons/icon-192.png" width="38" height="38" alt="">Melbourne Field Guide</a>
-      <nav aria-label="Language"><a href="#en" lang="en">English</a><a href="#ru" lang="ru">Русский</a></nav>
+      <nav aria-label="Language"><a href="#en" lang="en">English</a><a href="#ru" lang="ru">Русский</a><a href="#zh-hans" lang="zh-Hans">简体中文</a><a href="#zh-hant" lang="zh-Hant">繁體中文</a><a href="#ja" lang="ja">日本語</a><a href="#ko" lang="ko">한국어</a><a href="#vi" lang="vi">Tiếng Việt</a><a href="#id" lang="id">Bahasa Indonesia</a><a href="#hi" lang="hi">हिन्दी</a><a href="#es" lang="es">Español</a><a href="#fr" lang="fr">Français</a><a href="#de" lang="de">Deutsch</a><a href="#it" lang="it">Italiano</a></nav>
     </header>
     <section id="en" lang="en" aria-labelledby="en-title">
       <h1 class="lang-title" id="en-title">Install the guide</h1>
@@ -66,6 +67,182 @@
       <ol>
         <li>Откройте путеводитель в Chrome и нажмите <strong>⋮</strong>.</li>
         <li>Выберите <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>, затем нажмите <strong>«Установить»</strong> или <strong>«Добавить»</strong>.</li>
+      </ol>
+    </section>
+    <section id="zh-hans" lang="zh-Hans" aria-labelledby="zh-hans-title">
+      <h2 class="lang-title" id="zh-hans-title">安装指南</h2>
+      <p>走路之前先在联网时打开指南，让地图、照片和故事下载下来。若要把语音指南带去离线听，在已安装的应用里联网播放一次，并等到它保存在这台手机上。</p>
+      <a class="open" href="./?lang=zh-hans">打开指南 →</a>
+      <h3 class="platform">iPhone 或 iPad · Safari</h3>
+      <ol>
+        <li>用 Safari 打开指南。点 <strong>分享</strong>（带向上箭头的方块）。有些布局要先点 <strong>更多（…）</strong>。</li>
+        <li>向下滚动，点 <strong>添加到主屏幕</strong>。如果看到 <strong>作为网页应用打开</strong>，把它打开。</li>
+        <li>点 <strong>添加</strong>。从主屏幕上的有轨电车图标打开指南。</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>用 Chrome 打开指南。点 <strong>⋮</strong> 菜单。</li>
+        <li>点 <strong>安装应用</strong> 或 <strong>添加到主屏幕</strong>，然后确认 <strong>安装</strong> 或 <strong>添加</strong>。</li>
+      </ol>
+    </section>
+    <section id="zh-hant" lang="zh-Hant" aria-labelledby="zh-hant-title">
+      <h2 class="lang-title" id="zh-hant-title">安裝指南</h2>
+      <p>出門散步前，先在有網絡時打開指南，讓地圖、照片和故事下載下來。若要把語音指南帶去離線聽，在已安裝的應用程式裡連線播放一次，並等到它儲存在這支手機上。</p>
+      <a class="open" href="./?lang=zh-hant">打開指南 →</a>
+      <h3 class="platform">iPhone 或 iPad · Safari</h3>
+      <ol>
+        <li>用 Safari 打開指南。輕觸 <strong>分享</strong>（帶向上箭頭的方塊）。有些排版要先輕觸 <strong>更多（…）</strong>。</li>
+        <li>向下捲動，輕觸 <strong>加入主畫面</strong>。如果看到 <strong>以網頁 App 開啟</strong>，把它開啟。</li>
+        <li>輕觸 <strong>加入</strong>。從主畫面上的電車圖示打開指南。</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>用 Chrome 打開指南。輕觸 <strong>⋮</strong> 選單。</li>
+        <li>輕觸 <strong>安裝應用程式</strong> 或 <strong>加到主畫面</strong>，然後確認 <strong>安裝</strong> 或 <strong>加入</strong>。</li>
+      </ol>
+    </section>
+    <section id="ja" lang="ja" aria-labelledby="ja-title">
+      <h2 class="lang-title" id="ja-title">ガイドをインストールする</h2>
+      <p>散歩の前に、インターネットにつながった状態でガイドを開いてください。地図と写真と物語を取り込んでおけます。音声ガイドをオフラインで持つには、インストールしたアプリでオンラインのうちに一度再生し、そのスマホに保存されるまで待ってください。</p>
+      <a class="open" href="./?lang=ja">ガイドを開く →</a>
+      <h3 class="platform">iPhoneまたはiPad · Safari</h3>
+      <ol>
+        <li>Safariでガイドを開きます。上向きの矢印がついた四角の<strong>「共有」</strong>をタップしてください。画面によっては、先に<strong>「その他」（…）</strong>をタップします。</li>
+        <li>下へスクロールして<strong>「ホーム画面に追加」</strong>をタップしてください。<strong>「Webアプリとして開く」</strong>が出たら、オンにしてください。</li>
+        <li><strong>「追加」</strong>をタップしてください。ホーム画面のトラムのアイコンから、ガイドを開きます。</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Chromeでガイドを開きます。<strong>⋮</strong>のメニューをタップしてください。</li>
+        <li><strong>「アプリをインストール」</strong>か<strong>「ホーム画面に追加」</strong>をタップし、<strong>「インストール」</strong>か<strong>「追加」</strong>で確定してください。</li>
+      </ol>
+    </section>
+    <section id="ko" lang="ko" aria-labelledby="ko-title">
+      <h2 class="lang-title" id="ko-title">가이드 설치하기</h2>
+      <p>산책 전에 인터넷에 연결된 상태로 가이드를 여세요. 지도와 사진, 이야기가 받아져 두어져요. 음성 가이드를 오프라인으로 가지려면, 설치한 앱에서 온라인일 때 한 번 재생하고 그 휴대폰에 저장될 때까지 기다리세요.</p>
+      <a class="open" href="./?lang=ko">가이드 열기 →</a>
+      <h3 class="platform">iPhone 또는 iPad · Safari</h3>
+      <ol>
+        <li>Safari에서 가이드를 여세요. 위쪽 화살표가 있는 사각형 <strong>「공유」</strong>를 누르세요. 화면 배치에 따라 먼저 <strong>「더보기」(…)</strong>를 눌러야 할 수 있어요.</li>
+        <li>아래로 스크롤해 <strong>「홈 화면에 추가」</strong>를 누르세요. <strong>「웹 앱으로 열기」</strong>가 보이면 켜 주세요.</li>
+        <li><strong>「추가」</strong>를 누르세요. 홈 화면의 트램 아이콘에서 가이드를 여세요.</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Chrome에서 가이드를 여세요. <strong>⋮</strong> 메뉴를 누르세요.</li>
+        <li><strong>「앱 설치」</strong> 또는 <strong>「홈 화면에 추가」</strong>를 누르고, <strong>「설치」</strong>이나 <strong>「추가」</strong>로 확인하세요.</li>
+      </ol>
+    </section>
+    <section id="vi" lang="vi" aria-labelledby="vi-title">
+      <h2 class="lang-title" id="vi-title">Cài cẩm nang</h2>
+      <p>Hãy mở cẩm nang khi bạn đang có mạng, để bản đồ, ảnh và câu chuyện tải về cho cuộc đi bộ. Muốn mang phần thuyết minh giọng nói đi khi không có mạng, hãy phát một lần khi đang có mạng trong ứng dụng đã cài, và đợi đến khi nó được lưu trên chính điện thoại đó.</p>
+      <a class="open" href="./?lang=vi">Mở cẩm nang →</a>
+      <h3 class="platform">iPhone hoặc iPad · Safari</h3>
+      <ol>
+        <li>Mở cẩm nang trong Safari. Chạm <strong>Chia sẻ</strong> (hình vuông có mũi tên hướng lên). Với một số cách bố trí, hãy chạm <strong>Thêm (…)</strong> trước.</li>
+        <li>Cuộn xuống và chạm <strong>Thêm vào Màn hình chính</strong>. Nếu bạn thấy <strong>Mở dưới dạng ứng dụng web</strong>, hãy bật nó.</li>
+        <li>Chạm <strong>Thêm</strong>. Mở cẩm nang từ biểu tượng xe điện trên Màn hình chính.</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Mở cẩm nang trong Chrome. Chạm menu <strong>⋮</strong>.</li>
+        <li>Chạm <strong>Cài ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>, rồi xác nhận <strong>Cài đặt</strong> hoặc <strong>Thêm</strong>.</li>
+      </ol>
+    </section>
+    <section id="id" lang="id" aria-labelledby="id-title">
+      <h2 class="lang-title" id="id-title">Pasang panduan</h2>
+      <p>Buka panduan saat Anda tersambung ke internet supaya peta, foto, dan cerita dapat diunduh untuk perjalanan Anda. Untuk membawa panduan suara tanpa internet, putar sekali saat tersambung di aplikasi yang sudah dipasang, dan tunggu sampai rekaman tersimpan di ponsel itu.</p>
+      <a class="open" href="./?lang=id">Buka panduan →</a>
+      <h3 class="platform">iPhone atau iPad · Safari</h3>
+      <ol>
+        <li>Buka panduan di Safari. Ketuk <strong>Bagikan</strong> (persegi dengan panah ke atas). Pada beberapa tata letak, ketuk <strong>Lainnya (…)</strong> lebih dulu.</li>
+        <li>Gulir ke bawah dan ketuk <strong>Tambahkan ke Layar Utama</strong>. Jika Anda melihat <strong>Buka sebagai Aplikasi Web</strong>, nyalakan.</li>
+        <li>Ketuk <strong>Tambahkan</strong>. Buka panduan dari ikon trem di Layar Utama Anda.</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Buka panduan di Chrome. Ketuk menu <strong>⋮</strong>.</li>
+        <li>Ketuk <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>, lalu konfirmasi <strong>Instal</strong> atau <strong>Tambahkan</strong>.</li>
+      </ol>
+    </section>
+    <section id="hi" lang="hi" aria-labelledby="hi-title">
+      <h2 class="lang-title" id="hi-title">मार्गदर्शिका लगाएँ</h2>
+      <p>पैदल चलने से पहले मार्गदर्शिका तब खोलिए जब इंटरनेट जुड़ा हो, ताकि नक्शा, तस्वीरें और कहानियाँ उतर आएँ। आवाज़ को बिना इंटरनेट साथ ले जाने के लिए, लगाई हुई मार्गदर्शिका में उसे एक बार इंटरनेट पर चलाइए, और तब तक रुकिए जब तक वह उसी फ़ोन पर सहेज न जाए।</p>
+      <a class="open" href="./?lang=hi">मार्गदर्शिका खोलिए →</a>
+      <h3 class="platform">iPhone या iPad · Safari</h3>
+      <ol>
+        <li>Safari में मार्गदर्शिका खोलिए। <strong>साझा करें</strong> दबाइए (वर्ग जिसमें ऊपर की ओर तीर है)। कुछ विन्यास में पहले <strong>और (…)</strong> दबाइए।</li>
+        <li>नीचे सरकाइए और <strong>होम स्क्रीन पर जोड़ें</strong> दबाइए। यदि <strong>वेब ऐप के रूप में खोलें</strong> दिखे, उसे चालू कीजिए।</li>
+        <li><strong>जोड़ें</strong> दबाइए। मार्गदर्शिका को अपनी होम स्क्रीन पर ट्राम के चिह्न से खोलिए।</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Chrome में मार्गदर्शिका खोलिए। <strong>⋮</strong> वाली सूची दबाइए।</li>
+        <li><strong>ऐप इंस्टॉल करें</strong> या <strong>होम स्क्रीन पर जोड़ें</strong> दबाइए, फिर <strong>इंस्टॉल करें</strong> या <strong>जोड़ें</strong> की पुष्टि कीजिए।</li>
+      </ol>
+    </section>
+    <section id="es" lang="es" aria-labelledby="es-title">
+      <h2 class="lang-title" id="es-title">Instalar la guía</h2>
+      <p>Abre la guía con conexión para que el mapa, las fotos y los relatos se descarguen antes del paseo. Para llevar el audio sin conexión, reprodúcelo una vez en línea dentro de la aplicación instalada y espera a que se guarde en ese teléfono.</p>
+      <a class="open" href="./?lang=es">Abrir la guía →</a>
+      <h3 class="platform">iPhone o iPad · Safari</h3>
+      <ol>
+        <li>Abre la guía en Safari. Toca <strong>Compartir</strong> (el cuadrado con una flecha hacia arriba). En algunas disposiciones, toca primero <strong>Más (…)</strong>.</li>
+        <li>Desplázate hacia abajo y toca <strong>Añadir a pantalla de inicio</strong>. Si ves <strong>Abrir como app web</strong>, actívalo.</li>
+        <li>Toca <strong>Añadir</strong>. Abre la guía desde su icono de tranvía en la pantalla de inicio.</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Abre la guía en Chrome. Toca el menú <strong>⋮</strong>.</li>
+        <li>Toca <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong> y luego confirma <strong>Instalar</strong> o <strong>Añadir</strong>.</li>
+      </ol>
+    </section>
+    <section id="fr" lang="fr" aria-labelledby="fr-title">
+      <h2 class="lang-title" id="fr-title">Installer le guide</h2>
+      <p>Ouvre le guide pendant que tu es en ligne, pour que la carte, les photos et les récits se téléchargent avant la promenade. Pour emporter l’audio hors ligne, lance-le une fois en ligne dans l’application installée et attends qu’il soit enregistré sur ce téléphone.</p>
+      <a class="open" href="./?lang=fr">Ouvrir le guide →</a>
+      <h3 class="platform">iPhone ou iPad · Safari</h3>
+      <ol>
+        <li>Ouvre le guide dans Safari. Touche <strong>Partager</strong> (le carré avec une flèche vers le haut). Dans certaines dispositions, touche d’abord <strong>Plus (…)</strong>.</li>
+        <li>Fais défiler vers le bas et touche <strong>Sur l’écran d’accueil</strong>. Si tu vois <strong>Ouvrir comme app web</strong>, active-le.</li>
+        <li>Touche <strong>Ajouter</strong>. Ouvre le guide depuis son icône de tram sur ton écran d’accueil.</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Ouvre le guide dans Chrome. Touche le menu <strong>⋮</strong>.</li>
+        <li>Touche <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>, puis confirme <strong>Installer</strong> ou <strong>Ajouter</strong>.</li>
+      </ol>
+    </section>
+    <section id="de" lang="de" aria-labelledby="de-title">
+      <h2 class="lang-title" id="de-title">Guide installieren</h2>
+      <p>Öffne den Guide, solange du online bist, damit Karte, Fotos und Geschichten sich für den Gang laden. Um die Stimme offline mitzunehmen, spiel sie einmal online in der installierten App ab und warte, bis sie auf diesem Telefon gespeichert ist.</p>
+      <a class="open" href="./?lang=de">Guide öffnen →</a>
+      <h3 class="platform">iPhone oder iPad · Safari</h3>
+      <ol>
+        <li>Öffne den Guide in Safari. Tippe auf <strong>Teilen</strong> (das Quadrat mit dem Pfeil nach oben). In manchen Anordnungen tippst du zuerst auf <strong>Mehr (…)</strong>.</li>
+        <li>Scrolle nach unten und tippe auf <strong>Zum Home-Bildschirm</strong>. Wenn du <strong>Als Web-App öffnen</strong> siehst, schalte es ein.</li>
+        <li>Tippe auf <strong>Hinzufügen</strong>. Öffne den Guide über das Straßenbahn-Symbol auf deinem Home-Bildschirm.</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Öffne den Guide in Chrome. Tippe auf das Menü <strong>⋮</strong>.</li>
+        <li>Tippe auf <strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong> und bestätige dann <strong>Installieren</strong> oder <strong>Hinzufügen</strong>.</li>
+      </ol>
+    </section>
+    <section id="it" lang="it" aria-labelledby="it-title">
+      <h2 class="lang-title" id="it-title">Installa la guida</h2>
+      <p>Apri la guida mentre sei online, così mappa, foto e storie si scaricano per la passeggiata. Per portare l’audio offline, riproducilo una volta online nell’app installata e aspetta che sia salvato su quel telefono.</p>
+      <a class="open" href="./?lang=it">Apri la guida →</a>
+      <h3 class="platform">iPhone o iPad · Safari</h3>
+      <ol>
+        <li>Apri la guida in Safari. Tocca <strong>Condividi</strong> (il quadrato con la freccia verso l’alto). In alcune disposizioni, tocca prima <strong>Altro (…)</strong>.</li>
+        <li>Scorri in basso e tocca <strong>Aggiungi a Home</strong>. Se vedi <strong>Apri come app web</strong>, attivalo.</li>
+        <li>Tocca <strong>Aggiungi</strong>. Apri la guida dalla sua icona del tram sulla schermata Home.</li>
+      </ol>
+      <h3 class="platform">Android · Chrome</h3>
+      <ol>
+        <li>Apri la guida in Chrome. Tocca il menu <strong>⋮</strong>.</li>
+        <li>Tocca <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>, poi conferma <strong>Installa</strong> o <strong>Aggiungi</strong>.</li>
       </ol>
     </section>
   </main>

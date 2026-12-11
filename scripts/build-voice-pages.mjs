@@ -1,10 +1,11 @@
-import { cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { access, cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeInventory } from './prepare-offline.mjs';
 import { allTracks, assetPath } from '../voice-tracks.js';
 import { languages } from '../languages.js';
 import { readSiteConfig, customDomainHost } from '../site.config.mjs';
+import { audioReadyModule } from './audio-ready.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const destination = resolve(process.argv[2]);
@@ -36,11 +37,23 @@ if (domainHost) await writeFile(join(destination, 'CNAME'), domainHost + '\n');
 await writeFile(join(destination, 'voice-config.js'), 'export const voiceEndpoint = ' + JSON.stringify(worker) + ';\n');
 // Inworld tracks can be synthesized by the worker. ElevenLabs languages are files.
 const staticTracks = allTracks().filter(track => !worker || track.provider !== 'inworld');
-if (staticTracks.length) {
-  await mkdir(join(destination, 'audio'), { recursive: true });
-  for (const track of staticTracks) {
-    const path = assetPath(track).replace(/^\.\/audio\//, '');
-    await copyFile(join(recordings, path), join(destination, 'audio', path));
+const copiedEleven = [];
+let audioDir = false;
+for (const track of staticTracks) {
+  const path = assetPath(track).replace(/^\.\/audio\//, '');
+  const source = join(recordings, path);
+  try {
+    await access(source);
+  } catch (error) {
+    if (error.code === 'ENOENT' && track.provider === 'elevenlabs') continue;
+    throw error;
   }
+  if (!audioDir) {
+    await mkdir(join(destination, 'audio'), { recursive: true });
+    audioDir = true;
+  }
+  await copyFile(source, join(destination, 'audio', path));
+  if (track.provider === 'elevenlabs') copiedEleven.push(track.id + '/' + track.lang);
 }
+await writeFile(join(destination, 'audio-ready.js'), audioReadyModule(copiedEleven));
 await writeFile(join(destination, 'precache.js'), await makeInventory(destination));

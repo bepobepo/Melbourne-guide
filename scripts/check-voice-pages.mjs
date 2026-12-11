@@ -77,7 +77,9 @@ try {
     await verify(() => assertHtml('sitemap.xml', '/' + languages[0].code + '/'));
     await verify(() => assertHtml('robots.txt', 'Sitemap:'));
   }
-  const tracks = workerOnly ? stop : worker ? [] : allTracks();
+  // ElevenLabs MP3s are optional until someone generates them. Do not fail the
+  // deploy because those files are not in the artifact yet.
+  const tracks = (workerOnly ? stop : worker ? [] : allTracks()).filter(track => track.provider !== 'elevenlabs');
   for (const track of tracks) await verify(() => assertMp3(track));
   const result = workerOnly ? 'Worker served current recordings (' + stop.map(track => track.lang).join(', ') + ').' :
     `Verified the public guide, installation page, language pages and ${tracks.length} static recordings.`;

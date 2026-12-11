@@ -27,6 +27,11 @@ export const sansFamilies = [
   'Apple SD Gothic Neo',
   'Malgun Gothic',
   'Noto Sans CJK KR',
+  'Nirmala UI',
+  'Noto Sans Devanagari',
+  'Kohinoor Devanagari',
+  'Devanagari Sangam MN',
+  'Mangal',
 ];
 
 export const serifFamilies = [

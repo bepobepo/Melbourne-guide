@@ -50,6 +50,7 @@ export function renderInstall(text) {
     header { flex-wrap: wrap; justify-content: space-between; border-bottom: 1px solid #c8c9b9; padding-bottom: 1rem }
     .brand { text-decoration: none; font: 1.3rem ${serifStack} }
     img { border-radius: .4rem }
+    nav { flex-wrap: wrap; max-width: 100% }
     nav a { padding-block: .6rem }
     a { color: inherit; text-underline-offset: .2em }
     a:focus-visible { outline: 3px solid #ac552c; outline-offset: 3px }

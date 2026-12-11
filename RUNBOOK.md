@@ -45,15 +45,31 @@ Google’s own guidance is that its AI answers use the same crawlable text, titl
 
 ## Add a language and its audio
 
-The next languages to write are Simplified Chinese (`zh-hans`, `zh-Hans`), Traditional Chinese (`zh-hant`, `zh-Hant`), Japanese (`ja`) and Korean (`ko`). Their narration is meant to come from ElevenLabs. They are not in `languages.js` yet, so they are not in the switcher, the sitemap or the site.
+These languages are already in `languages.js` and in `GUIDE.md`, with text on the site and no recordings yet: Simplified Chinese (`zh-hans`), Traditional Chinese (`zh-hant`), Japanese (`ja`), Korean (`ko`), Vietnamese (`vi`), Indonesian (`id`), Hindi (`hi`), Spanish (`es`), French (`fr`), German (`de`) and Italian (`it`). Their `voiceId` values are placeholders (`ReplaceMe…`). The player shows that the recording is not available yet and does not request a missing file. `npm run voice:generate` skips them unless `ELEVENLABS_API_KEY` is set, so a normal build does not spend ElevenLabs credit.
 
-1. Translate every place, chapter and transport section in `GUIDE.md` under a new `####` heading, and add a column to every short-text table. The column title must match `labelHeading`. The build stops and names the missing field if anything is absent. Keep `%count%` and the other placeholders identical in every column.
-2. Add one object to the `languages` array in `languages.js`: `code`, `htmlLang`, `locale`, `ogLocale`, `guideHeading`, `labelHeading`, `shortKey`, `nameKey`, and `voice`. For ElevenLabs use `provider: 'elevenlabs'`, the voice id from your ElevenLabs account, and `language` set to the tag you want stored with the track (for example `ja` or `zh`). Also add `ui.language.<code>` and the name key, with a cell in every column.
-3. Leave `modelId` unset to use `eleven_multilingual_v2`. That model does not accept `language_code`. Set `modelId` to a newer model such as `eleven_v4`, and `languageCode` to an ISO 639-1 code such as `zh`, `ja` or `ko`, only if that model’s current docs say it accepts the code. Check ElevenLabs’ language list when you do this. Simplified and Traditional Chinese may need two voices; do not assume one Chinese voice covers both scripts.
-4. Rewrite `seo.landing.audioBody` in every language so the sentence about who reads the guide stays true.
-5. Put `ELEVENLABS_API_KEY` in the environment, or in the Actions secret of that name for CI. Run `npm run voice:generate`. Files land in `audio/` as `<id>-<lang>-<revision>.mp3` plus a `.sha256` receipt. Unchanged text is reused and is not sent again. A cold cache bills a new recording for every track in that language. Do not run the command just to see whether the pages build.
-6. English and Russian stay on Inworld (`Jarrah`, `Polina`) unless their text or voice changes. The worker path is Inworld only. An ElevenLabs language is always the static MP3, even when `VOICE_WORKER_URL` is set, and the Pages artifact copies those files.
-7. `npm test` rebuilds the landing pages, the route pages, hreflang, the sitemap and the switcher from the list. No new route table is required. System fonts already cover Cyrillic and CJK; do not add font files for a new script.
+Narration size, counted as Unicode characters in the 18 tracks that would be sent (16 places, plus history, plus transport). English is 21,649 and Russian is 22,017; those stay on Inworld. The ElevenLabs languages add up to 203,144 characters:
+
+| Language | Characters |
+| --- | ---: |
+| Simplified Chinese | 8,487 |
+| Traditional Chinese | 8,443 |
+| Japanese | 11,721 |
+| Korean | 12,664 |
+| Vietnamese | 21,182 |
+| Indonesian | 23,734 |
+| Hindi | 19,619 |
+| Spanish | 24,608 |
+| French | 25,080 |
+| German | 23,803 |
+| Italian | 23,803 |
+
+To record one of them:
+
+1. In `languages.js`, replace that language’s `voiceId` with the id from your ElevenLabs account. Leave `modelId` unset to use `eleven_multilingual_v2`, which does not accept `language_code`. Simplified and Traditional Chinese need two different voices. Do not assume one Chinese voice covers both scripts.
+2. Put `ELEVENLABS_API_KEY` in the environment, or in the Actions secret of that name. Run `npm run voice:generate`. Files land in `audio/` as `<id>-<lang>-<revision>.mp3` plus a `.sha256` receipt. Unchanged text is reused and is not sent again. A cold cache bills a new recording for every track in that language. Do not run the command just to see whether the pages build.
+3. Run `npm run content:build` afterwards. That refreshes `audio-ready.js`, and the player then requests only the files that exist.
+4. English and Russian stay on Inworld (`Jarrah`, `Polina`) unless their text or voice changes. The worker path is Inworld only. An ElevenLabs language is always the static MP3, even when `VOICE_WORKER_URL` is set, and the Pages artifact copies a file only when it exists.
+5. A further language still needs a column in `GUIDE.md`, a matching `####` heading on every place, and one object in `languages.js`. The build names the missing field. System fonts already cover Cyrillic, CJK and Devanagari.
 
 To unpublish a language, remove it from `languages.js` and delete its generated directory in the same change. Do not leave the directory in the site.
 

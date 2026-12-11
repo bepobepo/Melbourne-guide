@@ -1,5 +1,5 @@
 self.PRECACHE = {
-  "revision": "1f0b93cf71c055f34837",
+  "revision": "6fe71cf491fa0ccf520b",
   "files": [
     "./app.js",
     "./assets/alexandra.jpg",
@@ -29,6 +29,7 @@ self.PRECACHE = {
     "./assets/royal.jpg",
     "./assets/station-engraving.webp",
     "./assets/treasury.jpg",
+    "./audio-ready.js",
     "./guide-copy.js",
     "./guides.css",
     "./guides.js",

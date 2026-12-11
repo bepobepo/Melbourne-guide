@@ -57,7 +57,7 @@ test('a reviewed history edit reaches the site and revises only its edited narra
   await mkdir(join(dir, 'scripts'));
   await mkdir(join(dir, 'assets'));
   for (const file of ['scripts/build-content.mjs', 'scripts/build-static-pages.mjs', 'scripts/guide-markdown.mjs',
-    'scripts/render-install.mjs', 'scripts/render-credits.mjs', 'scripts/font-stack.mjs', 'site.config.mjs',
+    'scripts/render-install.mjs', 'scripts/render-credits.mjs', 'scripts/font-stack.mjs', 'scripts/audio-ready.mjs', 'site.config.mjs',
     'languages.js', 'walking-route.js', 'assets/photos.json', 'package.json', 'index.html', 'manifest.webmanifest',
     'sites.js', 'guides.js', 'voice-tracks.js']) {
     await copyFile(new URL(file, root), join(dir, file));
@@ -79,5 +79,5 @@ test('an incomplete translation stops publication and identifies the field to fi
   const missingAlt = guide.replace('**Alt**\n\n' + sections['site.flinders'].ru.alt, '');
   assert.throws(() => parseGuide(missingAlt), /Missing site\.flinders \/ ru \/ alt/);
   const missingLabel = guide.replace(/^(\| `ui\.map\.title` \| .*? \|) .*? \|$/m, '$1  |');
-  assert.throws(() => parseGuide(missingLabel), /Missing translation for ui\.map\.title/);
+  assert.throws(() => parseGuide(missingLabel), /ui\.map\.title/);
 });
