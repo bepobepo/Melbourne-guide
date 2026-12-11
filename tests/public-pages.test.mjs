@@ -1,0 +1,234 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { parseGuide } from '../scripts/guide-markdown.mjs';
+import { labels } from '../guide-copy.js';
+import { sections } from '../guide-copy.js';
+import { getTrack } from '../voice-tracks.js';
+import { languages, resolveLanguage, defaultLanguage } from '../languages.js';
+import { readSiteConfig, siteUrl, customDomainHost } from '../site.config.mjs';
+import { renderPublicSite } from '../scripts/build-static-pages.mjs';
+import { sansStack, serifStack } from '../scripts/font-stack.mjs';
+
+const root = new URL('../', import.meta.url);
+const rootPath = fileURLToPath(root);
+const guide = await readFile(new URL('GUIDE.md', root), 'utf8');
+const pages = renderPublicSite(readSiteConfig({}));
+const origin = 'https://bepobepo.github.io/Melbourne-guide/';
+
+function canonical(html) {
+  return html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+}
+
+function hreflang(html) {
+  return Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)]
+    .map(match => [match[1], match[2]]));
+}
+
+test('published narration revisions stay stable for the existing Inworld voices', () => {
+  assert.equal(getTrack('site/flinders', 'en').revision, 'e7267c6115e84ca8');
+  assert.equal(getTrack('site/flinders', 'ru').revision, '4f9c063bd80120cf');
+  assert.equal(getTrack('history', 'en').revision, 'a6efc20bbc0f2466');
+  assert.equal(getTrack('history', 'ru').revision, '0abecf8ac59edd5a');
+  assert.equal(getTrack('transport', 'en').revision, '75f7b79ec27dd535');
+  assert.equal(getTrack('transport', 'ru').revision, 'df5ae9932b40fe99');
+  assert.deepEqual(getTrack('site/flinders', 'en').provider, 'inworld');
+});
+
+test('an explicit language parameter wins, and unsupported values are ignored', () => {
+  assert.equal(resolveLanguage('ru', 'en'), 'ru');
+  assert.equal(resolveLanguage('en', 'ru'), 'en');
+  assert.equal(resolveLanguage(null, 'ru'), 'ru');
+  assert.equal(resolveLanguage('', null), defaultLanguage().code);
+  assert.equal(resolveLanguage('zz', 'ru'), 'ru');
+  assert.equal(resolveLanguage('RU', 'en'), 'en');
+  assert.equal(resolveLanguage('zh-hans', null), 'en');
+  assert.equal(resolveLanguage(' ru ', 'en'), 'en');
+});
+
+test('the app does not choose a language from the browser or a hardcoded pair', async () => {
+  const app = await readFile(new URL('app.js', root), 'utf8');
+  const routing = await readFile(new URL('languages.js', root), 'utf8');
+  assert.equal(app.includes('navigator.language'), false);
+  assert.equal(routing.includes('navigator.language'), false);
+  assert.match(app, /resolveLanguage/);
+  assert.match(app, /languages\.map/);
+  assert.doesNotMatch(app, /\['en',\s*'ru'\]/);
+});
+
+test('static pages, canonicals, hreflang, sitemap and robots agree', async () => {
+  for (const [name, html] of Object.entries(pages.files)) {
+    assert.equal(await readFile(new URL(name, root), 'utf8'), html, name);
+  }
+  const ru = pages.files['ru/index.html'];
+  const en = pages.files['en/index.html'];
+  const ruRoute = pages.files['ru/walking-route/index.html'];
+  const enRoute = pages.files['en/walking-route/index.html'];
+  assert.match(ru, /<html lang="ru">/);
+  assert.match(en, /<html lang="en">/);
+  assert.match(ru, /Аудиогид по Мельбурну на русском/);
+  assert.match(ruRoute, /Пешеходный маршрут по центру Мельбурна/);
+  assert.ok(ruRoute.includes(labels['ui.loop.intro'].ru));
+  assert.ok(enRoute.includes(labels['ui.loop.intro'].en));
+  assert.ok(ruRoute.includes(sections['site.hosier'].ru.summary));
+  assert.ok(enRoute.includes(sections['site.federation'].en.name));
+  assert.match(ru, /Self-guided|Самостоятельн/);
+  assert.match(ru, /не заказанная экскурсия/);
+  assert.doesNotMatch(ru + en + ruRoute + enRoute, /noindex/i);
+  for (const html of [ru, en, ruRoute, enRoute]) {
+    const scripts = [...html.matchAll(/<script\b([^>]*)>/g)];
+    assert.equal(scripts.length, 1);
+    assert.match(scripts[0][1], /application\/ld\+json/);
+    assert.doesNotMatch(html, /href="\/(?:en|ru|Melbourne-guide)/);
+  }
+  assert.equal(canonical(ru), origin + 'ru/');
+  assert.equal(canonical(en), origin + 'en/');
+  assert.equal(canonical(ruRoute), origin + 'ru/walking-route/');
+  assert.equal(canonical(enRoute), origin + 'en/walking-route/');
+  const ruLang = hreflang(ru);
+  const enLang = hreflang(en);
+  assert.equal(ruLang.ru, canonical(ru));
+  assert.equal(ruLang.en, canonical(en));
+  assert.equal(ruLang['x-default'], canonical(en));
+  assert.equal(enLang.ru, canonical(ru));
+  assert.equal(enLang.en, canonical(en));
+  assert.deepEqual(hreflang(ruRoute).ru, canonical(ruRoute));
+  assert.deepEqual(hreflang(ruRoute).en, canonical(enRoute));
+  assert.equal(hreflang(enRoute)['x-default'], canonical(enRoute));
+  const locs = [...pages.files['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual(locs.sort(), [canonical(en), canonical(ru), canonical(enRoute), canonical(ruRoute)].sort());
+  assert.equal([...pages.files['sitemap.xml'].matchAll(/hreflang="x-default"/g)].length, 4);
+  assert.match(pages.files['robots.txt'], new RegExp('Sitemap: ' + origin.replace(/[.]/g, '\\.') + 'sitemap\\.xml'));
+  assert.equal([...pages.files['robots.txt'].matchAll(/^Disallow:/gm)].length, 0);
+  assert.match(ruRoute, /href="\.\.\/\.\.\/\?lang=ru&amp;stop=flinders"/);
+  assert.match(ru, /href="\.\.\/\?lang=ru"/);
+  assert.match(ru, /href="\.\.\/en\/"/);
+  assert.match(enRoute, /href="\.\.\/\.\.\/ru\/walking-route\/"/);
+});
+
+test('a custom domain changes only absolute URLs', () => {
+  const config = readSiteConfig({ SITE_ORIGIN: 'https://melbournefieldguide.com', SITE_BASE_PATH: '/' });
+  assert.equal(customDomainHost(config), 'melbournefieldguide.com');
+  assert.equal(customDomainHost(readSiteConfig({})), null);
+  assert.throws(() => readSiteConfig({ SITE_ORIGIN: 'http://melbournefieldguide.com' }), /https/);
+  assert.throws(() => readSiteConfig({ SITE_ORIGIN: 'https://melbournefieldguide.com/guide' }), /path/);
+  assert.equal(readSiteConfig({ SITE_BASE_PATH: 'Melbourne-guide' }).basePath, '/Melbourne-guide/');
+  assert.equal(siteUrl('ru/', readSiteConfig({})), origin + 'ru/');
+  const custom = renderPublicSite(config);
+  for (const name of Object.keys(pages.files)) {
+    assert.equal(pages.files[name].replaceAll(origin, 'https://melbournefieldguide.com/'), custom.files[name]);
+  }
+  assert.match(custom.files['ru/index.html'], /rel="canonical" href="https:\/\/melbournefieldguide\.com\/ru\/"/);
+  assert.match(custom.files['sitemap.xml'], /<loc>https:\/\/melbournefieldguide\.com\/en\/walking-route\/<\/loc>/);
+  assert.match(custom.files['robots.txt'], /Sitemap: https:\/\/melbournefieldguide\.com\/sitemap\.xml/);
+});
+
+test('an unknown translation column is rejected before publication', () => {
+  const extra = guide.replace('| Key | English | Русский |', '| Key | English | Русский | 日本語 |');
+  assert.throws(() => parseGuide(extra), /Unknown language column/);
+});
+
+test('Cyrillic and CJK faces are in the font stack before the generic family', async () => {
+  const css = await readFile(new URL('style.css', root), 'utf8');
+  assert.ok(css.includes(sansStack));
+  assert.ok(css.includes(serifStack));
+  assert.ok(sansStack.indexOf('PingFang SC') < sansStack.indexOf('sans-serif'));
+  assert.ok(sansStack.indexOf('Noto Sans CJK JP') < sansStack.indexOf('sans-serif'));
+  assert.ok(sansStack.indexOf('Malgun Gothic') < sansStack.indexOf('sans-serif'));
+  assert.ok(pages.files['ru/index.html'].includes(sansStack));
+  assert.ok(pages.files['ru/walking-route/index.html'].includes('Noto Sans CJK SC'));
+});
+
+test('the deployment artifact keeps the app and adds the public pages', async t => {
+  const dest = await mkdtemp(join(tmpdir(), 'melbourne-pages-'));
+  t.after(() => rm(dest, { recursive: true, force: true }));
+  execFileSync(process.execPath, ['scripts/build-voice-pages.mjs', dest, join(dest, 'recordings')], {
+    cwd: rootPath,
+    env: { ...process.env, VOICE_WORKER_URL: 'https://voice.example.com/audio', SITE_ORIGIN: '', SITE_BASE_PATH: '' },
+  });
+  for (const file of ['en/index.html', 'ru/index.html', 'en/walking-route/index.html', 'ru/walking-route/index.html',
+    'sitemap.xml', 'robots.txt', 'index.html', 'app.js', 'sw.js', 'manifest.webmanifest', 'languages.js',
+    'walking-route.js', 'icons/icon-192.png', 'assets/fonts/dm-sans-latin-400-normal.woff2', 'style.css']) {
+    assert.equal((await stat(join(dest, file))).isFile(), true, file);
+  }
+  await assert.rejects(stat(join(dest, 'CNAME')));
+  await assert.rejects(stat(join(dest, 'backend')));
+  await assert.rejects(stat(join(dest, 'tests')));
+  await assert.rejects(stat(join(dest, 'GUIDE.md')));
+  const packed = await readFile(join(dest, 'ru/index.html'), 'utf8');
+  assert.match(packed, /Аудиогид по Мельбурну на русском/);
+  assert.match(packed, /rel="canonical" href="https:\/\/bepobepo\.github\.io\/Melbourne-guide\/ru\/"/);
+  const precache = await readFile(join(dest, 'precache.js'), 'utf8');
+  assert.match(precache, /\.\/index\.html/);
+  assert.match(precache, /\.\/app\.js/);
+  assert.match(precache, /\.\/languages\.js/);
+  assert.match(precache, /\.\/manifest\.webmanifest/);
+  assert.match(precache, /\.\/assets\/fonts\/dm-sans-latin-400-normal\.woff2/);
+  assert.match(precache, /\.\/walking-route\.js/);
+  assert.doesNotMatch(precache, /ru\/index\.html/);
+  assert.doesNotMatch(precache, /walking-route\/index\.html/);
+  assert.doesNotMatch(precache, /sitemap\.xml/);
+  assert.doesNotMatch(precache, /robots\.txt/);
+});
+
+test('a custom origin writes the hostname into the artifact CNAME', async t => {
+  const dest = await mkdtemp(join(tmpdir(), 'melbourne-cname-'));
+  t.after(() => rm(dest, { recursive: true, force: true }));
+  execFileSync(process.execPath, ['scripts/build-voice-pages.mjs', dest, join(dest, 'recordings')], {
+    cwd: rootPath,
+    env: {
+      ...process.env,
+      VOICE_WORKER_URL: 'https://voice.example.com/audio',
+      SITE_ORIGIN: 'https://melbournefieldguide.com',
+      SITE_BASE_PATH: '/',
+    },
+  });
+  assert.equal(await readFile(join(dest, 'CNAME'), 'utf8'), 'melbournefieldguide.com\n');
+});
+
+test('the dev server serves language directories, the sitemap and robots.txt', async t => {
+  const port = 41731;
+  const child = spawn(process.execPath, ['server.mjs', '--port=' + port], {
+    cwd: rootPath,
+    stdio: ['ignore', 'ignore', 'pipe'],
+  });
+  let stderr = '';
+  child.stderr.on('data', chunk => { stderr += chunk; });
+  t.after(() => child.kill());
+  const base = 'http://127.0.0.1:' + port;
+  const started = Date.now();
+  let ready = false;
+  while (Date.now() - started < 5000) {
+    try {
+      const probe = await fetch(base + '/');
+      if (probe.ok) { ready = true; break; }
+    } catch { /* The process is still binding the port. */ }
+    await new Promise(resolve => setTimeout(resolve, 40));
+  }
+  assert.equal(ready, true, stderr);
+  const ru = await fetch(base + '/ru/');
+  assert.equal(ru.status, 200);
+  assert.match(ru.headers.get('content-type'), /text\/html/);
+  assert.match(await ru.text(), /Аудиогид по Мельбурну на русском/);
+  const route = await fetch(base + '/en/walking-route');
+  assert.equal(route.status, 200);
+  assert.match(await route.text(), /A walking route through central Melbourne/);
+  const bare = await fetch(base + '/ru');
+  assert.equal(bare.status, 200);
+  const sitemap = await fetch(base + '/sitemap.xml');
+  assert.equal(sitemap.status, 200);
+  assert.match(await sitemap.text(), /Melbourne-guide\/ru\/walking-route\//);
+  const robots = await fetch(base + '/robots.txt');
+  assert.equal(robots.status, 200);
+  assert.match(await robots.text(), /Sitemap: https:\/\/bepobepo\.github\.io\/Melbourne-guide\/sitemap\.xml/);
+  const app = await fetch(base + '/?lang=ru');
+  assert.equal(app.status, 200);
+  assert.match(await app.text(), /app\.js/);
+  assert.equal(languages.length >= 2, true);
+});

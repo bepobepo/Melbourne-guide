@@ -2,6 +2,8 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { parseGuide } from './guide-markdown.mjs';
 import { renderInstall } from './render-install.mjs';
 import { renderCredits } from './render-credits.mjs';
+import { languages, defaultLanguage } from '../languages.js';
+import { readSiteConfig, siteUrl } from '../site.config.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
@@ -26,25 +28,51 @@ await write('guide-copy.js', module);
 await write('install.html', renderInstall(text));
 
 const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
-  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
-const title = text('ui.document.title','en')
-  .replace('%section%',text('ui.nav.explore','en')).replace('%brand%',text('ui.brand.name','en'));
-const index = (await read('index.html'))
-  .replace(/<title>[\s\S]*?<\/title>/, () => '<title>' + escapeHtml(title) + '</title>')
-  .replace(/<meta name="description" content="[^"]*">/, () =>
-    '<meta name="description" content="' + escapeHtml(text('ui.document.description','en')) + '">')
-  .replace(/(<a class="skip" href="#main">)[\s\S]*?(<\/a>)/, (_, open, close) =>
-    open + escapeHtml(text('ui.nav.skip','en')) + close);
+const config = readSiteConfig();
+const home = siteUrl('', config);
+const social = siteUrl('assets/melbourne-field-guide-social-v3.jpg', config);
+const title = text('ui.document.title', 'en')
+  .replace('%section%', text('ui.nav.explore', 'en')).replace('%brand%', text('ui.brand.name', 'en'));
+const primary = defaultLanguage();
+const notes = languages.map(language => {
+  const note = escapeHtml(text('seo.landing.selfGuided', language.code));
+  const attr = language === primary ? '' : ` lang="${language.htmlLang}"`;
+  return `<p${attr}>${note}</p>`;
+}).join('');
+const links = languages.map(language => {
+  const name = escapeHtml(text('ui.' + language.nameKey, language.code));
+  return `<a href="./${language.code}/" hreflang="${language.htmlLang}" lang="${language.htmlLang}">${name}</a>`;
+}).join(' · ');
+const noscript = `<noscript id="static-fallback">${notes}<p>${links}</p></noscript>`;
+function replaceOnce(html, pattern, value) {
+  if (!pattern.test(html)) throw new Error('The app shell is missing ' + pattern);
+  return html.replace(pattern, () => value);
+}
+let index = await read('index.html');
+index = replaceOnce(index, /<title>[\s\S]*?<\/title>/, '<title>' + escapeHtml(title) + '</title>');
+index = replaceOnce(index, /<meta name="description" content="[^"]*">/,
+  '<meta name="description" content="' + escapeHtml(text('ui.document.description', 'en')) + '">');
+index = replaceOnce(index, /(<a class="skip" href="#main">)[\s\S]*?(<\/a>)/,
+  '<a class="skip" href="#main">' + escapeHtml(text('ui.nav.skip', 'en')) + '</a>');
+index = replaceOnce(index, /<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + escapeHtml(home) + '">');
+index = replaceOnce(index, /<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + escapeHtml(home) + '">');
+index = replaceOnce(index, /<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + escapeHtml(social) + '">');
+index = replaceOnce(index, /<meta name="twitter:image" content="[^"]*">/, '<meta name="twitter:image" content="' + escapeHtml(social) + '">');
+index = replaceOnce(index, /<noscript id="static-fallback">[\s\S]*?<\/noscript>/, noscript);
 await write('index.html', index);
 const manifest = JSON.parse(await read('manifest.webmanifest'));
 const metadata = {
-  name: text('ui.brand.name','en'),
-  short_name: text('ui.app.shortName','en'),
-  description: text('ui.app.description','en')
+  name: text('ui.brand.name', 'en'),
+  short_name: text('ui.app.shortName', 'en'),
+  description: text('ui.app.description', 'en')
 };
 if (Object.keys(metadata).some(key => metadata[key] !== manifest[key])) {
-  await write('manifest.webmanifest', JSON.stringify({ ...manifest, ...metadata },null,2) + '\n');
+  await write('manifest.webmanifest', JSON.stringify({ ...manifest, ...metadata }, null, 2) + '\n');
 }
 
 await write('photo-credits.html', renderCredits(text, sections, JSON.parse(await read('assets/photos.json'))));
+
+const { generateStaticPages } = await import('./build-static-pages.mjs');
+await generateStaticPages(root, config);

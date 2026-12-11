@@ -20,6 +20,8 @@ jobs:
       pages: read
     env:
       VOICE_WORKER_URL: ${{ vars.VOICE_WORKER_URL }}
+      SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
+      SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +62,7 @@ jobs:
         id: record
         env:
           INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY || secrets.INWORLD }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: node scripts/generate-audio.mjs "$RUNNER_TEMP/recordings"
       - name: Save completed recordings
         if: "!cancelled() && (steps.record.outcome == 'success' || steps.record.outcome == 'failure') && steps.cache.outputs.cache-hit != 'true'"

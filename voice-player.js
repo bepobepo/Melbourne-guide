@@ -47,8 +47,13 @@ function mediaStep(target, event, signal, start) {
   });
 }
 
+// The optional worker synthesizes with Inworld. ElevenLabs languages are static MP3s.
+function usesWorker(track) {
+  return Boolean(voiceEndpoint) && track.provider !== 'elevenlabs';
+}
+
 function recordingURL(track) {
-  if (!voiceEndpoint) return new URL(assetPath(track), import.meta.url);
+  if (!usesWorker(track)) return new URL(assetPath(track), import.meta.url);
   const url = new URL(voiceEndpoint, document.baseURI);
   url.searchParams.set('id', track.id);
   url.searchParams.set('lang', track.lang);
@@ -68,7 +73,7 @@ async function download(track, signal, player) {
   }
   // A cached app shell can briefly use an older catalogue than the Worker.
   const etag = response.headers.get('etag');
-  if (voiceEndpoint && etag && etag !== '"' + track.revision + '"') {
+  if (usesWorker(track) && etag && etag !== '"' + track.revision + '"') {
     const err = new Error('Narration revisions differ');
     err.messageKey = 'changed';
     throw err;

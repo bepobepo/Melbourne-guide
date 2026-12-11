@@ -1,10 +1,6 @@
 import { sites } from './sites.js';
 import { guideNarration } from './guides.js';
-
-const voices = {
-  en: { voiceId: 'Jarrah', language: 'en-AU' },
-  ru: { voiceId: 'Polina', language: 'ru-RU' },
-};
+import { languages, languageByCode } from './languages.js';
 
 export const TTS_SETTINGS = Object.freeze({
   modelId: 'inworld-tts-2',
@@ -23,7 +19,8 @@ function revisionFor(settings) {
 }
 
 export function getTrack(id, lang) {
-  if (typeof id !== 'string' || !Object.hasOwn(voices, lang)) return null;
+  const language = languageByCode(lang);
+  if (typeof id !== 'string' || !language?.voice) return null;
   let text;
   if (id.startsWith('site/')) {
     const site = sites.find(place => place.id === id.slice('site/'.length));
@@ -33,14 +30,28 @@ export function getTrack(id, lang) {
     text = guideNarration(id, lang);
     if (!text) return null;
   }
-  const { voiceId, language } = voices[lang];
-  const revision = revisionFor([text, voiceId, language, TTS_SETTINGS]);
-  return { id, lang, text, voiceId, language, revision };
+  const voice = language.voice;
+  const provider = voice.provider || 'inworld';
+  // Keep the Inworld revision input unchanged so existing recordings stay cached.
+  const revision = revisionFor(provider === 'elevenlabs'
+    ? [text, voice.voiceId, voice.language, provider, voice.modelId || 'eleven_multilingual_v2']
+    : [text, voice.voiceId, voice.language, TTS_SETTINGS]);
+  return {
+    id,
+    lang,
+    text,
+    voiceId: voice.voiceId,
+    language: voice.language,
+    provider,
+    modelId: voice.modelId || (provider === 'elevenlabs' ? 'eleven_multilingual_v2' : null),
+    languageCode: voice.languageCode || null,
+    revision,
+  };
 }
 
 export function allTracks() {
   const ids = [...sites.map(site => 'site/' + site.id), 'history', 'transport'];
-  return ids.flatMap(id => Object.keys(voices).map(lang => getTrack(id, lang)));
+  return ids.flatMap(id => languages.map(language => getTrack(id, language.code)));
 }
 
 export function assetPath(track) {

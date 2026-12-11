@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bepobepo.github.io/Melbourne-guide/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bepobepo.github.io/Melbourne-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bepobepo.github.io/Melbourne-guide/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bepobepo.github.io/Melbourne-guide/en/"/>
+  </url>
+  <url>
+    <loc>https://bepobepo.github.io/Melbourne-guide/en/walking-route/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bepobepo.github.io/Melbourne-guide/en/walking-route/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bepobepo.github.io/Melbourne-guide/ru/walking-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bepobepo.github.io/Melbourne-guide/en/walking-route/"/>
+  </url>
+  <url>
+    <loc>https://bepobepo.github.io/Melbourne-guide/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bepobepo.github.io/Melbourne-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bepobepo.github.io/Melbourne-guide/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bepobepo.github.io/Melbourne-guide/en/"/>
+  </url>
+  <url>
+    <loc>https://bepobepo.github.io/Melbourne-guide/ru/walking-route/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bepobepo.github.io/Melbourne-guide/en/walking-route/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bepobepo.github.io/Melbourne-guide/ru/walking-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bepobepo.github.io/Melbourne-guide/en/walking-route/"/>
+  </url>
+</urlset>

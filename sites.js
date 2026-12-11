@@ -1,4 +1,5 @@
 import { sections } from './guide-copy.js';
+import { languages } from './languages.js';
 
 // Coordinates mark a public viewing point. All visitor-facing place text lives in GUIDE.md.
 const mapStops = [
@@ -137,8 +138,11 @@ export const sites = mapStops.map(stop => {
   if (!entry) throw new Error('Missing guide entry for ' + stop.id);
   const site = { ...stop, ...entry.details };
   for (const field of ['name','summary','history','question','answer','alt']) {
-    site[field] = { en: entry.en[field], ru: entry.ru[field] };
+    site[field] = Object.fromEntries(languages.map(language => [language.code, entry[language.code][field]]));
   }
-  if (entry.en.caption || entry.ru.caption) site.caption = {en:entry.en.caption, ru:entry.ru.caption};
+  const captions = languages.filter(language => entry[language.code].caption);
+  if (captions.length) {
+    site.caption = Object.fromEntries(captions.map(language => [language.code, entry[language.code].caption]));
+  }
   return site;
 });

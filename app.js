@@ -4,12 +4,21 @@ import {mountMap} from './map.js';
 import {renderGuide, activateGuide} from './guides.js';
 import {icon} from './icons.js';
 import {mountVoice, stopVoice} from './voice-player.js';
+import {languages, languageByCode, resolveLanguage} from './languages.js';
+import {walkingLoop} from './walking-route.js';
 
 const main = document.querySelector('#main');
 const sheet = document.querySelector('#sheet');
 const byId = id => sites.find(site => site.id === id);
-let lang = 'en';
-try { lang = localStorage.getItem('melbourne-language') === 'ru' ? 'ru' : 'en'; } catch {}
+const params = new URLSearchParams(location.search);
+let storedLanguage = null;
+try { storedLanguage = localStorage.getItem('melbourne-language'); } catch {}
+let lang = resolveLanguage(params.get('lang'), storedLanguage);
+if (languageByCode(params.get('lang'))) {
+  try { localStorage.setItem('melbourne-language', lang); } catch {}
+}
+const htmlLang = code => languageByCode(code)?.htmlLang || code;
+const locale = () => languageByCode(lang)?.locale || lang;
 let view, selected = 'flinders', map, locationState = 'idle', userLocation = null, locateRequest = 0;
 function u(key, values = {}) {
   return text('ui.' + key, lang).replace(/%([a-zA-Z]+)%/g, (token, name) => values[name] ?? token);
@@ -33,7 +42,7 @@ function distance(a,b) {
 }
 function formatDistance(site) {
   const d=distance(userLocation||reference,site);
-  const nf=new Intl.NumberFormat(lang,{maximumFractionDigits:1});
+  const nf=new Intl.NumberFormat(locale(),{maximumFractionDigits:1});
   return d < 1000 ? u('distance.metres',{distance:nf.format(Math.round(d/10)*10)}) : u('distance.kilometres',{distance:nf.format(d/1000)});
 }
 function ranked() { return userLocation ? [...sites].sort((a,b)=>distance(userLocation,a)-distance(userLocation,b)) : sites; }
@@ -42,14 +51,15 @@ function header() {
   document.querySelector('#header').innerHTML=`<div class="bar wrap">
   <a class="brand" href="#explore" aria-label="${label('brand.name')}"><span class="brand-mark">${icon('tram',27)}</span><span class="wordmark">${label('brand.city')}<small>${label('brand.subtitle')}</small></span></a>
   <nav class="nav" aria-label="${label('nav.label')}">${links.map(([key,symbol,name])=>`<a href="#${key}" ${view===key?'aria-current="page"':''}>${icon(symbol)}<span>${html(name)}</span></a>`).join('')}</nav>
-  <div class="language" role="group" aria-label="${label('language.label')}">${icon('globe',16)}${['en','ru'].map(l=>`<button data-lang="${l}" lang="${l}" aria-label="${label(l==='en'?'language.english':'language.russian')}" aria-pressed="${lang===l}">${label('language.'+l)}</button>`).join('')}</div></div>`;
+  <div class="language" role="group" aria-label="${label('language.label')}">${icon('globe',16)}${languages.map(language=>`<button data-lang="${language.code}" lang="${language.htmlLang}" aria-label="${label(language.nameKey)}" aria-pressed="${lang===language.code}">${label(language.shortKey)}</button>`).join('')}</div></div>`;
   document.querySelector('.skip').textContent=u('nav.skip');
   document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
     lang=b.dataset.lang; try{localStorage.setItem('melbourne-language',lang)}catch{}
+    const nextUrl=new URL(location.href); nextUrl.searchParams.set('lang',lang); history.replaceState(null,'',nextUrl);
     render();
     document.querySelector(`[data-lang="${lang}"]`).focus({preventScroll:true});
   });
-  document.querySelector('#footer').innerHTML=`<div class="wrap footer-line"><span>${icon('tram',17)} ${label('brand.name')}</span><a href="./install.html${lang==='ru'?'#ru':''}">${label('footer.install')}</a><a href="./photo-credits.html">${label('footer.credits')}</a></div>`;
+  document.querySelector('#footer').innerHTML=`<div class="wrap footer-line"><span>${icon('tram',17)} ${label('brand.name')}</span><a href="./install.html#${lang}">${label('footer.install')}</a><a href="./photo-credits.html">${label('footer.credits')}</a></div>`;
 }
 function card(site) {
   return `<button class="place-card" data-site="${html(site.id)}">
@@ -90,8 +100,8 @@ function fieldNote(){
   const site=byId(selected);
   return `<div class="note-art" aria-hidden="true">${icon('binoculars',46)}</div><div class="note-copy"><span class="eyebrow">${label('field.label')}</span><h3>${label('field.title')}</h3><p>${html(site.question[lang])}</p></div><button data-prompt="${html(site.id)}" class="ink-btn">${label('field.open')} ${icon('right',16)}</button>`;
 }
-function walkingLoop() {
-  const stops = ['flinders', 'federation', 'hosier', 'cathedral', 'flinders'];
+function walkingLoopSection() {
+  const stops = [...walkingLoop.stops, walkingLoop.returnsTo];
   const items = stops.map((id, index) => {
     const place = byId(id).name[lang];
     const name = index === stops.length - 1 ? label('loop.return') : html(place);
@@ -103,11 +113,11 @@ function walkingLoop() {
 function explore() {
  main.innerHTML=`<div class="wrap explore-page">
  <section class="hero"><div class="hero-copy"><div class="eyebrow geo-tag"><span></span>${label('hero.region')}</div><h1>${label('hero.lead')} <em>${label('hero.city')}</em><b>${label('hero.period')}</b></h1><p>${label('hero.description')}</p></div><div class="hero-picture"><img alt="" src="./assets/station-engraving.webp"><span>${label('hero.coordinates')}</span></div></section>
- <div class="discover-grid"><section class="map-section"><div class="heading-row"><h2>${icon('map',22)}${label('map.title')}</h2><span class="map-count"><i></i>${label('counts.' + new Intl.PluralRules(lang).select(sites.length), {count:sites.length})}</span></div>
+ <div class="discover-grid"><section class="map-section"><div class="heading-row"><h2>${icon('map',22)}${label('map.title')}</h2><span class="map-count"><i></i>${label('counts.' + new Intl.PluralRules(locale()).select(sites.length), {count:sites.length})}</span></div>
  <div class="map-shell"><div class="map-view"><div id="map"></div><span class="map-tag">${icon('pin',13)} ${label('map.tag')}</span><div class="map-controls"><button id="zoom-in" aria-label="${label('map.zoomIn')}">${icon('plus',17)}</button><button id="zoom-out" aria-label="${label('map.zoomOut')}">${icon('minus',17)}</button></div><span class="north" aria-hidden="true">${label('map.north')}<i></i></span></div><div id="location-bar" aria-live="polite"></div></div></section>
  <section class="near-section"><div class="heading-row"><h2>${icon('pin',22)}<span id="near-title"></span></h2><button class="link-btn" data-all>${label('nearby.all')} ${icon('right',16)}</button></div><div id="near-cards"></div></section></div>
  <section class="field-note" id="field-note">${fieldNote()}</section>
- ${walkingLoop()}</div>`;
+ ${walkingLoopSection()}</div>`;
   nearby();locationBar();updateMap();
   document.querySelector('#zoom-in').onclick=()=>map.zoom(1);
   document.querySelector('#zoom-out').onclick=()=>map.zoom(-1);
@@ -148,8 +158,8 @@ function allPlaces() {
  modal(`<div class="directory"><div class="eyebrow">${label('directory.region')}</div><h2>${html(title)}</h2><label class="search">${icon('search')}<input type="search" id="site-search" placeholder="${label('directory.search')}" aria-label="${label('directory.search')}"></label><div class="filters">${['all','architecture','culture','history','parks'].map(k=>`<button data-filter="${k}" aria-pressed="${k==='all'}">${html(k==='all'?u('directory.all'):category(k))}</button>`).join('')}</div><div class="directory-results"></div></div>`,title);
  let filter='all';
  function refresh(){
- const q=sheet.querySelector('input').value.trim().toLocaleLowerCase();
- const found=ranked().filter(s=>(filter==='all'||s.category===filter)&&[s.name.en,s.name.ru,s.address].some(v=>v.toLocaleLowerCase().includes(q)));
+ const q=sheet.querySelector('input').value.trim().toLocaleLowerCase(locale());
+ const found=ranked().filter(s=>(filter==='all'||s.category===filter)&&[...Object.values(s.name),s.address].some(v=>String(v).toLocaleLowerCase(locale()).includes(q)));
  sheet.querySelector('.directory-results').innerHTML=found.map(card).join('') || `<p>${label('directory.empty')}</p>`;
  }
  sheet.querySelector('input').oninput=refresh;
@@ -170,7 +180,7 @@ sheet.addEventListener('close',()=>{
 sheet.addEventListener('click',e=>{if(e.target!==sheet)return;const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()});
 function render() {
   stopVoice();
-  view=currentView();document.documentElement.lang=lang;
+  view=currentView();document.documentElement.lang=htmlLang(lang);
   document.title=u('document.title',{section:u('nav.'+view),brand:u('brand.name')});
   if(sheet.open)sheet.close();map?.destroy();map=null;
   header();
@@ -188,4 +198,6 @@ function render() {
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
 render();
+const requestedStop = params.get('stop');
+if (requestedStop && byId(requestedStop) && currentView()==='explore') openSite(requestedStop);
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(error=>console.warn('Offline setup:',error.message));

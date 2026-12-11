@@ -1,6 +1,6 @@
-# Melbourne Field Guide — English and Russian text
+# Melbourne Field Guide — source text
 
-This file supplies the guide, its spoken narration and the text on the screen. To change a passage on GitHub, choose **Edit this file** (the pencil), change the English or Russian text, then commit your edit to `main`. GitHub Actions republishes the guide and records any changed narration. Keep the identifiers in backticks, the language headings and the bold field names in place. You can add paragraph breaks within a story. In the short-text tables, keep placeholders such as `%count%` in both languages.
+This file supplies the guide, its spoken narration, the text on the screen and the public landing pages. English and Russian are the published languages. To add another language, follow [RUNBOOK.md](RUNBOOK.md): `languages.js` lists the published languages, and every table here gains one column with a matching `####` heading on each place. To change a passage on GitHub, choose **Edit this file** (the pencil), change the text, then commit your edit to `main`. GitHub Actions republishes the guide and records any changed narration. Keep the identifiers in backticks, the language headings and the bold field names in place. You can add paragraph breaks within a story. In the short-text tables, keep placeholders such as `%count%` the same in every language column.
 
 [Landmarks and parks](#landmarks-and-parks) · [History](#history) · [Transport](#transport) · [Page and interface text](#page-and-interface-text)
 
@@ -1797,3 +1797,37 @@ On the tram network, an accessible journey needs both a level-access stop and a 
 | `ui.loop.title` | A short loop from the station | Короткая прогулка от вокзала |
 | `ui.loop.intro` | Start under the clocks. Cross at the lights to Federation Square, then cross Flinders Street at the marked crossing near the square and walk to Hosier Lane. Return along Flinders Street past St Paul’s Cathedral and cross back to the station. Allow extra time to stop and look. | Начните под часами вокзала. По светофору перейдите к площади Федерации, затем у площади перейдите Флиндерс-стрит по пешеходному переходу и дойдите до Хозиер-лейн. Возвращайтесь по Флиндерс-стрит мимо собора Святого Павла и перейдите дорогу обратно к вокзалу. Оставьте время на остановки. |
 | `ui.loop.return` | Return to the station clocks | Вернуться к часам на вокзале |
+
+### seo.landing
+
+| Key | English | Русский |
+| --- | --- | --- |
+| `seo.landing.audioBody` | Open a place in the guide and tap Listen to the guide. English is read by Jarrah and Russian by Polina. The first play needs a connection; that phone can then play the same recording offline. There is no account to create. | Откройте место в путеводителе и нажмите «Слушать аудиогид». По-английски читает Jarrah, по-русски — Полина. Первое прослушивание требует интернета; затем этот же телефон может воспроизвести запись без сети. Учётная запись не нужна. |
+| `seo.landing.audioTitle` | How the audio works | Как устроено аудио |
+| `seo.landing.coversBody` | Every place on the guide’s map has a short history. There are also chapters on the city’s past, and practical notes on trams and everyday prices. The map, photos and stories open in the guide. | У каждого места на карте путеводителя есть короткая история. Есть главы о прошлом города и практические заметки о трамваях и повседневных ценах. Карта, фотографии и рассказы открываются в путеводителе. |
+| `seo.landing.coversTitle` | What the guide covers | Что входит в путеводитель |
+| `seo.landing.description` | A free self-guided map and audio walk through central Melbourne, made for my mum. Read the stops and listen on your phone. This does not book a person to guide you. | Бесплатный самостоятельный аудиогид и карта центра Мельбурна, собранные для мамы. Читайте остановки и слушайте на телефоне. Это не экскурсия с живым гидом. |
+| `seo.landing.heading` | An audio guide to Melbourne, in English | Аудиогид по Мельбурну на русском |
+| `seo.landing.imageAlt` | Illustrated older mother exploring Melbourne with her phone and audio guide, beside Flinders Street Station and a green tram. | Иллюстрация: пожилая мама гуляет по Мельбурну с телефоном и аудиогидом, рядом вокзал Флиндерс-стрит и зелёный трамвай. |
+| `seo.landing.lede` | This guide was made for my mum, so we could walk Melbourne’s city centre together with a map, short stories and audio on her phone. You can use it the same way. It is not a tour you reserve, and nobody will meet you at the station. | Этот путеводитель сделан для мамы, чтобы можно было вместе гулять по центру Мельбурна: карта, короткие рассказы и аудио на её телефоне. Им можно пользоваться так же. Это не экскурсия по записи, и у вокзала вас никто не встречает. |
+| `seo.landing.open` | Open the guide | Открыть путеводитель |
+| `seo.landing.practicalBody` | The guide’s local notes explain the Free Tram Zone and where to check current tickets and fares. Fares and opening hours change, so this page does not quote them. Cross at the lights and leave time to stop. | В заметках путеводителя объясняется бесплатная трамвайная зона и где проверить актуальные билеты и тарифы. Тарифы и часы работы меняются, поэтому здесь они не указаны. Переходите дорогу на светофоре и оставьте время на остановки. |
+| `seo.landing.practicalLink` | Open local information | Открыть полезную информацию |
+| `seo.landing.practicalTitle` | Practical walking information | Практическая информация для прогулки |
+| `seo.landing.routeBody` | One short loop starts under the clocks at Flinders Street Station, crosses to Federation Square and Hosier Lane, and returns past St Paul’s Cathedral. The route page uses the guide’s own directions. Allow extra time to look. It is one way to walk, not the only way to use the guide. | Короткая петля начинается под часами вокзала Флиндерс-стрит, ведёт к площади Федерации и Хозиер-лейн и возвращается мимо собора Святого Павла. На странице маршрута — те же указания, что и в путеводителе. Оставьте время, чтобы посмотреть вокруг. Это один способ пройтись, а не единственный способ пользоваться путеводителем. |
+| `seo.landing.routeLink` | Read the walking route | Читать пешеходный маршрут |
+| `seo.landing.routeTitle` | One walking route | Один пеший маршрут |
+| `seo.landing.selfGuided` | Self-guided audio and map. Not a booked tour. | Самостоятельные аудио и карта. Это не заказанная экскурсия. |
+| `seo.landing.title` | An audio guide to Melbourne, in English | Аудиогид по Мельбурну на русском |
+
+### seo.route
+
+| Key | English | Русский |
+| --- | --- | --- |
+| `seo.route.back` | About this guide | Об этом путеводителе |
+| `seo.route.description` | A self-guided loop from Flinders Street Station past Federation Square, Hosier Lane and St Paul’s Cathedral. The directions are the guide’s own words. Walking the streets does not need a ticket. | Самостоятельная прогулка от вокзала Флиндерс-стрит мимо площади Федерации, Хозиер-лейн и собора Святого Павла. Указания совпадают с текстом путеводителя. Чтобы идти по улицам, билет не нужен. |
+| `seo.route.directionsTitle` | Directions | Как идти |
+| `seo.route.heading` | A walking route through central Melbourne | Пешеходный маршрут по центру Мельбурна |
+| `seo.route.note` | This page follows the same short loop as the guide. The directions below are the guide’s own wording. It does not give a duration, a fare or opening hours. | Эта страница повторяет короткую петлю из путеводителя. Указания ниже — его же текст. Здесь нет длительности, цены проезда и часов работы. |
+| `seo.route.stopsTitle` | Stops | Остановки |
+| `seo.route.title` | A walking route through central Melbourne | Пешеходный маршрут по центру Мельбурна |
