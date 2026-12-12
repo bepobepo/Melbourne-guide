@@ -1,41 +1,40 @@
-# Runbook: domain, languages and search
+# Runbook: Cloudflare Pages, audio, and search
 
-This prepares the guide for a custom domain and for more languages. It does not buy a domain, change DNS, submit a sitemap, or publish `main`. English and Russian are the languages on the site today.
+The live guide is the Cloudflare Pages project `melbourne-field-guide`. Until a custom domain is attached, it is served at `https://melbourne-field-guide.pages.dev`. Recordings live in the private R2 bucket `melbourne-guide-audio`, under `audio/<filename>`. A push to `main` runs the Voice guides workflow: test, restore those recordings, rebuild any track whose text changed, and deploy. This file does not buy a domain, change DNS, submit a sitemap, or publish `main`.
 
-The public address is `SITE_ORIGIN` plus `SITE_BASE_PATH` in `site.config.mjs`. Until those are set, every canonical URL, social image and sitemap entry uses `https://bepobepo.github.io/Melbourne-guide/`. Links inside the pages are relative, so the same HTML works in that project folder and at a domain root.
+`npm run content:build` writes canonical URLs, `sitemap.xml` and `robots.txt` from `SITE_ORIGIN` and `SITE_BASE_PATH`. Both default to `https://melbourne-field-guide.pages.dev` and `/`. Set them in the environment before that command when the public address changes. The Pages assembly copies the files that command already wrote. Links inside the pages are relative.
 
-## Update the words
+## GitHub Actions secrets and variables
 
-Edit [GUIDE.md](GUIDE.md). That file is the prose for the app, the narration and the pages under `en/` and `ru/`. Then run `npm run content:build` (or `npm test`, which builds first). Commit `GUIDE.md` and the generated pages, `sitemap.xml`, `robots.txt`, `install.html` and `photo-credits.html`. Merging to `main` is what publishes. A push to `main` starts the Voice guides workflow.
+Add these under Settings → Secrets and variables → Actions.
 
-Do not paste the same paragraph into a second file. The walking loop in `walking-route.js` is the stop list for both the map page and `/walking-route/`.
+Secrets:
 
-## Choose a domain
+- `CLOUDFLARE_API_TOKEN`. Needs Cloudflare Pages edit, plus R2 object read and write on `melbourne-guide-audio` (`Workers R2 Storage Read` and `Workers R2 Storage Write`, or the bucket item equivalents).
+- `CLOUDFLARE_ACCOUNT_ID`. The 32-character account id.
+- `ELEVENLABS_API_KEY`. Optional. Set it only when a future edit must record an ElevenLabs language. A normal deploy restores the existing files and does not call ElevenLabs.
+- `INWORLD_API_KEY`. Optional in the same way, for an English or Russian text change. Jarrah and Polina stay on Inworld.
 
-Pick one hostname and buy it yourself. An ordinary `.com` is often about £10–£25 a year; check the registrar’s price before paying. `melbournefieldguide.com` is only an example. This repository does not register it.
+Variables, once `melbourneguide.app` is attached:
 
-Use the domain with the current GitHub Pages site. Do not move hosts just to have a custom name. The workflow already publishes with GitHub Actions. For an Actions site, GitHub reads the custom domain from **Settings → Pages**, and a `CNAME` file in the artifact is not what turns the domain on. The build still writes `CNAME` when `SITE_ORIGIN` is not a `github.io` host, so the artifact shows the intended name.
+- `SITE_ORIGIN` = `https://melbourneguide.app`
+- `SITE_BASE_PATH` = `/`
 
-Suggested order, after the name is yours:
+Leave both unset until then. The workflow falls back to `https://melbourne-field-guide.pages.dev` and `/`.
 
-1. In the repository, open **Settings → Pages → Custom domain** and save the hostname you want people to see, for example `melbournefieldguide.com`. Add the domain on GitHub before the DNS change, which is what GitHub recommends to avoid someone else hosting on that name.
-2. At the DNS host, point the name at GitHub Pages and remove old records for the same host. GitHub’s current addresses for an apex name are:
-   - `A`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `www`: a `CNAME` to `bepobepo.github.io`, with no repository name on the end
-   Confirm the numbers in [GitHub’s custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) on the day you change them. DNS can take a while to settle.
-3. Use one canonical host. If the Pages setting is the apex, also add the `www` record so GitHub can redirect `www` to the apex. Then turn on **Enforce HTTPS** once the certificate is ready.
-4. Set the repository variables `SITE_ORIGIN` to `https://melbournefieldguide.com` and `SITE_BASE_PATH` to `/`. Run the Voice guides workflow so the published HTML, sitemap and `CNAME` use that origin together. Check one Russian page’s canonical link before telling a search engine about the site.
-5. If narration is served by the voice worker, add the new origin to the worker’s `ALLOWED_ORIGINS`. The worker still synthesizes English and Russian through Inworld.
-6. GitHub Pages redirects the old `bepobepo.github.io/Melbourne-guide/` URL to the custom domain once the domain is active. Confirm that redirect on a real request. Do not add a second redirect in the site.
+## Attach melbourneguide.app
 
-`robots.txt` in this project only controls crawling when the site is the hostname root. On `bepobepo.github.io` the host’s robots file is not this one. The custom domain is what makes `https://<your-domain>/robots.txt` the file crawlers read. The generated file allows crawling and points at the sitemap.
+1. Buy `melbourneguide.app`. This repository does not register it.
+2. In the Cloudflare dashboard, open **Workers & Pages → melbourne-field-guide → Custom domains → Set up a custom domain**, and enter `melbourneguide.app`.
+3. If the domain’s DNS is on Cloudflare, accept the record it adds. If DNS is elsewhere, create the CNAME Cloudflare shows. Use one hostname as the public address. Pages serves HTTPS for that name.
+4. Set the `SITE_ORIGIN` and `SITE_BASE_PATH` variables above, then run the Voice guides workflow. Check that a Russian page’s canonical link is `https://melbourneguide.app/ru/` before telling a search engine about the site.
+5. Cloudflare Pages does not use a `CNAME` file in the upload. Do not add one.
 
 ## Search engines
 
-Do this after the domain serves the new pages. Nothing here has been submitted.
+Do this after `melbourneguide.app` answers on HTTPS. Nothing here has been submitted.
 
-**Google Search Console.** Add a domain property (or a URL-prefix property for `https://<your-domain>/`). Verify it with the DNS TXT record Search Console shows. Submit `https://<your-domain>/sitemap.xml`. Use URL inspection on `https://<your-domain>/ru/` and on `https://<your-domain>/ru/walking-route/`.
+**Google Search Console.** Add a domain property for `melbourneguide.app`, or a URL-prefix property for `https://melbourneguide.app/`. Verify it with the DNS TXT record Search Console shows. Submit `https://melbourneguide.app/sitemap.xml`. Inspect `https://melbourneguide.app/ru/` and `https://melbourneguide.app/ru/walking-route/`.
 
 **Bing Webmaster Tools.** Add the same site, verify it, and submit the same sitemap.
 
@@ -43,9 +42,15 @@ Do this after the domain serves the new pages. Nothing here has been submitted.
 
 Google’s own guidance is that its AI answers use the same crawlable text, titles and links as ordinary search. These pages put that text in the HTML. No extra AI file is required, and none of this promises a ranking.
 
+## Update the words
+
+Edit [GUIDE.md](GUIDE.md). That file is the prose for the app, the narration and every language page. Then run `npm run content:build` (or `npm test`, which builds first). Commit `GUIDE.md` and the generated pages. Merging to `main` publishes. The workflow downloads current MP3s from R2, records only tracks whose text changed, uploads those new files back to `audio/<filename>`, and deploys.
+
+Do not paste the same paragraph into a second file. The walking loop in `walking-route.js` is the stop list for both the map page and `/walking-route/`.
+
 ## Add a language and its audio
 
-These languages are already in `languages.js` and in `GUIDE.md`, with text on the site and no recordings yet: Simplified Chinese (`zh-hans`), Traditional Chinese (`zh-hant`), Japanese (`ja`), Korean (`ko`), Vietnamese (`vi`), Indonesian (`id`), Hindi (`hi`), Spanish (`es`), French (`fr`), German (`de`) and Italian (`it`). Each has an ElevenLabs voice ID. Recordings use `eleven_v4` and send that language’s `language_code`. The player shows that the recording is not available yet and does not request a missing file. `npm run voice:generate` skips them unless `ELEVENLABS_API_KEY` is set, so a normal build does not spend ElevenLabs credit.
+Simplified Chinese (`zh-hans`), Traditional Chinese (`zh-hant`), Japanese (`ja`), Korean (`ko`), Vietnamese (`vi`), Indonesian (`id`), Hindi (`hi`), Spanish (`es`), French (`fr`), German (`de`) and Italian (`it`) each have an ElevenLabs voice ID. New recordings use `eleven_v4` and send that language’s `language_code`. The current MP3s are in R2. The player requests a file only after the deploy copies it; a missing file shows “not available yet” and is not fetched. `npm run voice:generate` calls ElevenLabs only when `ELEVENLABS_API_KEY` is set and the text has no matching receipt, so a normal deploy does not spend credit.
 
 Narration size, counted as Unicode characters in the 18 tracks that would be sent (16 places, plus history, plus transport). English is 21,649 and Russian is 22,017; those stay on Inworld. The ElevenLabs languages add up to 203,144 characters:
 

@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { makeInventory } from './prepare-offline.mjs';
 import { allTracks, assetPath } from '../voice-tracks.js';
 import { languages } from '../languages.js';
-import { readSiteConfig, customDomainHost } from '../site.config.mjs';
 import { audioReadyModule } from './audio-ready.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -32,8 +31,6 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     await copyFile(join(root, name), join(destination, name));
   }
 }
-const domainHost = customDomainHost(readSiteConfig());
-if (domainHost) await writeFile(join(destination, 'CNAME'), domainHost + '\n');
 await writeFile(join(destination, 'voice-config.js'), 'export const voiceEndpoint = ' + JSON.stringify(worker) + ';\n');
 // Inworld tracks can be synthesized by the worker. ElevenLabs languages are files.
 const staticTracks = allTracks().filter(track => !worker || track.provider !== 'inworld');

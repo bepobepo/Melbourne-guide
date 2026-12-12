@@ -30,6 +30,7 @@ await write('install.html', renderInstall(text));
 const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
+// Canonical URLs are fixed here, before the Pages artifact is assembled.
 const config = readSiteConfig();
 const home = siteUrl('', config);
 const social = siteUrl('assets/melbourne-field-guide-social-v3.jpg', config);

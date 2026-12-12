@@ -1,9 +1,10 @@
 // Public origin and base path for canonical URLs, social images and the sitemap.
-// The default is the current GitHub Pages project. A custom domain is a rebuild
-// with SITE_ORIGIN and SITE_BASE_PATH set. Do not put a placeholder host here.
+// content:build and the Pages assembly both read this. The default is the
+// Cloudflare Pages project. Set SITE_ORIGIN to https://melbourneguide.app and
+// SITE_BASE_PATH to / when that domain is attached. Do not publish a placeholder host.
 
-const DEFAULT_ORIGIN = 'https://bepobepo.github.io';
-const DEFAULT_BASE_PATH = '/Melbourne-guide/';
+const DEFAULT_ORIGIN = 'https://melbourne-field-guide.pages.dev';
+const DEFAULT_BASE_PATH = '/';
 
 export function readSiteConfig(env = process.env) {
   const originValue = String(env.SITE_ORIGIN ?? '').trim() || DEFAULT_ORIGIN;
@@ -12,7 +13,7 @@ export function readSiteConfig(env = process.env) {
   try {
     originUrl = new URL(originValue);
   } catch {
-    throw new Error('SITE_ORIGIN must be an https origin such as https://bepobepo.github.io.');
+    throw new Error('SITE_ORIGIN must be an https origin such as https://melbourne-field-guide.pages.dev.');
   }
   if (originUrl.protocol !== 'https:' || originUrl.username || originUrl.password
       || originUrl.pathname !== '/' || originUrl.search || originUrl.hash) {
@@ -22,19 +23,11 @@ export function readSiteConfig(env = process.env) {
   if (!basePath.startsWith('/')) basePath = '/' + basePath;
   if (!basePath.endsWith('/')) basePath += '/';
   if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath)) {
-    throw new Error('SITE_BASE_PATH must be a root-relative directory such as /Melbourne-guide/ or /.');
+    throw new Error('SITE_BASE_PATH must be a root-relative directory such as /.');
   }
   return { origin: originUrl.origin, basePath };
 }
 
 export function siteUrl(path = '', config = readSiteConfig()) {
   return config.origin + config.basePath + String(path).replace(/^\/+/, '');
-}
-
-// GitHub Actions Pages ignores a CNAME file and uses the repository setting.
-// The hostname is still useful for a branch publish and for checking the artifact.
-export function customDomainHost(config = readSiteConfig()) {
-  const host = new URL(config.origin).hostname;
-  if (host === 'github.io' || host.endsWith('.github.io')) return null;
-  return host;
 }

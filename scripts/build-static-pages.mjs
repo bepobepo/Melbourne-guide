@@ -298,9 +298,7 @@ ${urls.join('\n')}
 }
 
 function robots(config) {
-  return `# Applies when this site is served at the hostname root, which a custom domain provides.
-# A copy at /Melbourne-guide/robots.txt does not control crawling of bepobepo.github.io.
-User-agent: *
+  return `User-agent: *
 Allow: /
 
 Sitemap: ${siteUrl('sitemap.xml', config)}
