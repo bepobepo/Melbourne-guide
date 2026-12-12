@@ -2,6 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ElevenLabsError, synthesizeElevenLabs } from '../backend/elevenlabs.js';
 import { completeMp3 } from '../mp3.js';
+import { languages } from '../languages.js';
+import { getTrack } from '../voice-tracks.js';
+
+const chosenVoices = {
+  'zh-hans': ['MI36FIkp9wRP7cpWKPTl', 'zh'],
+  'zh-hant': ['9lHjugDhwqoxA5MhX0az', 'zh'],
+  ja: ['3JDquces8E8bkmvbh6Bc', 'ja'],
+  ko: ['ZJCNdZEjYwkOElxugmW2', 'ko'],
+  vi: ['qByVAGjXwGlkcRDJoiHg', 'vi'],
+  id: ['plgKUYgnlZ1DCNh54DwJ', 'id'],
+  hi: ['zT03pEAEi0VHKciJODfn', 'hi'],
+  es: ['Y4HwpMNrBWN5dFKi5Lw8', 'es'],
+  fr: ['aQROLel5sQbj1vuIVi6B', 'fr'],
+  de: ['FTNCalFNG5bRnkkaP5Ug', 'de'],
+  it: ['gfKKsLN1k0oYYN9n2dXX', 'it'],
+};
 
 function frame() {
   const bytes = Buffer.alloc(417);
@@ -14,6 +30,37 @@ async function read(stream) {
   for await (const chunk of stream) chunks.push(chunk);
   return Buffer.concat(chunks);
 }
+
+test('published ElevenLabs languages use eleven_v4 and the chosen voices', () => {
+  for (const [code, [voiceId, languageCode]] of Object.entries(chosenVoices)) {
+    const language = languages.find(item => item.code === code);
+    const track = getTrack('site/flinders', code);
+    assert.equal(language.voice.provider, 'elevenlabs');
+    assert.equal(language.voice.voiceId, voiceId);
+    assert.equal(track.voiceId, voiceId);
+    assert.equal(track.modelId, 'eleven_v4');
+    assert.equal(track.languageCode, languageCode);
+  }
+  assert.equal(getTrack('site/flinders', 'en').voiceId, 'Jarrah');
+  assert.equal(getTrack('site/flinders', 'ru').voiceId, 'Polina');
+});
+
+test('the default ElevenLabs model is eleven_v4 and sends language_code', async () => {
+  let body;
+  const stream = await synthesizeElevenLabs({
+    text: 'Walk together through the gardens.',
+    voiceId: 'ABCDEFGH12345678',
+    languageCode: 'zh',
+  }, 'test-key', {
+    fetch: async (url, options) => {
+      body = JSON.parse(options.body);
+      return new Response(frame(), { status: 200, headers: { 'content-type': 'audio/mpeg' } });
+    },
+  });
+  assert.ok(completeMp3(await read(stream)));
+  assert.equal(body.model_id, 'eleven_v4');
+  assert.equal(body.language_code, 'zh');
+});
 
 test('an ElevenLabs track is one MP3 and does not send language_code to multilingual v2', async () => {
   const requests = [];

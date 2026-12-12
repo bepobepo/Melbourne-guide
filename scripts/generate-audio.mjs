@@ -76,7 +76,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     const selected = tracksForRun(allTracks());
     const skipped = allTracks().length - selected.length;
     if (skipped) {
-      console.log('Skipped ' + skipped + ' ElevenLabs tracks. Set ELEVENLABS_API_KEY and replace the placeholder voice IDs in languages.js before recording them.');
+      console.log('Skipped ' + skipped + ' ElevenLabs tracks. Set ELEVENLABS_API_KEY before recording them.');
     }
     const result = await generateAudio({
       directory,

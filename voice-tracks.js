@@ -34,7 +34,7 @@ export function getTrack(id, lang) {
   const provider = voice.provider || 'inworld';
   // Keep the Inworld revision input unchanged so existing recordings stay cached.
   const revision = revisionFor(provider === 'elevenlabs'
-    ? [text, voice.voiceId, voice.language, provider, voice.modelId || 'eleven_multilingual_v2']
+    ? [text, voice.voiceId, voice.language, provider, voice.modelId || 'eleven_v4']
     : [text, voice.voiceId, voice.language, TTS_SETTINGS]);
   return {
     id,
@@ -43,7 +43,7 @@ export function getTrack(id, lang) {
     voiceId: voice.voiceId,
     language: voice.language,
     provider,
-    modelId: voice.modelId || (provider === 'elevenlabs' ? 'eleven_multilingual_v2' : null),
+    modelId: voice.modelId || (provider === 'elevenlabs' ? 'eleven_v4' : null),
     languageCode: voice.languageCode || null,
     revision,
   };

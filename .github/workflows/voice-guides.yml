@@ -54,7 +54,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/recordings
-          key: voice-mp3-v1-${{ hashFiles('GUIDE.md', 'sites.js', 'guides.js', 'voice-tracks.js') }}
+          key: voice-mp3-v1-${{ hashFiles('GUIDE.md', 'sites.js', 'guides.js', 'voice-tracks.js', 'languages.js', 'backend/elevenlabs.js') }}
           restore-keys: |
             voice-mp3-v1-
       - name: Generate missing recordings

@@ -1,8 +1,7 @@
 // Published languages. The switcher, static pages, hreflang links and narration
 // all read this list. English and Russian use the existing Inworld voices.
-// The other languages are text-first: their voiceId values are placeholders.
-// Replace each voiceId with a real ElevenLabs voice before npm run voice:generate.
-// That command is not run unless ELEVENLABS_API_KEY is set, and it spends credit.
+// The other languages use ElevenLabs eleven_v4 with the voice IDs below.
+// npm run voice:generate records them only when ELEVENLABS_API_KEY is set, and that spends credit.
 
 export const languages = Object.freeze([
   Object.freeze({
@@ -37,7 +36,7 @@ export const languages = Object.freeze([
     labelHeading: '简体中文',
     shortKey: 'language.zh-hans',
     nameKey: 'language.zhHans',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeZhHansVoice', language: 'zh' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'MI36FIkp9wRP7cpWKPTl', language: 'zh', languageCode: 'zh' }),
   }),
   Object.freeze({
     code: 'zh-hant',
@@ -48,7 +47,7 @@ export const languages = Object.freeze([
     labelHeading: '繁體中文',
     shortKey: 'language.zh-hant',
     nameKey: 'language.zhHant',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeZhHantVoice', language: 'zh' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: '9lHjugDhwqoxA5MhX0az', language: 'zh', languageCode: 'zh' }),
   }),
   Object.freeze({
     code: 'ja',
@@ -59,7 +58,7 @@ export const languages = Object.freeze([
     labelHeading: '日本語',
     shortKey: 'language.ja',
     nameKey: 'language.japanese',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeJapaneseVoice', language: 'ja' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: '3JDquces8E8bkmvbh6Bc', language: 'ja', languageCode: 'ja' }),
   }),
   Object.freeze({
     code: 'ko',
@@ -70,7 +69,7 @@ export const languages = Object.freeze([
     labelHeading: '한국어',
     shortKey: 'language.ko',
     nameKey: 'language.korean',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeKoreanVoice01', language: 'ko' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ZJCNdZEjYwkOElxugmW2', language: 'ko', languageCode: 'ko' }),
   }),
   Object.freeze({
     code: 'vi',
@@ -81,7 +80,7 @@ export const languages = Object.freeze([
     labelHeading: 'Tiếng Việt',
     shortKey: 'language.vi',
     nameKey: 'language.vietnamese',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeVietnamVoice', language: 'vi' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'qByVAGjXwGlkcRDJoiHg', language: 'vi', languageCode: 'vi' }),
   }),
   Object.freeze({
     code: 'id',
@@ -92,7 +91,7 @@ export const languages = Object.freeze([
     labelHeading: 'Bahasa Indonesia',
     shortKey: 'language.id',
     nameKey: 'language.indonesian',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeIndoVoice0001', language: 'id' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'plgKUYgnlZ1DCNh54DwJ', language: 'id', languageCode: 'id' }),
   }),
   Object.freeze({
     code: 'hi',
@@ -103,7 +102,7 @@ export const languages = Object.freeze([
     labelHeading: 'हिन्दी',
     shortKey: 'language.hi',
     nameKey: 'language.hindi',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeHindiVoice001', language: 'hi' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'zT03pEAEi0VHKciJODfn', language: 'hi', languageCode: 'hi' }),
   }),
   Object.freeze({
     code: 'es',
@@ -114,7 +113,7 @@ export const languages = Object.freeze([
     labelHeading: 'Español',
     shortKey: 'language.es',
     nameKey: 'language.spanish',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeSpanishVoice1', language: 'es' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'Y4HwpMNrBWN5dFKi5Lw8', language: 'es', languageCode: 'es' }),
   }),
   Object.freeze({
     code: 'fr',
@@ -125,7 +124,7 @@ export const languages = Object.freeze([
     labelHeading: 'Français',
     shortKey: 'language.fr',
     nameKey: 'language.french',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeFrenchVoice001', language: 'fr' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'aQROLel5sQbj1vuIVi6B', language: 'fr', languageCode: 'fr' }),
   }),
   Object.freeze({
     code: 'de',
@@ -136,7 +135,7 @@ export const languages = Object.freeze([
     labelHeading: 'Deutsch',
     shortKey: 'language.de',
     nameKey: 'language.german',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeGermanVoice001', language: 'de' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'FTNCalFNG5bRnkkaP5Ug', language: 'de', languageCode: 'de' }),
   }),
   Object.freeze({
     code: 'it',
@@ -147,7 +146,7 @@ export const languages = Object.freeze([
     labelHeading: 'Italiano',
     shortKey: 'language.it',
     nameKey: 'language.italian',
-    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ReplaceMeItalianVoice01', language: 'it' }),
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'gfKKsLN1k0oYYN9n2dXX', language: 'it', languageCode: 'it' }),
   }),
 ]);
 

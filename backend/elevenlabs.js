@@ -2,7 +2,7 @@ import { Readable } from 'node:stream';
 import { completeMp3, joinMp3 } from '../mp3.js';
 
 const ENDPOINT = 'https://api.elevenlabs.io/v1/text-to-speech/';
-const DEFAULT_MODEL = 'eleven_multilingual_v2';
+const DEFAULT_MODEL = 'eleven_v4';
 const PART_LIMIT = 8000;
 const MAX_TEXT = 40000;
 const MAX_AUDIO_BYTES = 16 * 1024 * 1024;
@@ -39,8 +39,8 @@ function splitNarration(text) {
 async function synthesizePart(track, apiKey, text, options) {
   const modelId = track.modelId || DEFAULT_MODEL;
   const body = { text, model_id: modelId };
-  // language_code is rejected by eleven_multilingual_v2. Send it only for a model that accepts it.
-  if (track.languageCode && modelId !== DEFAULT_MODEL) body.language_code = track.languageCode;
+  // eleven_multilingual_v2 rejects language_code. eleven_v4 accepts it.
+  if (track.languageCode && modelId !== 'eleven_multilingual_v2') body.language_code = track.languageCode;
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const timeoutMs = options.timeoutMs ?? 120000;
   const signal = options.signal ?? AbortSignal.timeout(timeoutMs);
