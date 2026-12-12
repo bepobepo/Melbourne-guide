@@ -1,12 +1,12 @@
 # Melbourne Field Guide
 
-A map, illustrated stops, history and local information for walking together in Melbourne’s CBD. The guide includes English and Russian.
+A map, illustrated stops, history and local information for walking together in Melbourne’s CBD. Thirteen languages are published. English and Russian have narration today. The others can be read now, and their recordings are added later. The list is `languages.js`. A custom domain and search setup are in [RUNBOOK.md](RUNBOOK.md). This repository does not buy a domain or change DNS.
 
 ## Review or edit the text
 
 [Read the bilingual guide text](GUIDE.md) or [edit it on GitHub](https://github.com/bepobepo/Melbourne-guide/edit/main/GUIDE.md). Each stop has a description, historical background, a question, an answer and an image description in both languages. The same file holds the history chapters, transport advice and interface wording. Coordinates and image files are maintained separately from the prose.
 
-Commit your changes to `main` to rebuild the site. The voice generator uses the edited text to refresh the affected recordings. If you edit locally, run `npm run content:build` to regenerate the display files, or use `npm start`.
+Commit your changes to `main` to rebuild the site. The voice generator uses the edited text to refresh the affected recordings. If you edit locally, run `npm run content:build` to regenerate the display files, or use `npm start`. The same command writes a public introduction and walking-route page for every language in `languages.js`, plus `sitemap.xml` and `robots.txt`. Those pages contain the guide text in the HTML. The app reads `?lang=` before a saved choice, and the language buttons still remember a choice on that phone.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Run `npm run prepare:offline` after editing app files or assets. This updates `p
 
 ## Voice guides
 
-Open a landmark, History, or Local info and tap **Listen to the guide**. Jarrah narrates the English text and Polina narrates the Russian text. When the player shows **Available offline on this device**, that recording can be played again in the same browser or installed app without a download. Each phone and language has its own recordings. If the browser clears its storage, listen once online again.
+Open a landmark, History, or Local info and tap **Listen to the guide**. Jarrah narrates the English text and Polina narrates the Russian text. Other languages can be read before their recordings exist. The player says the recording is not available yet and does not request a missing file. How to record them with ElevenLabs is in [RUNBOOK.md](RUNBOOK.md). English and Russian recordings stay on these voices unless their text changes. When the player shows **Available offline on this device**, that recording can be played again in the same browser or installed app without a download. Each phone and language has its own recordings. If the browser clears its storage, listen once online again.
 
 ## Publish on GitHub Pages
 

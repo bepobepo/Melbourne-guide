@@ -1,8 +1,11 @@
-import { cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { access, cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeInventory } from './prepare-offline.mjs';
 import { allTracks, assetPath } from '../voice-tracks.js';
+import { languages } from '../languages.js';
+import { readSiteConfig, customDomainHost } from '../site.config.mjs';
+import { audioReadyModule } from './audio-ready.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const destination = resolve(process.argv[2]);
@@ -19,20 +22,38 @@ if (worker) {
 // repository metadata, tests and tooling live outside the public directories.
 await mkdir(destination, { recursive: true });
 if ((await readdir(destination)).length) throw new Error('The Pages staging directory must be empty.');
+const languageDirs = new Set(languages.map(language => language.code));
+const publishedFiles = new Set(['sitemap.xml', 'robots.txt']);
 for (const entry of await readdir(root, { withFileTypes: true })) {
   const { name } = entry;
-  if (entry.isDirectory() && ['assets', 'icons', 'fonts'].includes(name)) {
+  if (entry.isDirectory() && (['assets', 'icons', 'fonts'].includes(name) || languageDirs.has(name))) {
     await cp(join(root, name), join(destination, name), { recursive: true });
-  } else if (!name.startsWith('.') && entry.isFile() && ['.html', '.css', '.js', '.webmanifest'].includes(extname(name))) {
+  } else if (!name.startsWith('.') && entry.isFile() && (publishedFiles.has(name) || ['.html', '.css', '.js', '.webmanifest'].includes(extname(name)))) {
     await copyFile(join(root, name), join(destination, name));
   }
 }
+const domainHost = customDomainHost(readSiteConfig());
+if (domainHost) await writeFile(join(destination, 'CNAME'), domainHost + '\n');
 await writeFile(join(destination, 'voice-config.js'), 'export const voiceEndpoint = ' + JSON.stringify(worker) + ';\n');
-if (!worker) {
-  await mkdir(join(destination, 'audio'));
-  for (const track of allTracks()) {
-    const path = assetPath(track).replace(/^\.\/audio\//, '');
-    await copyFile(join(recordings, path), join(destination, 'audio', path));
+// Inworld tracks can be synthesized by the worker. ElevenLabs languages are files.
+const staticTracks = allTracks().filter(track => !worker || track.provider !== 'inworld');
+const copiedEleven = [];
+let audioDir = false;
+for (const track of staticTracks) {
+  const path = assetPath(track).replace(/^\.\/audio\//, '');
+  const source = join(recordings, path);
+  try {
+    await access(source);
+  } catch (error) {
+    if (error.code === 'ENOENT' && track.provider === 'elevenlabs') continue;
+    throw error;
   }
+  if (!audioDir) {
+    await mkdir(join(destination, 'audio'), { recursive: true });
+    audioDir = true;
+  }
+  await copyFile(source, join(destination, 'audio', path));
+  if (track.provider === 'elevenlabs') copiedEleven.push(track.id + '/' + track.lang);
 }
+await writeFile(join(destination, 'audio-ready.js'), audioReadyModule(copiedEleven));
 await writeFile(join(destination, 'precache.js'), await makeInventory(destination));

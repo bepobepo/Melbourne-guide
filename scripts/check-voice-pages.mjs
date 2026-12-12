@@ -1,10 +1,19 @@
+import { readFile } from 'node:fs/promises';
 import { completeMp3 } from '../mp3.js';
 import { allTracks, assetPath } from '../voice-tracks.js';
+import { languages } from '../languages.js';
 
 const site = new URL(process.env.PAGES_URL.replace(/\/?$/, '/'));
 const workerOnly = process.argv.includes('--worker');
 const worker = process.env.VOICE_WORKER_URL;
-const stop = allTracks().filter(track => track.id === 'site/flinders');
+const stop = allTracks().filter(track => track.id === 'site/flinders' && track.provider !== 'elevenlabs');
+
+async function generatedTitle(language, page) {
+  const html = await readFile(new URL(`../${language.code}/${page}index.html`, import.meta.url), 'utf8');
+  const title = html.match(/<title>([^<]*)<\/title>/);
+  if (!title) throw new Error('Generated page is missing a title for ' + language.code + '/' + page);
+  return title[1];
+}
 
 async function assertHtml(path, title) {
   const url = new URL(path, site);
@@ -59,11 +68,21 @@ try {
   if (!workerOnly) {
     await verify(() => assertHtml('./', 'Melbourne Field Guide'));
     await verify(() => assertHtml('install.html', 'Install the guide'));
+    for (const language of languages) {
+      for (const page of ['', 'walking-route/']) {
+        const title = await generatedTitle(language, page);
+        await verify(() => assertHtml(language.code + '/' + page, title));
+      }
+    }
+    await verify(() => assertHtml('sitemap.xml', '/' + languages[0].code + '/'));
+    await verify(() => assertHtml('robots.txt', 'Sitemap:'));
   }
-  const tracks = workerOnly ? stop : worker ? [] : allTracks();
+  // ElevenLabs MP3s are optional until someone generates them. Do not fail the
+  // deploy because those files are not in the artifact yet.
+  const tracks = (workerOnly ? stop : worker ? [] : allTracks()).filter(track => track.provider !== 'elevenlabs');
   for (const track of tracks) await verify(() => assertMp3(track));
-  const result = workerOnly ? 'Worker served current English and Russian recordings.' :
-    `Verified the public guide, installation page and ${tracks.length} static recordings.`;
+  const result = workerOnly ? 'Worker served current recordings (' + stop.map(track => track.lang).join(', ') + ').' :
+    `Verified the public guide, installation page, language pages and ${tracks.length} static recordings.`;
   console.log(process.env.GITHUB_ACTIONS ? '::notice::' + result : result);
 } catch (error) {
   const message = String(error.message).replace(/[\r\n]/g, ' ');
