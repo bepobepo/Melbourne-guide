@@ -21,8 +21,16 @@ import { sansStack, serifStack } from '../scripts/font-stack.mjs';
 const root = new URL('../', import.meta.url);
 const rootPath = fileURLToPath(root);
 const guide = await readFile(new URL('GUIDE.md', root), 'utf8');
-const pages = renderPublicSite(readSiteConfig({}));
-const origin = 'https://melbourne-field-guide.pages.dev/';
+// content:build stamps SITE_ORIGIN into the files on disk before the tests run.
+// Empty config is the published default; readSiteConfig() is the origin in this process.
+const defaultOrigin = 'https://melbourne-field-guide.pages.dev/';
+const siteConfig = readSiteConfig();
+const pages = renderPublicSite(siteConfig);
+const origin = siteConfig.origin + siteConfig.basePath;
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 function canonical(html) {
   return html.match(/<link rel="canonical" href="([^"]+)">/)[1];
@@ -126,7 +134,7 @@ test('a custom domain changes only absolute URLs', () => {
   assert.throws(() => readSiteConfig({ SITE_ORIGIN: 'http://melbourneguide.app' }), /https/);
   assert.throws(() => readSiteConfig({ SITE_ORIGIN: 'https://melbourneguide.app/guide' }), /path/);
   assert.equal(readSiteConfig({ SITE_BASE_PATH: '/' }).basePath, '/');
-  assert.equal(siteUrl('ru/', readSiteConfig({})), origin + 'ru/');
+  assert.equal(siteUrl('ru/', readSiteConfig({})), defaultOrigin + 'ru/');
   const custom = renderPublicSite(config);
   for (const name of Object.keys(pages.files)) {
     assert.equal(pages.files[name].replaceAll(origin, 'https://melbourneguide.app/'), custom.files[name]);
@@ -175,7 +183,7 @@ test('the deployment artifact keeps the app and adds the public pages', async t 
   await assert.rejects(stat(join(dest, 'GUIDE.md')));
   const packed = await readFile(join(dest, 'ru/index.html'), 'utf8');
   assert.match(packed, /Аудиогид по Мельбурну на русском/);
-  assert.match(packed, /rel="canonical" href="https:\/\/melbourne-field-guide\.pages\.dev\/ru\/"/);
+  assert.match(packed, new RegExp('rel="canonical" href="' + escapeRegExp(origin + 'ru/') + '"'));
   const precache = await readFile(join(dest, 'precache.js'), 'utf8');
   assert.match(precache, /\.\/index\.html/);
   assert.match(precache, /\.\/app\.js/);
@@ -236,10 +244,10 @@ test('the dev server serves language directories, the sitemap and robots.txt', a
   assert.equal(bare.status, 200);
   const sitemap = await fetch(base + '/sitemap.xml');
   assert.equal(sitemap.status, 200);
-  assert.match(await sitemap.text(), /melbourne-field-guide\.pages\.dev\/ru\/walking-route\//);
+  assert.match(await sitemap.text(), new RegExp(escapeRegExp(origin + 'ru/walking-route/')));
   const robots = await fetch(base + '/robots.txt');
   assert.equal(robots.status, 200);
-  assert.match(await robots.text(), /Sitemap: https:\/\/melbourne-field-guide\.pages\.dev\/sitemap\.xml/);
+  assert.match(await robots.text(), new RegExp('Sitemap: ' + escapeRegExp(origin + 'sitemap.xml')));
   assert.doesNotMatch(await (await fetch(base + '/robots.txt')).text(), /github\.io/);
   const app = await fetch(base + '/?lang=ru');
   assert.equal(app.status, 200);
