@@ -33,7 +33,12 @@
 .guide-rates { margin: 17px 0; }
 .guide-rates > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #d0d6c8; }
 .guide-rates dt { display: flex; gap: 12px; align-items: center; font-size: 14px; }
-.guide-rates dd { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; overflow-wrap: anywhere; }
+.guide-rates dd { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; overflow-wrap: anywhere; flex: none; }
+.guide-rate-choice { flex-wrap: wrap; }
+.guide-rate-choice dt { min-width: 0; flex: 1 1 auto; }
+.guide-rate-choice select { display: block; width: 100%; max-width: 100%; box-sizing: border-box; margin: 0; padding: 6px 8px; border: 1px solid #a2af9f; border-radius: 8px; background: #fffef8; color: #203f35; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.guide-rate-choice select:focus { outline: 2px solid #496849; outline-offset: 2px; }
+[dir="rtl"] .guide-rate-choice select { text-align: start; }
 .guide-page .guide-rate-note { font-size: 13px; margin-bottom: 6px; }
 [dir="rtl"] .history-timeline { padding-left: 0; padding-right: 18px; border-left: 0; border-right: 1px solid #b5bdb1; }
 [dir="rtl"] .history-chapter::before { left: auto; right: -23px; }
