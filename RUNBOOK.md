@@ -14,6 +14,7 @@ Secrets:
 - `CLOUDFLARE_ACCOUNT_ID`. The 32-character account id.
 - `ELEVENLABS_API_KEY`. Optional. Set it only when a future edit must record an ElevenLabs language. A normal deploy restores the existing files and does not call ElevenLabs.
 - `INWORLD_API_KEY`. Optional in the same way, for an English or Russian text change. Jarrah and Polina stay on Inworld.
+- `POSTHOG_KEY` and `POSTHOG_HOST`. Optional, and only together. Each may be an Actions variable or a secret; the variable is used when both exist. `POSTHOG_HOST` is the HTTPS ingest origin with no path. The build step injects them into the guide and the language pages. Leave either one unset and those pages make no analytics requests.
 
 Variables, once `melbourneguide.app` is attached:
 
@@ -86,4 +87,6 @@ The installed guide caches the map, the app shell, photos and fonts. It does not
 
 ## What to measure
 
-There is no analytics tag on the site, and this change does not add one. After the domain is verified, use Search Console (and Yandex, if you added it) for impressions and clicks, especially queries in Russian and the URLs `/ru/` and `/ru/walking-route/`. Look again after several weeks; useful data can take longer, and a listing is not guaranteed. Visits to the guide itself are not counted unless you later add a privacy-respecting counter. There is no payment flow on the site. If one is connected later, count completed payments separately from search clicks. Add a page per landmark only if these pages, or people using the guide, show that it is worth it.
+Product analytics is optional PostHog. The browser loads it asynchronously, keeps the id in memory only (no cookie and no consent banner), records page views, and does not autocapture clicks or session recordings. Custom events cover language, tab, landmark, audio, near you, currency and outbound links, including calls to action on the language pages. The service worker does not intercept PostHog. If the script fails to load, the installed guide still works.
+
+After the domain is verified, use Search Console (and Yandex, if you added it) for impressions and clicks, especially queries in Russian and the URLs `/ru/` and `/ru/walking-route/`. Look again after several weeks; useful data can take longer, and a listing is not guaranteed. There is no payment flow on the site. If one is connected later, count completed payments separately from search clicks. Add a page per landmark only if these pages, or people using the guide, show that it is worth it.

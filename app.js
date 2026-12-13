@@ -4,8 +4,9 @@ import {mountMap} from './map.js';
 import {renderGuide, activateGuide} from './guides.js';
 import {icon} from './icons.js';
 import {mountVoice, stopVoice} from './voice-player.js';
-import {languages, languageByCode, resolveLanguage} from './languages.js';
+import {languages, languageByCode, resolveLanguage, defaultLanguage} from './languages.js';
 import {walkingLoop} from './walking-route.js';
+import {analytics} from './analytics.js';
 
 const main = document.querySelector('#main');
 const sheet = document.querySelector('#sheet');
@@ -32,7 +33,7 @@ function applyDocumentLanguage() {
 }
 applyDocumentLanguage();
 const locale = () => languageByCode(lang)?.locale || lang;
-let view, selected = 'flinders', map, locationState = 'idle', userLocation = null, locateRequest = 0;
+let view, reportedTab = null, selected = 'flinders', map, locationState = 'idle', userLocation = null, locateRequest = 0;
 function u(key, values = {}) {
   return text('ui.' + key, lang).replace(/%([a-zA-Z]+)%/g, (token, name) => values[name] ?? token);
 }
@@ -59,13 +60,16 @@ function formatDistance(site) {
   return d < 1000 ? u('distance.metres',{distance:nf.format(Math.round(d/10)*10)}) : u('distance.kilometres',{distance:nf.format(d/1000)});
 }
 function ranked() { return userLocation ? [...sites].sort((a,b)=>distance(userLocation,a)-distance(userLocation,b)) : sites; }
-function chooseLanguage(code) {
+function chooseLanguage(code, source) {
   if (!languageByCode(code)) return false;
+  const from = lang;
+  const changed = code !== lang;
   lang = code;
   try { localStorage.setItem('melbourne-language', lang); } catch {}
   const nextUrl = new URL(location.href);
   nextUrl.searchParams.set('lang', lang);
   history.replaceState(null, '', nextUrl);
+  if (changed) analytics.languageChanged({ from_lang: from, to_lang: code, source });
   render();
   return true;
 }
@@ -83,14 +87,14 @@ function header() {
   document.querySelector('.skip').textContent=u('nav.skip');
   document.querySelectorAll('.language [data-lang]').forEach(button=>button.onclick=()=>{
     const code=button.dataset.lang;
-    if (!chooseLanguage(code)) return;
+    if (!chooseLanguage(code, 'pill')) return;
     document.querySelector(`.language [data-lang="${code}"]`)?.focus({preventScroll:true});
   });
   const menu=document.querySelector('.language-menu select');
   menu.value=lang;
   menu.onchange=()=>{
     const code=menu.value;
-    if (!chooseLanguage(code)) return;
+    if (!chooseLanguage(code, 'mobile_select')) return;
     document.querySelector('.language-menu select')?.focus({preventScroll:true});
   };
   document.querySelector('#footer').innerHTML=`<div class="wrap footer-line"><span>${icon('tram',17)} ${label('brand.name')}</span><a href="./install.html#${lang}">${label('footer.install')}</a><a href="./photo-credits.html">${label('footer.credits')}</a></div>`;
@@ -120,21 +124,27 @@ function locationBar() {
   bar.innerHTML=`<span class="location-symbol">${icon('locate',20)}</span><span class="location-copy"><strong>${html(heading)}</strong><small>${html(statusLabel)}</small></span><button class="loc-btn" id="locate" ${locationState==='pending'?'disabled':''}>${icon('locate',14)}${html(userLocation?u('location.refresh'):u('location.locate'))}</button>`;
   document.querySelector('#locate').onclick=()=>getLocation(true);
 }
+function reportNearYou(result) {
+  const inCbd = result === 'granted' && !!userLocation && distance(reference, userLocation) < 4000;
+  analytics.nearYouRefreshed({ lang, result, in_cbd: inCbd });
+}
 function getLocation(recenter=false) {
-  if(!navigator.geolocation) {locationState='error';locationBar();return;}
+  if(!navigator.geolocation) {locationState='error';locationBar();reportNearYou('error');return;}
   const req=++locateRequest;
   locationState='pending'; locationBar();
   navigator.geolocation.getCurrentPosition(result=>{
     if(req!==locateRequest)return;
     userLocation={lat:result.coords.latitude, lon:result.coords.longitude}; locationState='found';
+    reportNearYou('granted');
     if(view==='explore') { nearby(); locationBar(); updateMap(); if(recenter && distance(reference,userLocation)<4000)map.locate(userLocation); }
   },err=>{ if(req!==locateRequest)return; locationState=err.code===1?'denied':'error';
     userLocation=null;
+    reportNearYou(locationState);
     if(view==='explore'){ nearby(); locationBar(); updateMap(); } },{timeout:10000,maximumAge:recenter?0:120000,enableHighAccuracy:false});
 }
 function updateMap() {
   map?.destroy();
-  map=mountMap(document.querySelector('#map'),{sites,lang,selected,onSelect:id=>openSite(id),userLocation:userLocation&&distance(reference,userLocation)<4000?userLocation:null});
+  map=mountMap(document.querySelector('#map'),{sites,lang,selected,onSelect:id=>openSite(id,false,false,new Set(),'map_pin'),userLocation:userLocation&&distance(reference,userLocation)<4000?userLocation:null});
 }
 function fieldNote(){
   const site=byId(selected);
@@ -170,8 +180,9 @@ function modal(content,accessibleName) {
   sheet.scrollTop=0;
   document.body.classList.add('modal-open');
 }
-function openSite(id,prompt=false,fromList=false,visited=new Set()) {
+function openSite(id,prompt=false,fromList=false,visited=new Set(),source='list') {
   const s=byId(id);if(!s)return;
+  analytics.landmarkOpened({ site_id: s.id, site_name: s.name[lang], lang, source });
   visited.add(id);
   if (visited.size === sites.length) visited = new Set([id]);
   const next = sites.filter(site => !visited.has(site.id))
@@ -236,11 +247,22 @@ function render() {
     main.querySelector(anchor).insertAdjacentElement('afterend',player);
     mountVoice(player,{id:view==='history'?'history':'transport',lang});
   }
+  if (view !== reportedTab) {
+    reportedTab = view;
+    analytics.tabViewed({ tab: view, lang });
+  }
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
 window.addEventListener('resize', syncHeaderClearance);
 document.fonts?.ready.then(syncHeaderClearance);
+analytics.useContext(() => ({ lang, dir: languageDirection(lang) }));
+analytics.start();
+const urlLanguage = params.get('lang');
+if (languageByCode(urlLanguage)) {
+  const from = languageByCode(storedLanguage) ? storedLanguage : defaultLanguage().code;
+  if (from !== lang) analytics.languageChanged({ from_lang: from, to_lang: lang, source: 'url' });
+}
 render();
 const requestedStop = params.get('stop');
-if (requestedStop && byId(requestedStop) && currentView()==='explore') openSite(requestedStop);
+if (requestedStop && byId(requestedStop) && currentView()==='explore') openSite(requestedStop, false, false, new Set(), 'url');
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(error=>console.warn('Offline setup:',error.message));

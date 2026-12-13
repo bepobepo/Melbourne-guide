@@ -44,6 +44,9 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // Ingest and asset hosts stay on the network. A failed analytics script must
+  // not be claimed by the cache, or the installed guide would wait on it.
+  if (url.hostname === 'posthog.com' || url.hostname.endsWith('.posthog.com')) return;
   if (!url.href.startsWith(scope)) return;
   // The HTML and its modules are served as one version, including when offline.
   const isHome = request.mode === 'navigate' &&

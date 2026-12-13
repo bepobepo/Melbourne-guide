@@ -3,6 +3,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { languages, defaultLanguage } from '../languages.js';
 import { readSiteConfig, siteUrl } from '../site.config.mjs';
+import { readPosthogConfig, applyPosthogToHtml } from './posthog-config.mjs';
 import { walkingLoop } from '../walking-route.js';
 import { sansStack, serifStack } from './font-stack.mjs';
 import { sections, text } from '../guide-copy.js';
@@ -202,7 +203,7 @@ function chrome(language, kind, depth, body) {
 </body>`;
 }
 
-function landingPage(language, config) {
+function landingPage(language, config, posthog) {
   const code = language.code;
   const title = text('seo.landing.title', code);
   const description = text('seo.landing.description', code);
@@ -234,10 +235,10 @@ function landingPage(language, config) {
       <p>${copy('seo.landing.practicalBody')}</p>
       <p><a href="${escapeHtml(appHref(depth, code, { hash: 'info' }))}">${copy('seo.landing.practicalLink')}</a></p>
     </section>`;
-  return documentOf(language, 'landing', documentTitle, description, config, depth, body);
+  return documentOf(language, 'landing', documentTitle, description, config, depth, body, posthog);
 }
 
-function routePage(language, config) {
+function routePage(language, config, posthog) {
   const code = language.code;
   const title = text('seo.route.title', code);
   const description = text('seo.route.description', code);
@@ -274,21 +275,25 @@ function routePage(language, config) {
       </ol>
     </section>
     <p><a href="${escapeHtml(appHref(depth, code, { hash: 'info' }))}">${copy('seo.landing.practicalLink')}</a></p>`;
-  return documentOf(language, 'route', documentTitle, description, config, depth, body);
+  return documentOf(language, 'route', documentTitle, description, config, depth, body, posthog);
 }
 
-function documentOf(language, kind, title, description, config, depth, body) {
+function documentOf(language, kind, title, description, config, depth, body, posthog = null) {
   // These documents are readable without JavaScript. They do not register the
   // service worker or link the web app manifest, so installation stays on the
-  // guide itself and the manifest scope stays the site root.
+  // guide itself and the manifest scope stays the site root. Analytics, when
+  // configured, is a deferred module and is omitted entirely otherwise.
   const htmlHead = head({ language, kind, title, description, config, depth })
     .replace('</head>', structuredData(language, kind, title, description, config) + '\n</head>');
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="${language.htmlLang}"${language.dir === 'rtl' ? ' dir="rtl"' : ''}>
 ${htmlHead}
 ${chrome(language, kind, depth, body)}
 </html>
 `;
+  return applyPosthogToHtml(html, posthog, {
+    scriptSrc: posthog ? asset(depth, 'landing-analytics.js') : '',
+  });
 }
 
 function sitemap(config) {
@@ -313,11 +318,11 @@ Sitemap: ${siteUrl('sitemap.xml', config)}
 `;
 }
 
-export function renderPublicSite(config = readSiteConfig()) {
+export function renderPublicSite(config = readSiteConfig(), posthog = readPosthogConfig()) {
   const files = {};
   for (const language of languages) {
-    files[language.code + '/index.html'] = landingPage(language, config);
-    files[language.code + '/walking-route/index.html'] = routePage(language, config);
+    files[language.code + '/index.html'] = landingPage(language, config, posthog);
+    files[language.code + '/walking-route/index.html'] = routePage(language, config, posthog);
   }
   files['sitemap.xml'] = sitemap(config);
   files['robots.txt'] = robots(config);
@@ -335,8 +340,8 @@ async function writeStable(url, contents) {
   await rename(temp, path);
 }
 
-export async function generateStaticPages(root = new URL('../', import.meta.url), config = readSiteConfig()) {
-  const { files } = renderPublicSite(config);
+export async function generateStaticPages(root = new URL('../', import.meta.url), config = readSiteConfig(), posthog = readPosthogConfig()) {
+  const { files } = renderPublicSite(config, posthog);
   for (const [name, contents] of Object.entries(files)) {
     await writeStable(new URL(name, root), contents);
   }

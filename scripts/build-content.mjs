@@ -4,6 +4,7 @@ import { renderInstall } from './render-install.mjs';
 import { renderCredits } from './render-credits.mjs';
 import { languages, defaultLanguage } from '../languages.js';
 import { readSiteConfig, siteUrl } from '../site.config.mjs';
+import { readPosthogConfig, applyPosthogToHtml } from './posthog-config.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
@@ -32,6 +33,7 @@ const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
 })[char]);
 // Canonical URLs are fixed here, before the Pages artifact is assembled.
 const config = readSiteConfig();
+const posthog = readPosthogConfig();
 const home = siteUrl('', config);
 const social = siteUrl('assets/melbourne-field-guide-social-v3.jpg', config);
 const title = text('ui.document.title', 'en')
@@ -62,6 +64,7 @@ index = replaceOnce(index, /<meta property="og:url" content="[^"]*">/, '<meta pr
 index = replaceOnce(index, /<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + escapeHtml(social) + '">');
 index = replaceOnce(index, /<meta name="twitter:image" content="[^"]*">/, '<meta name="twitter:image" content="' + escapeHtml(social) + '">');
 index = replaceOnce(index, /<noscript id="static-fallback">[\s\S]*?<\/noscript>/, noscript);
+index = applyPosthogToHtml(index, posthog);
 await write('index.html', index);
 const manifest = JSON.parse(await read('manifest.webmanifest'));
 const metadata = {
@@ -76,7 +79,7 @@ if (Object.keys(metadata).some(key => metadata[key] !== manifest[key])) {
 await write('photo-credits.html', renderCredits(text, sections, JSON.parse(await read('assets/photos.json'))));
 
 const { generateStaticPages } = await import('./build-static-pages.mjs');
-await generateStaticPages(root, config);
+await generateStaticPages(root, config, posthog);
 
 const { allTracks } = await import('../voice-tracks.js');
 const { readyIdsFromDirectory, audioReadyModule } = await import('./audio-ready.mjs');

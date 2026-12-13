@@ -1,5 +1,6 @@
 import { labels, sections, text } from './guide-copy.js';
 import { languageByCode } from './languages.js';
+import { analytics } from './analytics.js';
 
 function localeFor(lang) {
   return languageByCode(lang)?.locale || 'en-AU';
@@ -259,6 +260,7 @@ export async function activateGuide(root, view, lang = 'en', options = {}) {
     }
     thirdOutput.dataset.currency = code;
     calculate();
+    analytics.currencyChanged({ currency: code, lang });
   });
   if (navigator.onLine === false) return;
   const controller = new AbortController();
