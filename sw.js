@@ -3,15 +3,30 @@ importScripts('./precache.js');
 
 const scope = self.registration.scope;
 const prefix = 'melbourne-field-guide:' + scope + ':';
-const version = prefix + self.PRECACHE.revision;
+// :2 retires caches that stored Cloudflare Pages' redirected /index.html.
+const version = prefix + self.PRECACHE.revision + ':2';
 const assets = new Set(self.PRECACHE.files.map(path => new URL(path, scope).href));
 const entry = new URL('./index.html', scope).href;
+
+// Chrome rejects a navigation response whose redirected flag is still set.
+async function cleanResponse(response) {
+  return new Response(await response.arrayBuffer(), {
+    status: response.status,
+    statusText: response.statusText,
+    headers: new Headers(response.headers)
+  });
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     if (!assets.has(entry)) throw new Error('The offline inventory is missing index.html');
+    const fetched = await Promise.all([...assets].map(async url => {
+      const response = await fetch(new Request(url, { cache: 'reload' }));
+      if (!response.ok) throw new Error('The offline inventory could not fetch ' + url + ' (' + response.status + ')');
+      return [url, response.redirected ? await cleanResponse(response) : response];
+    }));
     const cache = await caches.open(version);
-    await cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })));
+    for (const [url, response] of fetched) await cache.put(url, response);
     await self.skipWaiting();
   })());
 });
@@ -38,6 +53,8 @@ self.addEventListener('fetch', event => {
   if (!assets.has(key)) return;
   event.respondWith((async () => {
     const cached = await (await caches.open(version)).match(key);
-    return cached || fetch(request);
+    if (cached) return request.mode === 'navigate' && cached.redirected ? cleanResponse(cached) : cached;
+    const response = await fetch(request);
+    return request.mode === 'navigate' && response.redirected ? cleanResponse(response) : response;
   })());
 });
