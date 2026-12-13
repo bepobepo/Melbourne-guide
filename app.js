@@ -18,9 +18,17 @@ if (languageByCode(params.get('lang'))) {
   try { localStorage.setItem('melbourne-language', lang); } catch {}
 }
 const htmlLang = code => languageByCode(code)?.htmlLang || code;
+const rtlBases = new Set(['ar', 'fa', 'he', 'ur']);
+function languageDirection(code) {
+  if (code === 'he') return 'rtl';
+  const language = languageByCode(code);
+  if (language?.dir === 'rtl' || language?.dir === 'ltr') return language.dir;
+  const base = String(language?.htmlLang || '').toLowerCase().split('-')[0];
+  return rtlBases.has(base) ? 'rtl' : 'ltr';
+}
 function applyDocumentLanguage() {
   document.documentElement.lang = htmlLang(lang);
-  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.documentElement.dir = languageDirection(lang);
 }
 applyDocumentLanguage();
 const locale = () => languageByCode(lang)?.locale || lang;
@@ -51,20 +59,47 @@ function formatDistance(site) {
   return d < 1000 ? u('distance.metres',{distance:nf.format(Math.round(d/10)*10)}) : u('distance.kilometres',{distance:nf.format(d/1000)});
 }
 function ranked() { return userLocation ? [...sites].sort((a,b)=>distance(userLocation,a)-distance(userLocation,b)) : sites; }
+function chooseLanguage(code) {
+  if (!languageByCode(code)) return false;
+  lang = code;
+  try { localStorage.setItem('melbourne-language', lang); } catch {}
+  const nextUrl = new URL(location.href);
+  nextUrl.searchParams.set('lang', lang);
+  history.replaceState(null, '', nextUrl);
+  render();
+  return true;
+}
 function header() {
   const links=[['explore','compass',u('nav.explore')],['history','book',u('nav.history')],['info','info',u('nav.info')]];
+  const languageButtons=languages.map(language=>`<button data-lang="${language.code}" lang="${language.htmlLang}" aria-label="${label(language.nameKey)}" aria-pressed="${lang===language.code}">${label(language.shortKey)}</button>`).join('');
+  const languageOptions=languages.map(language=>`<option value="${html(language.code)}" lang="${language.htmlLang}"${lang===language.code?' selected':''}>${label(language.nameKey)}</option>`).join('');
   document.querySelector('#header').innerHTML=`<div class="bar wrap">
+  <div class="brand-row">
   <a class="brand" href="#explore" aria-label="${label('brand.name')}"><span class="brand-mark">${icon('tram',27)}</span><span class="wordmark">${label('brand.city')}<small>${label('brand.subtitle')}</small></span></a>
+  <label class="language-menu">${icon('globe',15)}<span class="language-menu-current" aria-hidden="true">${label(languageByCode(lang).shortKey)}</span><span class="language-menu-chevron" aria-hidden="true">${icon('down',14)}</span><select aria-label="${label('language.label')}">${languageOptions}</select></label>
+  </div>
   <nav class="nav" aria-label="${label('nav.label')}">${links.map(([key,symbol,name])=>`<a href="#${key}" ${view===key?'aria-current="page"':''}>${icon(symbol)}<span>${html(name)}</span></a>`).join('')}</nav>
-  <div class="language" role="group" aria-label="${label('language.label')}">${icon('globe',16)}${languages.map(language=>`<button data-lang="${language.code}" lang="${language.htmlLang}" aria-label="${label(language.nameKey)}" aria-pressed="${lang===language.code}">${label(language.shortKey)}</button>`).join('')}</div></div>`;
+  <div class="language" role="group" aria-label="${label('language.label')}">${icon('globe',16)}${languageButtons}</div></div>`;
   document.querySelector('.skip').textContent=u('nav.skip');
-  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
-    lang=b.dataset.lang; try{localStorage.setItem('melbourne-language',lang)}catch{}
-    const nextUrl=new URL(location.href); nextUrl.searchParams.set('lang',lang); history.replaceState(null,'',nextUrl);
-    render();
-    document.querySelector(`[data-lang="${lang}"]`).focus({preventScroll:true});
+  document.querySelectorAll('.language [data-lang]').forEach(button=>button.onclick=()=>{
+    const code=button.dataset.lang;
+    if (!chooseLanguage(code)) return;
+    document.querySelector(`.language [data-lang="${code}"]`)?.focus({preventScroll:true});
   });
+  const menu=document.querySelector('.language-menu select');
+  menu.value=lang;
+  menu.onchange=()=>{
+    const code=menu.value;
+    if (!chooseLanguage(code)) return;
+    document.querySelector('.language-menu select')?.focus({preventScroll:true});
+  };
   document.querySelector('#footer').innerHTML=`<div class="wrap footer-line"><span>${icon('tram',17)} ${label('brand.name')}</span><a href="./install.html#${lang}">${label('footer.install')}</a><a href="./photo-credits.html">${label('footer.credits')}</a></div>`;
+  syncHeaderClearance();
+}
+function syncHeaderClearance() {
+  const headerEl = document.querySelector('#header');
+  if (!headerEl) return;
+  document.documentElement.style.setProperty('--header-clearance', Math.ceil(headerEl.getBoundingClientRect().height) + 'px');
 }
 function card(site) {
   return `<button class="place-card" data-site="${html(site.id)}">
@@ -203,6 +238,8 @@ function render() {
   }
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
+window.addEventListener('resize', syncHeaderClearance);
+document.fonts?.ready.then(syncHeaderClearance);
 render();
 const requestedStop = params.get('stop');
 if (requestedStop && byId(requestedStop) && currentView()==='explore') openSite(requestedStop);
