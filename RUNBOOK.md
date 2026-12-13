@@ -1,0 +1,87 @@
+# Runbook: Cloudflare Pages, audio, and search
+
+The live guide is the Cloudflare Pages project `melbourne-field-guide`. Until a custom domain is attached, it is served at `https://melbourne-field-guide.pages.dev`. Recordings live in the private R2 bucket `melbourne-guide-audio`, under `audio/<filename>`. A push to `main` runs the Voice guides workflow: test, restore those recordings, rebuild any track whose text changed, and deploy. This file does not buy a domain, change DNS, submit a sitemap, or publish `main`.
+
+`npm run content:build` writes canonical URLs, `sitemap.xml` and `robots.txt` from `SITE_ORIGIN` and `SITE_BASE_PATH`. Both default to `https://melbourne-field-guide.pages.dev` and `/`. Set them in the environment before that command when the public address changes. The Pages assembly copies the files that command already wrote. Links inside the pages are relative.
+
+## GitHub Actions secrets and variables
+
+Add these under Settings → Secrets and variables → Actions.
+
+Secrets:
+
+- `CLOUDFLARE_API_TOKEN`. Needs Cloudflare Pages edit, plus R2 object read and write on `melbourne-guide-audio` (`Workers R2 Storage Read` and `Workers R2 Storage Write`, or the bucket item equivalents).
+- `CLOUDFLARE_ACCOUNT_ID`. The 32-character account id.
+- `ELEVENLABS_API_KEY`. Optional. Set it only when a future edit must record an ElevenLabs language. A normal deploy restores the existing files and does not call ElevenLabs.
+- `INWORLD_API_KEY`. Optional in the same way, for an English or Russian text change. Jarrah and Polina stay on Inworld.
+
+Variables, once `melbourneguide.app` is attached:
+
+- `SITE_ORIGIN` = `https://melbourneguide.app`
+- `SITE_BASE_PATH` = `/`
+
+Leave both unset until then. The workflow falls back to `https://melbourne-field-guide.pages.dev` and `/`.
+
+## Attach melbourneguide.app
+
+1. Buy `melbourneguide.app`. This repository does not register it.
+2. In the Cloudflare dashboard, open **Workers & Pages → melbourne-field-guide → Custom domains → Set up a custom domain**, and enter `melbourneguide.app`.
+3. If the domain’s DNS is on Cloudflare, accept the record it adds. If DNS is elsewhere, create the CNAME Cloudflare shows. Use one hostname as the public address. Pages serves HTTPS for that name.
+4. Set the `SITE_ORIGIN` and `SITE_BASE_PATH` variables above, then run the Voice guides workflow. Check that a Russian page’s canonical link is `https://melbourneguide.app/ru/` before telling a search engine about the site.
+5. Cloudflare Pages does not use a `CNAME` file in the upload. Do not add one.
+
+## Search engines
+
+Do this after `melbourneguide.app` answers on HTTPS. Nothing here has been submitted.
+
+**Google Search Console.** Add a domain property for `melbourneguide.app`, or a URL-prefix property for `https://melbourneguide.app/`. Verify it with the DNS TXT record Search Console shows. Submit `https://melbourneguide.app/sitemap.xml`. Inspect `https://melbourneguide.app/ru/` and `https://melbourneguide.app/ru/walking-route/`.
+
+**Bing Webmaster Tools.** Add the same site, verify it, and submit the same sitemap.
+
+**Yandex Webmaster.** Optional, for Russian queries. Add the site, verify it, and submit the sitemap.
+
+Google’s own guidance is that its AI answers use the same crawlable text, titles and links as ordinary search. These pages put that text in the HTML. No extra AI file is required, and none of this promises a ranking.
+
+## Update the words
+
+Edit [GUIDE.md](GUIDE.md). That file is the prose for the app, the narration and every language page. Then run `npm run content:build` (or `npm test`, which builds first). Commit `GUIDE.md` and the generated pages. Merging to `main` publishes. The workflow downloads current MP3s from R2, records only tracks whose text changed, uploads those new files back to `audio/<filename>`, and deploys.
+
+Do not paste the same paragraph into a second file. The walking loop in `walking-route.js` is the stop list for both the map page and `/walking-route/`.
+
+## Add a language and its audio
+
+Simplified Chinese (`zh-hans`), Traditional Chinese (`zh-hant`), Japanese (`ja`), Korean (`ko`), Vietnamese (`vi`), Indonesian (`id`), Hindi (`hi`), Spanish (`es`), French (`fr`), German (`de`) and Italian (`it`) each have an ElevenLabs voice ID. New recordings use `eleven_v4` and send that language’s `language_code`. The current MP3s are in R2. The player requests a file only after the deploy copies it; a missing file shows “not available yet” and is not fetched. `npm run voice:generate` calls ElevenLabs only when `ELEVENLABS_API_KEY` is set and the text has no matching receipt, so a normal deploy does not spend credit.
+
+Narration size, counted as Unicode characters in the 18 tracks that would be sent (16 places, plus history, plus transport). English is 21,649 and Russian is 22,017; those stay on Inworld. The ElevenLabs languages add up to 203,144 characters:
+
+| Language | Characters |
+| --- | ---: |
+| Simplified Chinese | 8,487 |
+| Traditional Chinese | 8,443 |
+| Japanese | 11,721 |
+| Korean | 12,664 |
+| Vietnamese | 21,182 |
+| Indonesian | 23,734 |
+| Hindi | 19,619 |
+| Spanish | 24,608 |
+| French | 25,080 |
+| German | 23,803 |
+| Italian | 23,803 |
+
+To record one of them:
+
+1. The eleven languages above already have voice IDs and use `eleven_v4`, which receives `language_code`. Simplified and Traditional Chinese use two different voices. A further language needs its own ElevenLabs voice ID and `languageCode` in `languages.js`. Leave `modelId` unset so the default stays `eleven_v4`. `eleven_multilingual_v2` does not accept `language_code`.
+2. Put `ELEVENLABS_API_KEY` in the environment, or in the Actions secret of that name. Run `npm run voice:generate`. Files land in `audio/` as `<id>-<lang>-<revision>.mp3` plus a `.sha256` receipt. Unchanged text is reused and is not sent again. A cold cache bills a new recording for every track in that language. Do not run the command just to see whether the pages build.
+3. Run `npm run content:build` afterwards. That refreshes `audio-ready.js`, and the player then requests only the files that exist.
+4. English and Russian stay on Inworld (`Jarrah`, `Polina`) unless their text or voice changes. The worker path is Inworld only. An ElevenLabs language is always the static MP3, even when `VOICE_WORKER_URL` is set, and the Pages artifact copies a file only when it exists.
+5. A further language still needs a column in `GUIDE.md`, a matching `####` heading on every place, and one object in `languages.js`. The build names the missing field. System fonts already cover Cyrillic, CJK and Devanagari.
+
+To unpublish a language, remove it from `languages.js` and delete its generated directory in the same change. Do not leave the directory in the site.
+
+## What stays offline
+
+The installed guide caches the map, the app shell, photos and fonts. It does not cache the landing pages, `sitemap.xml` or `robots.txt`. Those pages are for reading in a browser and for crawlers. Installation still starts from the guide (`index.html` and `manifest.webmanifest`), not from `/ru/`.
+
+## What to measure
+
+There is no analytics tag on the site, and this change does not add one. After the domain is verified, use Search Console (and Yandex, if you added it) for impressions and clicks, especially queries in Russian and the URLs `/ru/` and `/ru/walking-route/`. Look again after several weeks; useful data can take longer, and a listing is not guaranteed. Visits to the guide itself are not counted unless you later add a privacy-respecting counter. There is no payment flow on the site. If one is connected later, count completed payments separately from search clicks. Add a page per landmark only if these pages, or people using the guide, show that it is worth it.

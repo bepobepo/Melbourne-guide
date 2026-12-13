@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://melbourne-field-guide.pages.dev/sitemap.xml

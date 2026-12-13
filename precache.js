@@ -1,5 +1,5 @@
 self.PRECACHE = {
-  "revision": "66fe7b2e224d98504228",
+  "revision": "fb6fe9fd7c70fe0f5192",
   "files": [
     "./app.js",
     "./assets/alexandra.jpg",
@@ -29,6 +29,7 @@ self.PRECACHE = {
     "./assets/royal.jpg",
     "./assets/station-engraving.webp",
     "./assets/treasury.jpg",
+    "./audio-ready.js",
     "./guide-copy.js",
     "./guides.css",
     "./guides.js",
@@ -39,6 +40,7 @@ self.PRECACHE = {
     "./icons/maskable-512.png",
     "./index.html",
     "./install.html",
+    "./languages.js",
     "./manifest.webmanifest",
     "./map.css",
     "./map.js",
@@ -49,6 +51,7 @@ self.PRECACHE = {
     "./voice-config.js",
     "./voice-player.js",
     "./voice-tracks.js",
-    "./voice.css"
+    "./voice.css",
+    "./walking-route.js"
   ]
 };

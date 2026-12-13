@@ -7,6 +7,10 @@ const defaultRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const supportFiles = new Set(['sw.js', 'precache.js', 'package.json', 'package-lock.json']);
 const publicExtensions = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.woff', '.woff2', '.ttf', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.svg', '.ico', '.txt']);
 const publicDirs = new Set(['assets', 'icons', 'fonts']);
+// Language landings, the sitemap and robots.txt stay out of the offline shell.
+// The installed app is the interactive guide. Those documents are for crawlers
+// and for reading in a browser, and a cache update does not download them again.
+const offlineExcluded = new Set(['robots.txt', 'sitemap.xml', 'CNAME']);
 
 async function listFiles(dir, root) {
   const files = [];
@@ -16,7 +20,8 @@ async function listFiles(dir, root) {
     if (entry.isDirectory() && (dir !== root || publicDirs.has(entry.name))) {
       files.push(...await listFiles(path, root));
     } else if (entry.isFile() && publicExtensions.has(extname(path))
-        && !supportFiles.has(relative(root, path))) {
+        && !supportFiles.has(relative(root, path))
+        && !offlineExcluded.has(relative(root, path))) {
       files.push(relative(root, path));
     }
   }

@@ -1,4 +1,9 @@
 import { labels, sections, text } from './guide-copy.js';
+import { languageByCode } from './languages.js';
+
+function localeFor(lang) {
+  return languageByCode(lang)?.locale || 'en-AU';
+}
 
 const currencyCodes = ['USD', 'GBP', 'EUR', 'ILS'];
 const html = value => value.replace(/[&<>"']/g, char => ({
@@ -62,14 +67,14 @@ function savedRates() {
 
 function rateNote(date, lang, refreshed = false) {
   const c = pageCopy(lang);
-  const day = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-AU', {
+  const day = new Intl.DateTimeFormat(localeFor(lang), {
     dateStyle: 'long', timeZone: 'UTC',
   }).format(new Date(date + 'T00:00:00Z'));
   return c.rateNote.replace(/%(kind|date|fees)%/g, (_, key) => ({kind:refreshed ? c.latestRates : c.savedRates, date:day, fees:c.fees})[key]);
 }
 
 function formatCurrency(amount, code, lang) {
-  return new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-AU', {
+  return new Intl.NumberFormat(localeFor(lang), {
     style: 'currency', currency: code, currencyDisplay: 'narrowSymbol',
   }).format(amount);
 }

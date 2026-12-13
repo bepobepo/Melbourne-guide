@@ -11,15 +11,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 90
     permissions:
       contents: read
-      pages: read
     env:
-      VOICE_WORKER_URL: ${{ vars.VOICE_WORKER_URL }}
+      SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://melbourne-field-guide.pages.dev' }}
+      SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH || '/' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY || secrets.INWORLD }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,66 +31,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test audio handling
+      - name: Test the guide
         run: npm test
-      - name: Check audio configuration
-        env:
-          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY || secrets.INWORLD }}
+      - name: Check Cloudflare credentials
         run: |
-          if [[ -z "$VOICE_WORKER_URL" && -z "$INWORLD_API_KEY" ]]; then
-            echo "::error::Add INWORLD_API_KEY in Settings → Secrets and variables → Actions → Repository secrets, or set the VOICE_WORKER_URL repository variable to a deployed Worker /audio endpoint. Select Settings → Pages → Source → GitHub Actions, then Actions → Voice guides → Run workflow on main."
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Settings → Secrets and variables → Actions → Repository secrets."
             exit 1
           fi
-      - name: Get Pages origin for the voice backend
-        if: env.VOICE_WORKER_URL != ''
-        id: pages
-        uses: actions/configure-pages@v5
-      - name: Verify Worker for both languages
-        if: env.VOICE_WORKER_URL != ''
-        env:
-          PAGES_URL: ${{ steps.pages.outputs.base_url }}
-        run: node scripts/check-voice-pages.mjs --worker
-      - name: Restore previous recordings
-        if: env.VOICE_WORKER_URL == ''
-        id: cache
-        uses: actions/cache/restore@v4
-        with:
-          path: ${{ runner.temp }}/recordings
-          key: voice-mp3-v1-${{ hashFiles('GUIDE.md', 'sites.js', 'guides.js', 'voice-tracks.js') }}
-          restore-keys: |
-            voice-mp3-v1-
-      - name: Generate missing recordings
-        if: env.VOICE_WORKER_URL == ''
-        id: record
-        env:
-          INWORLD_API_KEY: ${{ secrets.INWORLD_API_KEY || secrets.INWORLD }}
+      - name: Restore recordings from R2
+        run: node scripts/sync-r2-audio.mjs pull "$RUNNER_TEMP/recordings"
+      - name: Build pages for the public origin
+        run: npm run content:build
+      - name: Generate recordings that changed
         run: node scripts/generate-audio.mjs "$RUNNER_TEMP/recordings"
-      - name: Save completed recordings
-        if: "!cancelled() && (steps.record.outcome == 'success' || steps.record.outcome == 'failure') && steps.cache.outputs.cache-hit != 'true'"
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ runner.temp }}/recordings
-          key: ${{ steps.cache.outputs.cache-primary-key }}${{ steps.record.outcome == 'failure' && format('-partial-{0}-{1}', github.run_id, github.run_attempt) || '' }}
+      - name: Store new recordings in R2
+        run: node scripts/sync-r2-audio.mjs push "$RUNNER_TEMP/recordings"
       - name: Assemble static guide
         run: node scripts/build-voice-pages.mjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/recordings"
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ runner.temp }}/site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    outputs:
-      page_url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - name: Ensure this is still the current main commit
         id: current
         env:
@@ -94,32 +56,36 @@ jobs:
         run: |
           head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
           if [[ "$head" == "$GITHUB_SHA" ]]; then
-            echo 'publish=true' >> "$GITHUB_OUTPUT"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
           else
             echo "Skipping superseded build for $GITHUB_SHA."
           fi
-      - name: Deploy guide
+      - name: Deploy to Cloudflare Pages
         if: steps.current.outputs.publish == 'true'
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-  verify:
-    needs: deploy
-    if: needs.deploy.outputs.page_url != ''
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Compile the published narration text
-        run: npm run content:build
-      - name: Verify live guide, installation page and recordings
+        id: deploy
         env:
-          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
-          VOICE_WORKER_URL: ${{ vars.VOICE_WORKER_URL }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-pages.ndjson
+        run: |
+          npx --yes wrangler pages deploy "$RUNNER_TEMP/site" \
+            --project-name melbourne-field-guide \
+            --branch main \
+            --commit-hash "$GITHUB_SHA" \
+            --commit-dirty=true
+          url=$(node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            let found = "";
+            const text = readFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH, "utf8");
+            for (const line of text.split("\n")) {
+              if (!line.trim()) continue;
+              const row = JSON.parse(line);
+              if (row.type === "pages-deploy" && row.url) found = row.url;
+            }
+            if (!found) found = process.env.SITE_ORIGIN;
+            process.stdout.write(found);
+          ')
+          echo "page_url=$url" >> "$GITHUB_OUTPUT"
+      - name: Verify the live guide
+        if: steps.current.outputs.publish == 'true'
+        env:
+          PAGES_URL: ${{ steps.deploy.outputs.page_url }}
         run: node scripts/check-voice-pages.mjs
