@@ -97,6 +97,9 @@ function head({ language, kind, title, description, config, depth }) {
     @font-face{font-family:"Noto Sans Hebrew";src:url("${prefix}assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     @font-face{font-family:"Noto Sans Hebrew";src:url("${prefix}assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     @font-face{font-family:"Noto Serif Hebrew";src:url("${prefix}assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face{font-family:"Noto Sans Arabic";src:url("${prefix}assets/fonts/noto-sans-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+    @font-face{font-family:"Noto Sans Arabic";src:url("${prefix}assets/fonts/noto-sans-arabic-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+    @font-face{font-family:"Noto Naskh Arabic";src:url("${prefix}assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
     *{box-sizing:border-box}
     body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 ${sansStack}}
     a{color:inherit}
@@ -247,7 +250,7 @@ function routePage(language, config) {
     return `<li><article>
       <img src="${asset(depth, site.image)}" alt="${escapeHtml(site.alt[code])}">
       <h3><a href="${href}">${escapeHtml(site.name[code])}</a></h3>
-      <p class="address">${escapeHtml(site.address)}</p>
+      <p class="address" dir="ltr">${escapeHtml(site.address)}</p>
       <p>${escapeHtml(site.summary[code])}</p>
       <p><a href="${escapeHtml(site.source)}" target="_blank" rel="noopener noreferrer">${copy('ui.site.readMore')}</a></p>
     </article></li>`;

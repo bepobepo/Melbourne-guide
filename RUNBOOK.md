@@ -50,9 +50,9 @@ Do not paste the same paragraph into a second file. The walking loop in `walking
 
 ## Add a language and its audio
 
-Simplified Chinese (`zh-hans`), Traditional Chinese (`zh-hant`), Japanese (`ja`), Korean (`ko`), Vietnamese (`vi`), Indonesian (`id`), Hindi (`hi`), Spanish (`es`), French (`fr`), German (`de`), Italian (`it`) and Hebrew (`he`) each have an ElevenLabs voice ID. New recordings use `eleven_v4` and send that language’s `language_code`. The current MP3s are in R2. The player requests a file only after the deploy copies it; a missing file shows “not available yet” and is not fetched. `npm run voice:generate` calls ElevenLabs only when `ELEVENLABS_API_KEY` is set and the text has no matching receipt, so a normal deploy does not spend credit.
+Simplified Chinese (`zh-hans`), Traditional Chinese (`zh-hant`), Japanese (`ja`), Korean (`ko`), Vietnamese (`vi`), Indonesian (`id`), Hindi (`hi`), Spanish (`es`), French (`fr`), German (`de`), Italian (`it`), Hebrew (`he`) and Arabic (`ar`) each have an ElevenLabs voice ID. New recordings use `eleven_v4` and send that language’s `language_code`. The current MP3s are in R2. The player requests a file only after the deploy copies it; a missing file shows “not available yet” and is not fetched. `npm run voice:generate` calls ElevenLabs only when `ELEVENLABS_API_KEY` is set and the text has no matching receipt, so a normal deploy does not spend credit.
 
-Narration size, counted as Unicode characters in the 18 tracks that would be sent (16 places, plus history, plus transport). English is 21,649 and Russian is 22,017; those stay on Inworld. The ElevenLabs languages add up to 220,352 characters:
+Narration size, counted as Unicode characters in the 18 tracks that would be sent (16 places, plus history, plus transport). English is 21,649 and Russian is 22,017; those stay on Inworld. The ElevenLabs languages add up to 238,641 characters:
 
 | Language | Characters |
 | --- | ---: |
@@ -68,14 +68,15 @@ Narration size, counted as Unicode characters in the 18 tracks that would be sen
 | German | 23,803 |
 | Italian | 23,803 |
 | Hebrew | 17,208 |
+| Arabic | 18,289 |
 
 To record one of them:
 
-1. The twelve languages above already have voice IDs and use `eleven_v4`, which receives `language_code`. Simplified and Traditional Chinese use two different voices. A further language needs its own ElevenLabs voice ID and `languageCode` in `languages.js`. Leave `modelId` unset so the default stays `eleven_v4`. `eleven_multilingual_v2` does not accept `language_code`.
+1. The thirteen languages above already have voice IDs and use `eleven_v4`, which receives `language_code`. Simplified and Traditional Chinese use two different voices. A further language needs its own ElevenLabs voice ID and `languageCode` in `languages.js`. Leave `modelId` unset so the default stays `eleven_v4`. `eleven_multilingual_v2` does not accept `language_code`.
 2. Put `ELEVENLABS_API_KEY` in the environment, or in the Actions secret of that name. Run `npm run voice:generate`. Files land in `audio/` as `<id>-<lang>-<revision>.mp3` plus a `.sha256` receipt. Unchanged text is reused and is not sent again. A cold cache bills a new recording for every track in that language. Do not run the command just to see whether the pages build.
 3. Run `npm run content:build` afterwards. That refreshes `audio-ready.js`, and the player then requests only the files that exist.
 4. English and Russian stay on Inworld (`Jarrah`, `Polina`) unless their text or voice changes. The worker path is Inworld only. An ElevenLabs language is always the static MP3, even when `VOICE_WORKER_URL` is set, and the Pages artifact copies a file only when it exists.
-5. A further language still needs a column in `GUIDE.md`, a matching `####` heading on every place, and one object in `languages.js`. The build names the missing field. System fonts already cover Cyrillic, CJK and Devanagari. Hebrew uses the Noto Hebrew files shipped with the guide, and the app sets `dir="rtl"` for that language.
+5. A further language still needs a column in `GUIDE.md`, a matching `####` heading on every place, and one object in `languages.js`. The build names the missing field. System fonts already cover Cyrillic, CJK and Devanagari. Hebrew and Arabic use the Noto files shipped with the guide, and the app sets `dir="rtl"` for those languages. Arabic narration uses the ElevenLabs library voice Anas (`R6nda3uM038xEEKi7GFl`).
 
 To unpublish a language, remove it from `languages.js` and delete its generated directory in the same change. Do not leave the directory in the site.
 

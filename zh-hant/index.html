@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="de" href="https://melbourne-field-guide.pages.dev/de/">
   <link rel="alternate" hreflang="it" href="https://melbourne-field-guide.pages.dev/it/">
   <link rel="alternate" hreflang="he" href="https://melbourne-field-guide.pages.dev/he/">
+  <link rel="alternate" hreflang="ar" href="https://melbourne-field-guide.pages.dev/ar/">
   <link rel="alternate" hreflang="x-default" href="https://melbourne-field-guide.pages.dev/en/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Melbourne Field Guide">
@@ -38,6 +39,7 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:title" content="墨爾本語音導覽，繁體中文 · Melbourne Field Guide">
   <meta property="og:description" content="一份免費的墨爾本市中心自助地圖和語音散步，做給我媽媽。在手機上讀站點、聽講解。這裡不會替你約一位帶路的人。">
   <meta property="og:url" content="https://melbourne-field-guide.pages.dev/zh-hant/">
@@ -59,8 +61,11 @@
     @font-face{font-family:"Noto Sans Hebrew";src:url("../assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     @font-face{font-family:"Noto Sans Hebrew";src:url("../assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     @font-face{font-family:"Noto Serif Hebrew";src:url("../assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face{font-family:"Noto Sans Arabic";src:url("../assets/fonts/noto-sans-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+    @font-face{font-family:"Noto Sans Arabic";src:url("../assets/fonts/noto-sans-arabic-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+    @font-face{font-family:"Noto Naskh Arabic";src:url("../assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
     *{box-sizing:border-box}
-    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif}
+    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', 'Noto Sans Hebrew', 'Noto Sans Arabic', 'Arial Hebrew', 'Geeza Pro', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif}
     a{color:inherit}
     a:focus-visible{outline:3px solid #aa5837;outline-offset:3px}
     .skip{position:absolute;inset-inline-start:12px;top:-40px;background:#fff;padding:8px 12px}
@@ -70,11 +75,11 @@
     header,footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
     header,main,footer{width:min(44rem,calc(100% - 32px));margin-inline:auto}
     header{padding:18px 0;border-bottom:1px solid #dcded1}
-    .brand{font-family:'DM Serif Text', 'Noto Serif Hebrew', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-size:1.35rem;text-decoration:none}
+    .brand{font-family:'DM Serif Text', 'Noto Serif Hebrew', 'Noto Naskh Arabic', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-size:1.35rem;text-decoration:none}
     nav{display:flex;flex-wrap:wrap;gap:8px 14px}
     nav a[aria-current="page"]{font-weight:700}
     main{padding:28px 0 12px}
-    h1,h2,h3{font-family:'DM Serif Text', 'Noto Serif Hebrew', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-weight:400;line-height:1.15;letter-spacing:-.03em}
+    h1,h2,h3{font-family:'DM Serif Text', 'Noto Serif Hebrew', 'Noto Naskh Arabic', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-weight:400;line-height:1.15;letter-spacing:-.03em}
     h1{font-size:clamp(2rem,6vw,3.15rem);margin:0 0 12px}
     h2{font-size:1.7rem;margin:1.6rem 0 .4rem}
     h3{font-size:1.25rem;margin:0 0 .3rem}
@@ -95,7 +100,7 @@
   <a class="skip" href="#content">跳至內文</a>
   <header>
     <a class="brand" href="../?lang=zh-hant">Melbourne Field Guide</a>
-    <nav aria-label="語言"><a href="../en/" hreflang="en" lang="en">English</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../he/" hreflang="he" lang="he">עברית</a></nav>
+    <nav aria-label="語言"><a href="../en/" hreflang="en" lang="en">English</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../he/" hreflang="he" lang="he">עברית</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a></nav>
   </header>
   <main id="content">
     

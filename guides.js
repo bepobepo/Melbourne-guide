@@ -12,9 +12,8 @@ export const selectableCurrencies = Object.freeze([
   'JPY', 'KRW', 'MXN', 'MYR', 'NOK', 'NZD', 'PHP', 'PLN', 'RUB', 'SEK',
   'SGD', 'THB', 'TWD', 'VND', 'ZAR',
 ]);
-// Hebrew is mapped ahead of a published `he` language. Eurozone languages use a
-// non-euro default because EUR is already on the page. English uses GBP for the
-// same reason.
+// Eurozone languages use a non-euro default because EUR is already on the page.
+// English uses GBP for the same reason. Arabic opens on the UAE dirham.
 export const languageCurrencyDefaults = Object.freeze({
   ja: 'JPY',
   ko: 'KRW',
@@ -25,6 +24,7 @@ export const languageCurrencyDefaults = Object.freeze({
   hi: 'INR',
   ru: 'RUB',
   he: 'ILS',
+  ar: 'AED',
   en: 'GBP',
   es: 'MXN',
   fr: 'CAD',
