@@ -13,13 +13,14 @@ export function renderCredits(text, sections, images) {
     if (!site) throw new Error('No matching guide entry for image ' + image.id);
     const names = ordered.map(language => ({ language, name: escape(site[language.code].name) }));
     const title = image.source ? '<a href="' + escape(image.source) + '">' + names[0].name + '</a>' : names[0].name;
-    const details = names.slice(1).map(item => '<p lang="' + item.language.htmlLang + '">' + item.name + '</p>');
+    const details = names.slice(1).map(item => '<p lang="' + item.language.htmlLang + '"' + (item.language.dir === 'rtl' ? ' dir="rtl"' : '') + '>' + item.name + '</p>');
     if (image.type === 'illustration' || image.type === 'engraving') {
       const key = image.type === 'engraving' ? 'historicalArt' : 'fieldArt';
       const year = image.year ? ' (' + escape(image.year) + ')' : '';
       const arts = ordered.map((language, index) => {
         const body = label(key, language.code) + year;
-        return index === 0 ? body : '<span lang="' + language.htmlLang + '">' + body + '</span>';
+        const dir = language.dir === 'rtl' ? ' dir="rtl"' : '';
+        return index === 0 ? body : '<span lang="' + language.htmlLang + '"' + dir + '>' + body + '</span>';
       }).join(' · ');
       details.push('<p>' + arts + '</p>');
     }
@@ -40,6 +41,8 @@ export function renderCredits(text, sections, images) {
   <style>
     @font-face {font-family:"DM Sans";src:url("./assets/fonts/dm-sans-latin-400-normal.woff2");font-display:swap}
     @font-face {font-family:"DM Serif Text";src:url("./assets/fonts/dm-serif-text-latin-400-normal.woff2");font-display:swap}
+    @font-face {font-family:"Noto Sans Hebrew";src:url("./assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2");font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face {font-family:"Noto Serif Hebrew";src:url("./assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2");font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     * {box-sizing:border-box}
     body {margin:0;background:#f7f5ed;color:#203f34;font:1rem/1.5 ${sansStack}}
     main {max-width:54rem;margin:auto;padding:clamp(20px,5vw,64px)}
@@ -56,9 +59,9 @@ export function renderCredits(text, sections, images) {
   </style>
 </head>
 <body><main>
-  <a href="./">← ${ordered.map((language, index) => index === 0 ? label('back', language.code) : '<span lang="' + language.htmlLang + '">' + label('back', language.code) + '</span>').join(' · ')}</a>
-  <h1>${label('title', ordered[0].code)}${ordered.slice(1).map(language => '<small lang="' + language.htmlLang + '">' + label('title', language.code) + '</small>').join('')}</h1>
-  ${ordered.map((language, index) => '<p' + (index ? ' lang="' + language.htmlLang + '"' : '') + '>' + label('note', language.code) + '</p>').join('\n  ')}
+  <a href="./">← ${ordered.map((language, index) => index === 0 ? label('back', language.code) : '<span lang="' + language.htmlLang + '"' + (language.dir === 'rtl' ? ' dir="rtl"' : '') + '>' + label('back', language.code) + '</span>').join(' · ')}</a>
+    <h1>${label('title', ordered[0].code)}${ordered.slice(1).map(language => '<small lang="' + language.htmlLang + '"' + (language.dir === 'rtl' ? ' dir="rtl"' : '') + '>' + label('title', language.code) + '</small>').join('')}</h1>
+  ${ordered.map((language, index) => '<p' + (index ? ' lang="' + language.htmlLang + '"' + (language.dir === 'rtl' ? ' dir="rtl"' : '') : '') + '>' + label('note', language.code) + '</p>').join('\n  ')}
   <ul>
 ${images.map(card).join('\n')}
   </ul>

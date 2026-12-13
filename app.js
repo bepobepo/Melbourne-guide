@@ -20,11 +20,17 @@ if (languageByCode(params.get('lang'))) {
 const htmlLang = code => languageByCode(code)?.htmlLang || code;
 const rtlBases = new Set(['ar', 'fa', 'he', 'ur']);
 function languageDirection(code) {
+  if (code === 'he') return 'rtl';
   const language = languageByCode(code);
   if (language?.dir === 'rtl' || language?.dir === 'ltr') return language.dir;
   const base = String(language?.htmlLang || '').toLowerCase().split('-')[0];
   return rtlBases.has(base) ? 'rtl' : 'ltr';
 }
+function applyDocumentLanguage() {
+  document.documentElement.lang = htmlLang(lang);
+  document.documentElement.dir = languageDirection(lang);
+}
+applyDocumentLanguage();
 const locale = () => languageByCode(lang)?.locale || lang;
 let view, selected = 'flinders', map, locationState = 'idle', userLocation = null, locateRequest = 0;
 function u(key, values = {}) {
@@ -177,7 +183,8 @@ function openSite(id,prompt=false,fromList=false,visited=new Set()) {
   const image = `<img class="detail-photo" src="${html(s.image)}" alt="${html(s.alt[lang])}">`;
   const caption = s.caption?.[lang];
   const figure = caption ? `<figure class="site-image">${image}<figcaption class="site-image-caption">${html(caption)}</figcaption></figure>` : image;
-  modal(`${figure}<div class="detail-body">${fromList?`<button class="back-list" data-all>← ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2><p class="detail-address">${icon('pin',16)} ${html(s.address)}</p><div class="site-voice"></div>${historyParagraphs(s.history[lang])}
+  const backArrow = document.documentElement.dir === 'rtl' ? '→' : '←';
+  modal(`${figure}<div class="detail-body">${fromList?`<button class="back-list" data-all>${backArrow} ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2><p class="detail-address">${icon('pin',16)} ${html(s.address)}</p><div class="site-voice"></div>${historyParagraphs(s.history[lang])}
   <details class="question" ${prompt?'open':''}><summary>${icon('binoculars',20)} ${label('field.title')} ${icon('down',16)}</summary><p>${html(s.question[lang])}</p><button class="reveal" aria-expanded="false">${label('field.reveal')}</button><p class="answer" hidden>${html(s.answer[lang])}</p></details><div class="detail-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${html(s.lat)},${html(s.lon)}&travelmode=walking" target="_blank" rel="noopener noreferrer">${icon('walk',17)} ${label('site.directions')} ${icon('arrowup',13)}</a><a href="${html(s.source)}" target="_blank" rel="noopener noreferrer">${label('site.readMore')} ${icon('arrowup',13)}</a></div>${nextButton}</div>`,s.name[lang]);
   if (next) sheet.querySelector('.next-stop').onclick = () => {
     openSite(next.id, false, fromList, visited);
@@ -214,9 +221,7 @@ sheet.addEventListener('close',()=>{
 sheet.addEventListener('click',e=>{if(e.target!==sheet)return;const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()});
 function render() {
   stopVoice();
-  view=currentView();
-  document.documentElement.lang=htmlLang(lang);
-  document.documentElement.dir=languageDirection(lang);
+  view=currentView();applyDocumentLanguage();
   document.title=u('document.title',{section:u('nav.'+view),brand:u('brand.name')});
   if(sheet.open)sheet.close();map?.destroy();map=null;
   header();
