@@ -1,6 +1,6 @@
 # Melbourne Field Guide — source text
 
-This file supplies the guide, its spoken narration, the text on the screen and the public landing pages. Thirteen languages are published. English and Russian are narrated today. The others can be read now, and their spoken tracks are added later. `languages.js` lists them. A new language still needs a column here and a matching `####` heading on each place. See [RUNBOOK.md](RUNBOOK.md). To change a passage on GitHub, choose **Edit this file** (the pencil), change the text, then commit your edit to `main`. GitHub Actions republishes the guide and records any changed narration. Keep the identifiers in backticks, the language headings and the bold field names in place. You can add paragraph breaks within a story. In the short-text tables, keep placeholders such as `%count%` the same in every language column.
+This file supplies the guide, its spoken narration, the text on the screen and the public landing pages. Fourteen languages are published. English and Russian are narrated today. The others can be read now, and their spoken tracks are added later. `languages.js` lists them. A new language still needs a column here and a matching `####` heading on each place. See [RUNBOOK.md](RUNBOOK.md). To change a passage on GitHub, choose **Edit this file** (the pencil), change the text, then commit your edit to `main`. GitHub Actions republishes the guide and records any changed narration. Keep the identifiers in backticks, the language headings and the bold field names in place. You can add paragraph breaks within a story. In the short-text tables, keep placeholders such as `%count%` the same in every language column.
 
 [Landmarks and parks](#landmarks-and-parks) · [History](#history) · [Transport](#transport) · [Page and interface text](#page-and-interface-text)
 
@@ -386,6 +386,34 @@ Ogni orologio serviva a mostrare la partenza successiva di una diversa linea sub
 
 La facciata dorata della stazione e la cupola verde sopra l’ingresso d’angolo
 
+#### עברית
+
+**Name**
+
+תחנת Flinders Street
+
+**Summary**
+
+היפגשו מתחת לשעונים. בתוך התחנה, עקבו אחרי השלטים ל-Town Hall כדי להגיע לחיבור של Metro Tunnel.
+
+**History**
+
+כשהרכבת הראשונה עם נוסעים יצאה ממלבורן אל Sandridge, היום Port Melbourne, בשנת 1854, זה היה קצה העיר של מסילה קצרה אל הנמל. ככל שהפרברים גדלו, עוד קווים נשפכו אל התחנה. בשנות ה-90 של המאה ה-19 הרכבת כבר הייתה צריכה בניין שיעמוד בקהל של הבוקר. שניים מעובדיה, James Fawcett ו-H. P. C. Ashworth, זכו בתחרות התכנון.
+
+עקבו אחרי שורת החלונות הארוכה לאורך Flinders Street. הבניין שהושלם ב-1910 היה בו מקום למשרדים, ואפילו לאולם בקומה העליונה שבו עובדי הרכבת רקדו. בגובה הרחוב, השעונים מעל המדרגות הראשיות אמרו לנוסעים מתי הרכבת שלהם יוצאת. למי שנפגש עם חבר, המשפט "under the clocks" היה כל הכתובת שהיה צריך.
+
+**Question**
+
+הסתכלו על שורת השעונים מעל המדרגות הראשיות. למה לתחנה צריך כל כך הרבה?
+
+**Answer**
+
+כל שעון הראה את יציאת הרכבת הבאה של קו פרברי אחר. הנוסעים יכלו לבחור רכבת עוד לפני שנכנסו פנימה.
+
+**Alt**
+
+חזית התחנה הזהובה והכיפה הירוקה מעל הכניסה בפינה
+
 ### 2. State Library Victoria `site.library`
 
 <a id="stop-library"></a>
@@ -763,6 +791,34 @@ I tavoli si irradiano dal centro come i raggi di una ruota. La luce del giorno e
 **Alt**
 
 Gallerie bianche su più livelli sotto la cupola vetrata della sala di lettura
+
+#### עברית
+
+**Name**
+
+State Library Victoria
+
+**Summary**
+
+בקרו באולם הקריאה עם הכיפה, ליד תחנת State Library, בפינת Swanston ו-La Trobe.
+
+**History**
+
+הספרייה הציבורית החינמית של מלבורן נפתחה ב-1856, באמצע הבהלה לזהב של ויקטוריה. הקוראים הראשונים עלו במדרגות אל אולם קריאה אחד. הנאמנים, ובראשם השופט Redmond Barry, רצו לקרב ספרים, אמנות ומדע. ב-1861 החלה National Gallery of Victoria להציג ציורים באגף הדרומי של הספרייה. היא חלקה את האתר הזה יותר ממאה שנה, לפני שעברה אל St Kilda Road.
+
+החלל שבתצלום הגיע הרבה יותר מאוחר. כשאולם הקריאה המתומן נפתח ב-1913, כיפת בטון מזוין השתרעה כשלושים וחמישה מטרים מעל השולחנות. עמדו במקום אחד ועקבו אחרי שורת שולחנות אל המרכז. אחר כך הרימו את המבט אל החלונות שמעל, וראו עד לאן אור היום מגיע.
+
+**Question**
+
+אם אולם הקריאה La Trobe פתוח, הסתכלו על השולחנות שלו מן הגלריה. לאן השורות מצביעות?
+
+**Answer**
+
+השולחנות יוצאים מן המרכז כמו חישורים בגלגל. אור היום נכנס מלמעלה, ומגיע אל הקוראים בכל האולם המתומן.
+
+**Alt**
+
+קומות לבנות של גלריות מתחת לכיפת הזכוכית של אולם הקריאה
 
 ### 3. The Block Arcade `site.block`
 
@@ -1142,6 +1198,34 @@ Cerca i fiori, gli steli arricciati e i bordi geometrici fatti di tessere minusc
 
 Archi ornati sopra le vetrine della Block Arcade
 
+#### עברית
+
+**Name**
+
+The Block Arcade
+
+**Summary**
+
+לכו על רצפת פסיפס דרך פסאז׳ קניות ויקטוריאני.
+
+**History**
+
+בסוף המאה התשע-עשרה, טיול לאורך Collins Street יכול היה להיות אירוע חברתי. אנשים התלבשו כדי שיראו אותם, ועשו סיבוב דרך Elizabeth Street ו-Little Collins Street. הם קראו לזה "doing the Block". הפסאז׳ קיבל את שמו מההליכה הזאת. האדריכל David Askew תכנן את הקטע של Collins Street, שהושלם ב-1892, ואת ההמשך אל Elizabeth Street, שהסתיים בשנה שאחריה.
+
+עצרו במקום שבו המעבר פונה. גבולות המגרשים גרמו לשני הקטעים להיפגש בזווית. Askew נתן לפינה המסורבלת הזאת כיפת זכוכית, ורצפת הפסיפס מובילה אתכם סביב העיקול. האריחים הזעירים הגיעו מאירופה. הסתכלו מקרוב איך הצבעים משתנים לאורך גבעול מתפתל אחד, ואז צעדו אחורה עד שכל הדוגמה נכנסת למבט.
+
+**Question**
+
+בעיקול של הפסאז׳, הסתכלו למטה אל הפסיפס. אתם מצליחים למצוא צורה שחוזרת?
+
+**Answer**
+
+חפשו פרחים, גבעולים מתפתלים ומסגרות גיאומטריות מאריחים זעירים. נסו לעקוב בעיניים אחרי גבעול אחד, ולראות איך הדוגמה מתחברת.
+
+**Alt**
+
+קשתות מעוטרות מעל חזיתות החנויות ב-Block Arcade
+
 ### 4. Federation Square `site.federation`
 
 <a id="stop-federation"></a>
@@ -1519,6 +1603,34 @@ Cerca i triangoli. Gli architetti disposero pezzi di arenaria, vetro e zinco in 
 **Alt**
 
 La piazza lastricata di Federation Square, con i suoi edifici moderni dagli angoli netti
+
+#### עברית
+
+**Name**
+
+Federation Square
+
+**Summary**
+
+גלו מקום מפגש על שפת הנהר, מעל פסי רכבת שעדיין עובדים.
+
+**History**
+
+הכיכר נקראת על שם האיחוד של אוסטרליה ב-1901, כששש מושבות התאחדו והקימו את חבר העמים. מלבורן אירחה את הפרלמנט הפדרלי הראשון, שפעל בעיר הזאת עד המעבר לקנברה ב-1927. מאה שנים אחרי האיחוד, מלבורן עדיין רצתה מקום התכנסות ציבורי גדול בלב העיר. הכיכר שנפתחה ב-2002 יושבת על סיפון שנבנה מעל פסי רכבת פעילים.
+
+הסתכלו על חזית בזמן שאתם חוצים את הרחבה. משולשים בגדלים שונים משתלבים למשולשים גדולים יותר. המתכננים רצו שהבניינים ישתייכו זה לזה, וכל אחד ישמור על הזהות שלו. זה הד של הרעיון שמאחורי האיחוד. גם הקרקע היא חלק מהסיפור. בין אבני הריצוף נמצאת היצירה Nearamnew של Paul Carter, עם מילים חרוטות במשטח שעליו אנשים הולכים.
+
+**Question**
+
+התבוננו באחת החזיתות המעוטרות. איזו צורה קטנה אתם מצליחים לראות בתוך הלוחות הגדולים?
+
+**Answer**
+
+חפשו משולשים. האדריכלים סידרו חלקי אבן חול, זכוכית ואבץ בדוגמאות משולשות שחוזרות, בכמה קני מידה.
+
+**Alt**
+
+הרחבה המרוצפת של Federation Square, עם הבניינים המודרניים הזוויתיים
 
 ### 5. St Paul’s Cathedral `site.cathedral`
 
@@ -1898,6 +2010,34 @@ Le guglie più tarde usano una pietra diversa da quella dell’edificio principa
 
 Una torre di arenaria della cattedrale di San Paolo, vista dalla strada
 
+#### עברית
+
+**Name**
+
+קתדרלת St Paul’s
+
+**Summary**
+
+אתרו שלושה צריחים גותיים מעל צומת עיר עמוס.
+
+**History**
+
+בפינה הזאת כבר עמדה כנסיית קהילה כשהתחילו לבנות קתדרלה לקהילה האנגליקנית הגדלה של מלבורן. אבן הפינה הונחה ב-1880, מעט צפונית לכנסייה הקודמת. האדריכל האנגלי William Butterfield שלח את התוכניות מחוץ לארץ, ומעולם לא ביקר במלבורן. אדריכלים מקומיים פיקחו על הבנייה. הקתדרלה נחנכה ב-1891, ובמשך שנים קו המתאר שלה נראה אחרת לגמרי ממה שרואים היום.
+
+מן העבר השני של הרחוב, זהו את שלושת הצריחים. העבודה עליהם התחילה ב-1926, לפי תכנון מאוחר יותר של אדריכל מסידני. ב-1933 ציינה תפילה את השלמת הקתדרלה. אם הדלתות פתוחות, חפשו את פסי האבן הצבעוניים שחוצים את הפנים. Butterfield שאב את ההשראה לפסים האלה מן הקתדרלה בסיינה, באיטליה.
+
+**Question**
+
+הרימו את המבט מגוף הקתדרלה אל הצריחים. האבן נשארת באותו צבע?
+
+**Answer**
+
+הצריחים המאוחרים בנויים מאבן אחרת מזו של הבניין הראשי. השינוי בצבע מרמז שאתם מסתכלים על שתי תקופות בנייה.
+
+**Alt**
+
+מגדל אבן חול של קתדרלת St Paul’s, מן הרחוב
+
 ### 6. Immigration Museum `site.immigration`
 
 <a id="stop-immigration"></a>
@@ -2275,6 +2415,34 @@ Lo Yarra era una via molto usata per le merci. Avere gli uffici doganali vicini 
 **Alt**
 
 La vecchia dogana su Flinders Street, sede del Museo dell’immigrazione
+
+#### עברית
+
+**Name**
+
+Immigration Museum
+
+**Summary**
+
+הכירו את האנשים שהפכו את ויקטוריה לבית, בבית המכס הישן.
+
+**History**
+
+הסתכלו לכיוון היאירה, ודמיינו אונייה שפונה בנהר ומתכוננת להפלגה אל הים. במאה התשע-עשרה אוניות יכלו לפרוק מטען קרוב לבניין הזה. סוחרים באו אל בית המכס כדי להצהיר על יבוא ולשלם מכס. המיסים האלה עזרו לוויקטוריה להגן על היצרנים שלה. אחרי שהמושבות התאחדו ב-1901, זה הפך למטה של מחלקת המכס הלאומית החדשה.
+
+הבניין גדל בשני שלבים, הראשון בשנות ה-50 של המאה ה-19 והשני בשנות ה-70. מצאו את ארבעת העמודים הגבוהים מעל הכניסה ב-Flinders Street. עמודים בתוך ה-Long Room מהדהדים את אלה שבחזית. Immigration Museum נפתח כאן ב-1998. בניין שפעם הוקדש לתנועת סחורות מחזיק עכשיו סיפורים של אנשים שחצו אוקיינוסים כדי לעשות בית בוויקטוריה.
+
+**Question**
+
+כשאתם עומדים בחוץ ב-Flinders Street, מצאו על המפה את כיוון הנהר. למה בית מכס נבנה כאן?
+
+**Answer**
+
+היאירה הייתה נתיב עמוס למטענים. משרדי מכס קרובים לרציפים הקלו על בדיקת הסחורות ועל גביית המכס ברגע שהן הגיעו.
+
+**Alt**
+
+בית המכס הישן ב-Flinders Street, ביתו של Immigration Museum
 
 ### 7. Royal Arcade `site.royal`
 
@@ -2654,6 +2822,34 @@ Gog e Magog tengono martelli per battere le campane. All’altra estremità, gua
 
 Il tetto di vetro ad arco e le lampade appese della Royal Arcade
 
+#### עברית
+
+**Name**
+
+Royal Arcade
+
+**Summary**
+
+מצאו את שני שומרי השעון בפסאז׳ הוותיק ביותר שעוד עומד באוסטרליה.
+
+**History**
+
+Royal Arcade נפתח ב-1870. האדריכל Charles Webb זכה בתחרות לתכנן אותו. הכניסה מ-Elizabeth Street הגיעה אחר כך, בהרחבה של 1902. בפסאז׳ המקורי היו עשרים ותשע חנויות, ומבקרים בחנות מספר עשרים ושבע יכלו לעשות אמבט טורקי. גם שען בשם Thomas Gaunt החזיק כאן חנות. המקצוע שלו השאיר סימן בולט במיוחד בקצה של Little Collins Street.
+
+הרימו את המבט אל זוג הענקים שליד השעון. Gog ו-Magog הותקנו ב-1892, ועוצבו לפי דמויות ב-Guildhall של לונדון. הפטישים שלהם מסמנים את השעות שעוברות. מתחת לרגליים, לרצפה יש קשר צנוע יותר להיסטוריה. חולדות חפרו מתחת לריצוף האבן המקורי, ובשנות ה-30 החליפו אותו ריבועים שחורים ולבנים. רצפת הטרצו המאוחרת שומרת על הצבעים האלה.
+
+**Question**
+
+בקצה של Little Collins Street, מצאו את הענקים משני צדי השעון. מה אומר לכם שהם מסמנים את השעות? עכשיו חפשו עוד שומר זמן בקצה של Bourke Street.
+
+**Answer**
+
+ל-Gog ול-Magog יש פטישים כדי להקיש בפעמונים. בקצה השני, חפשו למעלה את Father Time. נסו קודם לאתר את הדמויות, ואחר כך להקשיב אם אתם כאן בשעה עגולה.
+
+**Alt**
+
+גג הזכוכית הקמור והמנורות התלויות של Royal Arcade
+
 ### 8. Queen Victoria Market `site.market`
 
 <a id="stop-market"></a>
@@ -3031,6 +3227,34 @@ I capannoni danno alle bancarelle ombra, aria e spazio perché chi compra si muo
 **Alt**
 
 La facciata di pietra ornata del Queen Victoria Market
+
+#### עברית
+
+**Name**
+
+Queen Victoria Market
+
+**Summary**
+
+לכו בין סככות השוק שמאכילות את מלבורן כבר דורות.
+
+**History**
+
+Queen Victoria Market נפתח רשמית במרץ 1878, אם כי סוחרים כבר מכרו בשר ותוצרת בחלק הנמוך של האתר. אולם הבשר מלבנים הוא מ-1869. עקבו אחרי שורות הסככות, והשוו אותן לחנויות בנות שתי הקומות ב-Elizabeth Street. החנויות האלה נתנו לשוק חזית רחוב מסודרת בשנות ה-80 של המאה ה-19, והסככות הפתוחות אפשרו למגדלים למכור את התוצרת ליד סמטאות השירות.
+
+חלק מן השוק יושב על בית הקברות הרשמי הראשון של מלבורן. הוא הוקצה ב-1837, כשהיישוב האירופי עוד היה קטן. חלק מן הקברים הועברו כשהשוק התרחב, אבל אלפים נשארו כאן. הידיעה הזאת משנה את המבט בין הדוכנים. קרקע שמארחת היום קניות שבועיות תוססות שומרת גם על מקום המנוחה של אנשים רבים מן העיירה הקולוניאלית.
+
+**Question**
+
+השוו את סככות השוק הפתוחות לאולם הבשר הסגור. איך כל תכנון יכול להתאים לסוחרים שלו?
+
+**Answer**
+
+הסככות נותנות לדוכנים צל, אוויר ומקום לקונים לנוע. האולם הסגור נותן דלפקים קבועים ותצוגות מוגנות יותר.
+
+**Alt**
+
+החזית המעוטרת מאבן של Queen Victoria Market
 
 ### 9. Flagstaff Gardens `site.flagstaff`
 
@@ -3462,6 +3686,38 @@ Illustrazione di un sentiero che curva sotto alti olmi, con una panchina e un ci
 
 Illustrazione di campo di Flagstaff Gardens.
 
+#### עברית
+
+**Name**
+
+Flagstaff Gardens
+
+**Summary**
+
+עלו על גבעה עירונית עדינה, שפעם בישרה על אוניות שמגיעות למפרץ.
+
+**History**
+
+העלייה מתחת לגנים האלה הציעה פעם מבט פתוח אל המפרץ. ב-1840 תורן דגל ותחנת איתות התחילו לדבר עם Williamstown, ולבשר לעיירה הגדלה על תנועת האוניות. תושבים התאספו לקרוא את הודעות הספנות ולסקור את האופק. קודם לכן, ב-1836 וב-1837, הגבעה שימשה מקום קבורה. מאוחר יותר עמד כאן מצפה מגנטי ומטאורולוגי של Georg von Neumayer.
+
+האתר הפך לגן ציבורי ב-1862. התכנון של Clement Hodgkinson, ואחריו שינויים מאוחרים יותר, עיצב שבילים סביב הגבעה ומסלולים דרך השכונה. בוקיצות, פיקוסים, עצי מחט ועצים לדוגמה אחרים ממסגרים היום את המדשאות. בניינים גבוהים שינו את הנוף, אבל המדרון עדיין מסביר למה המקום הזה היה חשוב הרבה לפני שהפך לפינת צהריים.
+
+**Question**
+
+עקבו אחרי עליית השבילים אל ראש הגבעה. למה הגבעה הקטנה הזאת הייתה שימושית לפני טלפונים ובניינים גבוהים?
+
+**Answer**
+
+הגובה שלה נתן קו ראייה אל הנמל. דגלים יכלו להעביר חדשות ספנות בין הגבעה ל-Williamstown, הרבה יותר מהר משליח היה יכול ללכת. המדרון של הגן שומר על הרמז הזה, גם במקום שבו בניינים קוטעים היום את המבט.
+
+**Alt**
+
+איור של שביל מתעקל מתחת לבוקיצות גבוהות, ספסל בפארק ואבן ציון ב-Flagstaff Gardens
+
+**Caption**
+
+איור שטח של Flagstaff Gardens.
+
 ### 10. Carlton Gardens `site.carlton`
 
 <a id="stop-carlton"></a>
@@ -3891,6 +4147,38 @@ Incisione a volo d’uccello dell’Exhibition Building, dei giardini e delle sa
 **Caption**
 
 L’Esposizione del centenario nei giardini di Carlton, 1888. La vista include edifici temporanei per l’esposizione.
+
+#### עברית
+
+**Name**
+
+Carlton Gardens
+
+**Summary**
+
+הסתכלו דרך שדרת עצים אל אולם תערוכות גדול מן המאה התשע-עשרה.
+
+**History**
+
+הגנים האלה עזרו למלבורן להציג את עצמה לעולם. Royal Exhibition Building והנוף שסביבו קיבלו את התערוכה הבין-לאומית של 1880, ואחר כך את תערוכת המאה הגדולה יותר ב-1888. המבקרים פגשו סחורות, אמנות והמצאות מארצות רבות. האדריכל Joseph Reed ומתכנן הנוף William Sangster עבדו יחד, כדי שהשבילים, המזרקות והשתילה ישלימו את האולם הגדול עם הכיפה.
+
+הבניין אירח את פתיחת הפרלמנט הפדרלי הראשון של אוסטרליה ב-1901. ב-2004 הבניין והגנים יחד נכנסו לרשימת המורשת העולמית של אונסק״ו, כביטוי ששרד לתנועת התערוכות הבין-לאומיות. מן הגנים הדרומיים, המבטים הארוכים, העצים הבוגרים והמזרקה הופכים את הנוף לחלק מן המחזה. המדשאות תמיד היו יותר מרקע לצילום.
+
+**Question**
+
+עמדו על שביל בגן הדרומי והסתכלו אל הכיפה. איך העצים, המזרקה והשטח הפתוח מנחים את העין?
+
+**Answer**
+
+השדרות ממסגרות מבטים ארוכים אל בניין התערוכה, והמזרקה והמדשאות הפתוחות נותנות לו מקום לבלוט. הגן תוכנן כחלק ממתחם התערוכה, ולכן השבילים והשתילה מציגים את הבניין עוד לפני שמגיעים אליו.
+
+**Alt**
+
+תחריט ממעוף הציפור של בניין התערוכה, הגנים והאולמות הזמניים של תערוכת 1888
+
+**Caption**
+
+תערוכת המאה ב-Carlton Gardens, 1888. בנוף נראים גם בנייני תערוכה זמניים.
 
 ### 11. Treasury Gardens `site.treasury`
 
@@ -4322,6 +4610,38 @@ Illustrazione di rami di salice sopra uno stagno dal bordo di pietra nei Treasur
 
 Illustrazione di campo dei Treasury Gardens.
 
+#### עברית
+
+**Name**
+
+Treasury Gardens
+
+**Summary**
+
+מצאו שדרות מוצלות ומסורת ארוכה של התכנסות ציבורית ליד רובע הממשלה.
+
+**History**
+
+Treasury Gardens צמחו ליד בנייני הממשלה בקצה המזרחי של העיר. Clement Hodgkinson הכין את המתווה שלהם ב-1867: שבילים מצטלבים, הליכה בהיקף ועצים, כדי ליצור מקום מפלט ציבורי. הרבה מן המבנה הזה עדיין נראה. הניגוד בין פיקוסים ירוקי-עד מתפשטים לבין בוקיצות שמשירות את עליהן נותן לגנים מרקמים שונים ואור עונות משתנה.
+
+פעם עמד כאן גן יפני סביב האגם. William Guilfoyle תכנן אותו ב-1902. הבריכה מסמנת היום את המקום. המדשאות גם אירחו פסטיבלים, קונצרטים באוויר הפתוח, אספות פוליטיות ועצרות של איגודים. הקרבה למוסדות העיר הפכה את המקום גם לפינת מנוחה וגם למקום שבו אפשר להשמיע קול. לכו לאט מתחת לשדרות העצים, ושימו לב איך הענפים יוצרים תקרה ירוקה מעל השבילים הציבוריים.
+
+**Question**
+
+הסתכלו לאורך אחד השבילים המוצלים בעצים. מה קורה לחלל שמעליכם במקום שבו הענפים נפגשים?
+
+**Answer**
+
+שורות העצים יכולות ליצור מנהרה, או חדר בחוץ, עם גזעים כמו עמודים וענפים מעל. זה חלק מן התכנון ההיסטורי של הגנים: העצים מעצבים מסלול הליכה, וגם נותנים צל.
+
+**Alt**
+
+איור של ענפי ערבה תלויים מעל בריכה ששוליה אבן ב-Treasury Gardens
+
+**Caption**
+
+איור שטח של Treasury Gardens.
+
 ### 12. Fitzroy Gardens `site.fitzroy`
 
 <a id="stop-fitzroy"></a>
@@ -4751,6 +5071,38 @@ Incisione del 1886 di una statua seduta sopra una fontana a più livelli, dietro
 **Caption**
 
 I Fitzroy Gardens in un’incisione pubblicata nel 1886.
+
+#### עברית
+
+**Name**
+
+Fitzroy Gardens
+
+**Summary**
+
+שוטטו בין שדרות בוקיצה, מדשאות גליות ושכבות של היסטוריית הגנים של מלבורן.
+
+**History**
+
+השטח נשמר לשימוש הציבור ב-1848, והפך לגן מ-1859 תחת Clement Hodgkinson והגנן James Sinclair. הם עזרו לקבוע את השבילים ואת נטיעת העצים שעדיין מעצבים כאן הליכה. שדרות הבוקיצה הארוכות, המדשאות הגליות והפינות הנטועות השקטות הציעו הפוגה מן הרחובות הצפופים של עיר שהתרחבה במהירות.
+
+דורות מאוחרים יותר הוסיפו אטרקציות ושינו את השתילה, ולכן הגנים שומרים כמה תקופות, לא תכנון אחד קפוא. החממה נפתחה ב-1930, וממשיכה את המסורת של תצוגות פרחים מפוארות בתוך מבנה. במקומות אחרים, מזרקות, ביתן תזמורת ו-Cooks’ Cottage מוסיפים סיפורים אחרים לנוף. גם בלי להיכנס לבניין, ההליכה בשבילים מגלה איך עצים, מבטים פתוחים ומבנים קטנים סודרו כדי שהעיר תרגיש רחוקה יותר.
+
+**Question**
+
+מצאו את כפר הטיודור הקטן ואת Fairies’ Tree הסמוך. אילו פרטים היו הגיוניים לאדם בגודל האגודל שלכם? החליפו תורות, וכל אחד יאתר פרט שהשני פספס.
+
+**Answer**
+
+חפשו דלתות וארובות זעירות בכפר, ואחר כך השוו אותן לדמויות החרוטות בעץ. אמן אחד דמיין מקום לאנשים לגור בו. אחר הפך את צורת העץ לעולם משלו.
+
+**Alt**
+
+תחריט מ-1886 של פסל יושב מעל מזרקה מדורגת, מאחורי גדר ברזל נמוכה וצמחיית גן ב-Fitzroy Gardens
+
+**Caption**
+
+Fitzroy Gardens בתחריט שפורסם ב-1886.
 
 ### 13. Birrarung Marr `site.birrarung`
 
@@ -5182,6 +5534,38 @@ Illustrazione delle Federation Bells svasate, su alti pali, accanto a una terraz
 
 Illustrazione di campo di Birrarung Marr.
 
+#### עברית
+
+**Name**
+
+Birrarung Marr
+
+**Summary**
+
+גלו פארק על שפת הנהר, שבו ביטוי תרבותי אבוריג׳יני ומוזיקה נפגשים עם העיר.
+
+**History**
+
+Birrarung Marr נפתח ב-2002 על הגדה הצפונית של היאירה, והפך קרקע רכבת לשעבר ליד Federation Square לפארק ציבורי. השם שואב משפת הויוורונג, ומתייחס לנהר ולאדמה שלידו. טרסות ושבילים מחברים את העיר העמוסה אל נתיב מים שמרכזי זה זמן רב לחיים ולתרבות האבוריג׳יניים.
+
+יצירת Birrarung Wilam בפארק, של Vicki Couzens, Lee Darroch ו-Treahna Hamm, מכירה בקשר האבוריג׳יני המתמשך למקום הזה. בטרסה אחרת, פעמוני Federation Bells הופכים חלק מן הנוף לכלי נגינה: 39 פעמוני ארד עומדים על עמודים נפרדים ומנגנים יצירות מתוכנתות. בין ההשמעות, הצורות השונות שלהם הן פסל שאפשר לחקור. השאירו זמן להקשיב, להסתכל אל הנהר, ולשים לב איך הפארק החדש יותר הזה מספר סיפורים אחרת מגני התקופה הוויקטוריאנית של מלבורן.
+
+**Question**
+
+הסתכלו על Federation Bells. כולם באותו גודל, ואיך זה עשוי לשנות את הצליל?
+
+**Answer**
+
+הפעמונים שונים בגודל ובצורה, ולכן למתקן יש מנעד של קולות. מערכת מתוכנתת מנגנת בהם, לא אדם שמושך בחבלים במגדל. אם אין יצירה שמתנגנת, עדיין אפשר לחקור את העמודים ואת הפעמונים כפסל ציבורי.
+
+**Alt**
+
+איור של פעמוני Federation Bells הרחבים על עמודים גבוהים, ליד טרסת דשא ב-Birrarung Marr
+
+**Caption**
+
+איור שטח של Birrarung Marr.
+
 ### 14. Alexandra Gardens `site.alexandra`
 
 <a id="stop-alexandra"></a>
@@ -5612,6 +5996,38 @@ Illustrazione di equipaggi di canottaggio sullo Yarra, accanto a rimessaggi di l
 
 Illustrazione di campo di Alexandra Gardens.
 
+#### עברית
+
+**Name**
+
+Alexandra Gardens
+
+**Summary**
+
+עצרו בגדה הדרומית, במקום שבו הנדסת הנהר פינתה מקום לגנים ולחתירה.
+
+**History**
+
+המדשאות השקטות של Alexandra Gardens יושבות על אדמה שפעם הייתה מישור ההצפה של היאירה. לגונות, קרקע רטובה ובורות של יצרני לבנים עיצבו את האזור לפני שעבודות נהר גדולות שינו אותו. בין 1896 ל-1900 נחפרה תעלה חדשה כדי להפחית הצפות, והחומר שנחפר עזר למלא קרקע נמוכה לאורך הגדה הדרומית. אחר כך נפרשו הגנים והשדרה, לפני הביקור המלכותי של מאי 1901.
+
+היום הפארק מחבר את מעבר הנהר של העיר עם מדשאות, דקלים ומתחם החתירה. בתי הסירות ליד המים מזכירים שהיאירה היא גם נוף ספורט עובד. לכו בין שבילי הגן לשפת הנהר, ותראו שני סוגי תנועה: נוסעים והולכים על היבשה, וסירות חתירה ארוכות שנעות על המים.
+
+**Question**
+
+מן הגנים, הסתכלו אל בתי הסירות על שפת הנהר. למה הדלתות הרחבות והכבשים שלהם מסודרים קרוב למים?
+
+**Answer**
+
+סירות החתירה ארוכות ומסורבלות לנשיאה. בתי הסירות והכבשים נותנים לצוותים להעביר אותן בין המחסן לנהר במרחק קצר. הקשר המעשי הזה למים יושב ליד המדשאות וערוגות הפרחים של גן ציבורי.
+
+**Alt**
+
+איור של צוותי חתירה על היאירה, ליד בתי סירות מעץ סמוך ל-Alexandra Gardens
+
+**Caption**
+
+איור שטח של Alexandra Gardens.
+
 ### 15. Hosier Lane `site.hosier`
 
 <a id="stop-hosier"></a>
@@ -5989,6 +6405,34 @@ Cerca pittura che attraversa il bordo di uno stencil, o carta strappata che lasc
 **Alt**
 
 Street art colorata sui muri di Hosier Lane
+
+#### עברית
+
+**Name**
+
+Hosier Lane
+
+**Summary**
+
+עקבו אחרי שכבות אמנות הרחוב בסמטה מאבן כחולה, מול Federation Square.
+
+**History**
+
+הסמטאות של מלבורן עשו פעם את העבודה שרחובות הקניות הגדולים השאירו מחוץ לעין. משלוחים הגיעו אל גב הבניינים, שם דלתות, תריסים וניקוזים עדיין שוברים את הלבנים. ב-Hosier Lane המשטחים העובדים האלה הפכו לחלק מגלריה בחוץ. צבע, נייר ושבלונות נערמים בקצב שונה: דיוקן יכול להיעלם, בזמן שפיסת פוסטר ישנה שורדת ממש מתחתיו.
+
+התחילו ב-Flinders Street ועלו במעלה הגבעה אל Flinders Lane. בחרו כתם קיר, לא ציור קיר מסוים מתצלום. מחר הקיר כבר עשוי לספר סיפור אחר. השאירו מקום בפתחים לאנשים שעדיין עובדים כאן.
+
+**Question**
+
+אתם מצליחים למצוא סימן לשני אמנים שעבדו על אותו כתם קיר בזמנים שונים?
+
+**Answer**
+
+חפשו צבע שחוצה את שפת השבלונה, או נייר קרוע שחושף צבע ישן יותר מתחתיו. מה שנראה מרחוק כמו תמונה אחת יכול להחזיק כמה שכבות.
+
+**Alt**
+
+אמנות רחוב צבעונית על קירות Hosier Lane
 
 ### 16. Chinatown `site.chinatown`
 
@@ -6368,6 +6812,34 @@ Confronta età e materiali dell’insegna, delle finestre e dei mattoni. Un’at
 
 Little Bourke Street nella Chinatown di Melbourne
 
+#### עברית
+
+**Name**
+
+צ׳יינה טאון
+
+**Summary**
+
+היכנסו ל-Little Bourke Street כדי לעקוב אחרי שכונה שנבנתה סביב הגירה, מסחר ותמיכה הדדית.
+
+**History**
+
+בשנות ה-50 של המאה ה-19 שדות הזהב של ויקטוריה משכו מהגרים מדרום סין. Little Bourke Street הפכה למקום לקנות אספקה, למצוא לינה ולהחליף חדשות לפני היציאה לפנים הארץ. כשמשפחות ועסקים השרישו, אגודות מחוז עזרו לחדשים למצוא את דרכם בעיר לא מוכרת.
+
+לכו מזרחה מ-Swanston Street אל Russell Street. המסעדות הן החלק הגלוי ביותר של השכונה היום, אבל הן מספרות רק חלק אחד של הסיפור. הסתכלו מעל שלטי החנויות ואל הסמטאות הצדדיות: חלונות בקומות עליונות, לבנים ישנות יותר ושלטים בכתבים שונים. המוזיאון הסיני ב-Cohen Place הסמוך מספר עוד מן הסיפורים שמאחורי הרחוב.
+
+**Question**
+
+בחרו בניין והסתכלו מעל שלט החנות שלו. אילו רמזים מראים שהרחוב שירת יותר מדור אחד?
+
+**Answer**
+
+השוו את הגיל ואת החומרים של השלט, החלונות והלבנים. עסק יכול להשתנות, בזמן שהצורה הישנה של הבניין נשארת גלויה.
+
+**Alt**
+
+Little Bourke Street בצ׳יינה טאון של מלבורן
+
 ## History
 
 ### Before the street grid `chapter.1`
@@ -6554,6 +7026,20 @@ Prima della griglia delle strade
 
 Melbourne sorge sulle terre dei popoli Wurundjeri Woi-wurrung e Bunurong della Nazione Kulin. Lungo il Birrarung, chiamato anche Yarra, la gente pescava, raccoglieva cibo e si incontrava per la cerimonia e il commercio molto prima che apparissero le strade della città. Vicino all’attuale Queens Bridge, una cascata rocciosa separava l’acqua dolce a monte dall’acqua di marea a valle. Il popolo Wurundjeri continua a prendersi cura del Birrarung come parte viva di Country. Per molti Primi Popoli, Country comprende le acque, la parentela, gli antenati e gli obblighi che legano le generazioni.
 
+#### עברית
+
+**Period**
+
+Country חיה
+
+**Title**
+
+לפני רשת הרחובות
+
+**Story**
+
+מלבורן עומדת על אדמותיהם של עמי Wurundjeri Woi-wurrung ו-Bunurong מתוך Kulin Nation. לאורך ה-Birrarung, שנקרא גם היאירה, אנשים דגו, אספו מזון ונפגשו לטקס ולמסחר הרבה לפני שהופיעו רחובות העיר. ליד Queens Bridge של היום, מפל סלעי הפריד בין מים מתוקים במעלה הזרם למים של גאות במורד. אנשי Wurundjeri ממשיכים לטפל ב-Birrarung כחלק חי של Country. עבור עמים ראשונים רבים, Country כוללת מים, קרובים, אבות וחובות שמחברות בין דורות.
+
 ### One continent, many histories `chapter.2`
 
 #### English
@@ -6737,6 +7223,20 @@ Un continente, molte storie
 **Story**
 
 L’Australia è casa di molti popoli aborigeni distinti e dei popoli delle isole dello stretto di Torres, le cui isole stanno tra Cape York e la Nuova Guinea. La Prima Flotta arrivò a Sydney Cove nel 1788. Passarono altri 47 anni prima che coloni della Terra di Van Diemen, oggi la Tasmania, stabilissero un insediamento sul Birrarung nel 1835. Le navi potevano raggiungere la riva vicino all’attuale Museo dell’immigrazione. La colonizzazione portò una spoliazione violenta e interruppe l’accesso a cibo, acqua e luoghi cerimoniali. Quei cambiamenti non posero fine ai legami dei Primi Popoli con Country.
+
+#### עברית
+
+**Period**
+
+1788–1837
+
+**Title**
+
+יבשת אחת, הרבה היסטוריות
+
+**Story**
+
+אוסטרליה היא בית לעמים אבוריג׳ינים נבדלים רבים, ולעמי איי מצר טורס, שהאיים שלהם שוכנים בין Cape York לגינאה החדשה. הצי הראשון הגיע ל-Sydney Cove ב-1788. עוד 47 שנים עברו עד שמתיישבים מ-Van Diemen’s Land, היום טסמניה, הקימו יישוב על ה-Birrarung ב-1835. אוניות יכלו להגיע אל גדת הנהר ליד Immigration Museum של היום. הקולוניזציה הביאה נישול אלים, ושיבשה את הגישה למזון, למים ולמקומות טקס. השינויים האלה לא שמו קץ לקשר של העמים הראשונים אל Country.
 
 ### Why the streets look like this `chapter.3`
 
@@ -6922,6 +7422,20 @@ Perché le strade hanno questo aspetto
 
 Nel 1837 il geometra Robert Hoddle tracciò una griglia di strade larghe alternate a strade di servizio più strette. Mettiti all’angolo di Swanston Street e Collins Street e guarda lungo gli isolati. Little Collins Street corre parallela a Collins Street, e Little Bourke Street è parallela a Bourke Street. Queste strade più piccole davano alle consegne accesso al retro delle proprietà principali. I vicoli e le gallerie molto più stretti in cui oggi puoi infilarti crebbero tra quegli isolati originali e attraverso di essi.
 
+#### עברית
+
+**Period**
+
+1837
+
+**Title**
+
+למה הרחובות נראים כך
+
+**Story**
+
+ב-1837 המודד Robert Hoddle פרש רשת של רחובות רחבים, לסירוגין עם רחובות שירות צרים יותר. עמדו בפינת Swanston ו-Collins והסתכלו לאורך הבלוקים. Little Collins Street מקבילה ל-Collins Street, ו-Little Bourke Street מקבילה ל-Bourke Street. הרחובות הקטנים האלה נתנו למשלוחים גישה אל אחורי הנכסים הראשיים. הסמטאות והפסאז׳ים הצרים בהרבה, שאפשר לחמוק אליהם היום, צמחו בין הבלוקים המקוריים ובתוכם.
+
 ### Gold leaves its mark `chapter.4`
 
 #### English
@@ -7105,6 +7619,20 @@ L’oro lascia il segno
 **Story**
 
 Victoria divenne una colonia separata nel 1851, lo stesso anno in cui le scoperte d’oro portarono un afflusso di nuovi arrivati. Molta gente sbarcò a Melbourne prima di viaggiare verso l’interno, ai giacimenti vicino a Ballarat e Bendigo. Little Bourke Street divenne un punto d’incontro per chi arrivava dalla Cina, con negozi, pensioni e associazioni. Puoi ancora camminare lì per Chinatown. La ricchezza successiva trovò un altro sbocco nelle gallerie commerciali. La Royal Arcade aprì nel 1870, e la prima parte della Block Arcade nel 1892. Guarda in alto i loro tetti di vetro, che portavano la luce del giorno in fondo agli isolati.
+
+#### עברית
+
+**Period**
+
+1851–שנות ה-90 של המאה ה-19
+
+**Title**
+
+הזהב משאיר חותם
+
+**Story**
+
+ויקטוריה הפכה למושבה נפרדת ב-1851, אותה שנה שבה גילויי זהב הביאו גל של חדשים. אנשים רבים ירדו במלבורן לפני שיצאו לפנים הארץ, אל שדות ליד Ballarat ו-Bendigo. Little Bourke Street הפכה למקום מפגש למגיעים מסין, עם חנויות, בתי לינה ואגודות. עדיין אפשר ללכת שם דרך צ׳יינה טאון. העושר המאוחר יותר מצא מוצא אחר בפסאז׳י קניות. Royal Arcade נפתח ב-1870, והחלק הראשון של Block Arcade ב-1892. הרימו את המבט אל גגות הזכוכית שלהם, שהכניסו אור יום עמוק אל תוך הבלוקים.
 
 ### A city meets under the clocks `chapter.5`
 
@@ -7290,6 +7818,20 @@ Una città si dà appuntamento sotto gli orologi
 
 Un treno corse per la prima volta dal terreno di Flinders Street a Sandridge, oggi Port Melbourne, nel 1854. La ferrovia univa il porto indaffarato alla città che cresceva. L’edificio giallo della stazione, con la cupola verde, arrivò dopo e aprì nel 1910. Sui gradini sotto i suoi orologi, generazioni di abitanti di Melbourne si sono dati appuntamento prima di prendere un treno o di uscire insieme. Arretra fino a Federation Square per vedere come l’ingresso della stazione guarda l’incrocio.
 
+#### עברית
+
+**Period**
+
+1854–1910
+
+**Title**
+
+עיר נפגשת מתחת לשעונים
+
+**Story**
+
+רכבת ראשונה יצאה מאתר Flinders Street אל Sandridge, היום Port Melbourne, ב-1854. המסילה חיברה את הנמל העמוס לעיר הגדלה. בניין התחנה הצהוב עם הכיפה הירוקה הגיע אחר כך, ונפתח ב-1910. על המדרגות מתחת לשעונים, דורות של אנשי מלבורן קבעו להיפגש לפני שתפסו רכבת או יצאו יחד. צעדו אחורה אל Federation Square, וראו איך כניסת התחנה פונה אל הצומת.
+
 ### When Parliament met in Melbourne `chapter.6`
 
 #### English
@@ -7473,6 +8015,20 @@ Quando il Parlamento si riuniva a Melbourne
 **Story**
 
 Il 1° gennaio 1901 sei colonie si federarono per formare il Commonwealth d’Australia. Gli stati tennero i propri parlamenti mentre il paese nuovo ne otteneva uno federale. Il suo primo Parlamento aprì il 9 maggio nel Royal Exhibition Building, nei giardini di Carlton. I legislatori federali sedettero poi nel Parliament House di Victoria, su Spring Street, mentre il parlamento dello stato si trasferiva all’Exhibition Building. Nel 1927 il Parlamento federale si spostò a Canberra. Per questo puoi visitare a Melbourne due luoghi legati ai primi anni della nazione.
+
+#### עברית
+
+**Period**
+
+1901–1927
+
+**Title**
+
+כשהפרלמנט התכנס במלבורן
+
+**Story**
+
+ב-1 בינואר 1901 שש מושבות התאחדו והקימו את חבר העמים של אוסטרליה. המדינות שמרו על הפרלמנטים שלהן, והמדינה החדשה קיבלה פרלמנט פדרלי. הפרלמנט הראשון שלו נפתח ב-9 במאי ב-Royal Exhibition Building שב-Carlton Gardens. אחר כך ישבו המחוקקים הפדרליים בבית הפרלמנט של ויקטוריה ב-Spring Street, והפרלמנט של המדינה עבר לבניין התערוכה. ב-1927 הפרלמנט הפדרלי עבר לקנברה. לכן אפשר לבקר במלבורן בשני מקומות שקשורים לשנות הפתיחה של האומה.
 
 ### Who could call Melbourne home? `chapter.7`
 
@@ -7658,6 +8214,20 @@ Chi poteva chiamare Melbourne casa?
 
 Al Museo dell’immigrazione, su Flinders Street, nota le grandi colonne della vecchia dogana. Gli ufficiali doganali si occupavano allora delle merci e delle persone che arrivavano dal porto. L’Immigration Restriction Act del nuovo Commonwealth, del 1901, usava un test di dettato per escludere persone e aiutò ad applicare la politica dell’Australia bianca. Le sue restrizioni furono smontate nel corso di decenni. Dopo la Seconda guerra mondiale, tra i nuovi arrivati ci furono persone sfollate dall’Europa; più tardi arrivarono rifugiati da luoghi tra cui il Vietnam. Il museo racconta storie di migrazione attraverso l’esperienza di persone e di famiglie.
 
+#### עברית
+
+**Period**
+
+1901 ואילך
+
+**Title**
+
+מי יכול היה לקרוא למלבורן בית?
+
+**Story**
+
+ב-Immigration Museum ב-Flinders Street, שימו לב לעמודים הגדולים של בית המכס לשעבר. פקידי מכס טיפלו פעם בסחורות ובאנשים שהגיעו דרך הנמל. חוק הגבלת ההגירה של חבר העמים מ-1901 השתמש במבחן הכתבה כדי להדיר אנשים, ועזר לאכוף את מדיניות אוסטרליה הלבנה. ההגבלות פורקו לאורך עשרות שנים. אחרי מלחמת העולם השנייה, בין המגיעים החדשים היו עקורים מאירופה. מאוחר יותר באו פליטים ממקומות ובהם וייטנאם. המוזיאון מספר סיפורי הגירה דרך החוויות של אנשים ושל משפחות.
+
 ### Crossing the tracks into the present `chapter.8`
 
 #### English
@@ -7842,6 +8412,20 @@ Attraversare i binari fino al presente
 
 Federation Square aprì nel 2002 su un impalcato sopra i binari. Dall’attraversamento di Flinders Street, cammina lungo le sue facciate angolari verso il Birrarung. Dentro l’Ian Potter Centre, la National Gallery of Victoria espone arte australiana, comprese opere di artisti aborigeni e delle isole dello stretto di Torres. Fuori, il fiume lega la piazza moderna alla storia più antica di questa passeggiata. Fermati sulla riva e cerca la ferrovia, il ponte e l’acqua nella stessa vista.
 
+#### עברית
+
+**Period**
+
+היום
+
+**Title**
+
+חוצים את הפסים אל ההווה
+
+**Story**
+
+Federation Square נפתחה ב-2002 על סיפון מעל פסי הרכבת. ממעבר Flinders Street, לכו על פני החזיתות הזוויתיות לכיוון ה-Birrarung. בתוך Ian Potter Centre, National Gallery of Victoria מציגה אמנות אוסטרלית, ובה יצירות של אמנים אבוריג׳ינים ומאיי מצר טורס. בחוץ, הנהר מחבר את הכיכר המודרנית בחזרה אל הסיפור העתיק ביותר בהליכה הזאת. עצרו על הגדה, וחפשו באותו מבט את הרכבת, את הגשר ואת המים.
+
 ## Transport
 
 ### Is the ride inside the Free Tram Zone? `transport.1`
@@ -7976,6 +8560,16 @@ La corsa è dentro la Free Tram Zone?
 
 Alla fermata del tram, cerca i cartelli verdi Free Tram Zone e il confine sulla mappa della rete. L’area gratuita comprende molti luoghi del centro e il Queen Victoria Market. Se sali e scendi al suo interno e ci resti per tutto il percorso, puoi viaggiare senza convalidare. La zona vale per i tram. Un treno tra due stazioni di città ha comunque bisogno di un biglietto valido.
 
+#### עברית
+
+**Title**
+
+הנסיעה בתוך ה-Free Tram Zone?
+
+**Story**
+
+בתחנת הטראם, חפשו שלטים ירוקים של Free Tram Zone ואת הגבול על מפת הרשת. האזור החינמי כולל הרבה מאתרי מרכז העיר ואת Queen Victoria Market. אם אתם עולים ויורדים בתוכו, ונשארים בתוכו כל הדרך, אפשר לנסוע בלי לגעת בקורא. האזור חל על טראמים. רכבת בין שתי תחנות בעיר עדיין צריכה כרטיס בתוקף.
+
 ### If your tram crosses the boundary `transport.2`
 
 #### English
@@ -8108,6 +8702,16 @@ Se il tuo tram attraversa il confine
 
 Se il tuo tram attraversa il confine della Free Tram Zone, convalida quando sali. Ogni viaggiatore che paga ha bisogno di un proprio modo di pagare. Usa una myki valida, oppure una Visa o una Mastercard contactless dove il lettore accetta le carte bancarie. Può funzionare anche un telefono o un orologio con una carta ammessa nel portafoglio. Se viaggiate in due, scegliete una carta o un dispositivo a testa e tenetelo per tutto il tragitto. Un telefono e la carta di plastica collegata a esso contano come modi di pagamento diversi. Segui le istruzioni per convalidare alla discesa secondo la tua tariffa e la tua zona; in una corsa abituale di tram in Zone 1 con la myki, ti basta convalidare alla salita.
 
+#### עברית
+
+**Title**
+
+אם הטראם חוצה את הגבול
+
+**Story**
+
+אם הטראם שלכם חוצה את גבול ה-Free Tram Zone, געו בקורא כשאתם עולים. כל נוסע שמשלם צריך אמצעי תשלום משלו. השתמשו ב-myki בתוקף, או ב-Visa או ב-Mastercard ללא מגע, במקום שבו הקורא מקבל כרטיסי בנק. גם טלפון או שעון עם כרטיס מתאים בארנק יכולים לעבוד. אם אתם שניים, בחרו כרטיס או מכשיר אחד לכל אחד, והישארו איתו לאורך הנסיעה. טלפון והכרטיס הפלסטיק המקושר אליו נחשבים אמצעי תשלום שונים. עקבו אחרי הוראות הירידה לפי התעריף והאזור שלכם. בנסיעת טראם רגילה באזור 1 עם myki, צריך רק לגעת בעלייה.
+
 ### Find the right tram together `transport.3`
 
 #### English
@@ -8239,6 +8843,16 @@ Trova insieme il tram giusto
 **Story**
 
 Controlla sia il numero di linea sia la destinazione, sul cartello della fermata e sul fronte del tram. Lo stesso numero di linea corre nei due sensi. Prima di salire, trova il nome della tua fermata sulla mappa della linea. A bordo, guarda il display o ascolta la tua fermata. Premi un pulsante di fermata o tira il cordone in tempo perché il tram si fermi. Alle fermate a livello della strada, aspetta che il traffico si fermi prima di scendere sulla carreggiata.
+
+#### עברית
+
+**Title**
+
+מוצאים יחד את הטראם הנכון
+
+**Story**
+
+בדקו גם את מספר הקו וגם את היעד, על שלט התחנה ועל חזית הטראם. אותו מספר קו נוסע לשני הכיוונים. מצאו את שם התחנה שלכם על מפת הקו לפני שאתם עולים. בתוך הטראם, עקבו אחרי הצג או הקשיבו לתחנה. לחצו על כפתור עצירה, או משכו בחבל, בזמן שהנהג עוד יכול לעצור. בתחנות בגובה הרחוב, חכו שהתנועה תעצור לפני שאתם יורדים אל הכביש.
 
 ### Trains, buses and changes `transport.4`
 
@@ -8398,6 +9012,18 @@ Sui treni e sugli autobus metropolitani, convalida all’inizio e alla fine con 
 
 Per i treni delle linee Sunbury, Cranbourne e Pakenham che passano dal Metro Tunnel, cerca sulla mappa la stazione Town Hall o State Library. Alla stazione di Flinders Street, i cartelli Town Hall conducono attraverso il Degraves Street Subway. A Melbourne Central puoi seguire il collegamento sotterraneo fino a State Library. Per la visita alla biblioteca, cerca l’uscita di Swanston Street e La Trobe Street e controlla i cartelli delle strade una volta in superficie.
 
+#### עברית
+
+**Title**
+
+רכבות, אוטובוסים והחלפות
+
+**Story**
+
+ברכבות ובאוטובוסים המטרופוליניים, געו בקורא בתחילת הנסיעה וגם בסופה, עם אותו כרטיס או מכשיר. חפשו את הקורא בשער התחנה, בכניסה לרציף או באוטובוס. בדקו את סמלי התשלום לפני העלייה. נוסעים עם מישהו בגיל 5 עד 17? בדקו ב-Transport Victoria את התנאים של Youth myki לנסיעה חינם.
+
+לרכבות של קווי Sunbury, Cranbourne ו-Pakenham שעוברות ב-Metro Tunnel, חפשו במפה את תחנת Town Hall או State Library. בתחנת Flinders Street, השלטים ל-Town Hall מובילים דרך Degraves Street Subway. ב-Melbourne Central אפשר לעקוב אחרי החיבור התת-קרקעי אל State Library. לביקור בספרייה, חפשו את היציאה אל Swanston Street ו-La Trobe Street, ובדקו את שלטי הרחוב מעל פני הקרקע.
+
 ### A step-free trip `transport.5`
 
 #### English
@@ -8530,346 +9156,358 @@ Un tragitto senza gradini
 
 Sulla rete dei tram, un viaggio accessibile ha bisogno sia di una fermata a livello sia di un tram a pianale basso. Nel pianificatore, controlla le fermate di salita e di discesa, poi il servizio stesso. I tram più vecchi a pianale alto hanno gradini all’ingresso. Se un tram a pianale basso è indispensabile, ricontrolla la partenza in tempo reale prima di camminare fino alla fermata. Il personale delle stazioni principali può aiutarti a trovare ascensori e ingressi accessibili.
 
+#### עברית
+
+**Title**
+
+נסיעה בלי מדרגות
+
+**Story**
+
+ברשת הטראם, נסיעה נגישה צריכה גם תחנה עם עלייה מישורית וגם טראם עם רצפה נמוכה. בדקו את תחנות העלייה והירידה במתכנן הנסיעה, ואחר כך את השירות עצמו. לטראמים ישנים עם רצפה גבוהה יש מדרגות בכניסה. אם טראם עם רצפה נמוכה חיוני, בדקו שוב את היציאה החיה לפני שאתם הולכים לתחנה. הצוות בתחנות הגדולות יכול לעזור למצוא מעליות וכניסות נגישות.
+
 ## Page and interface text
 
 
 ### guide
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `guide.converter` | Currency converter | Калькулятор валют | 货币换算 | 貨幣換算 | 通貨の換算 | 환율 계산 | Bộ đổi tiền tệ | Pengubah mata uang | मुद्रा परिवर्तक | Conversor de divisas | Convertisseur de devises | Währungsrechner | Convertitore di valuta |
-| `guide.currency.AED` | UAE dirham | Дирхам ОАЭ | 阿联酋迪拉姆 | 阿聯酋迪拉姆 | UAEディルハム | 아랍에미리트 디르함 | Dirham UAE | Dirham UEA | यूएई दिरहम | Dírham de los Emiratos Árabes Unidos | Dirham des Émirats arabes unis | VAE-Dirham | Dirham degli Emirati Arabi Uniti |
-| `guide.currency.BRL` | Brazilian real | Бразильский реал | 巴西雷亚尔 | 巴西雷亞爾 | ブラジルレアル | 브라질 레알 | Real Brazil | Real Brasil | ब्राज़ीली रियल | Real brasileño | Réal brésilien | Brasilianischer Real | Real brasiliano |
-| `guide.currency.CAD` | Canadian dollar | Канадский доллар | 加拿大元 | 加拿大元 | カナダドル | 캐나다 달러 | Đô la Canada | Dolar Kanada | कनाडाई डॉलर | Dólar canadiense | Dollar canadien | Kanadischer Dollar | Dollaro canadese |
-| `guide.currency.CHF` | Swiss franc | Швейцарский франк | 瑞士法郎 | 瑞士法郎 | スイスフラン | 스위스 프랑 | Franc Thụy Sĩ | Franc Swiss | स्विस फ़्रैंक | Franco suizo | Franc suisse | Schweizer Franken | Franco svizzero |
-| `guide.currency.CNY` | Chinese yuan | Китайский юань | 人民币 | 人民幣 | 中国元 | 중국 위안 | Nhân dân tệ | Yuan Tiongkok | चीनी युआन | Yuan chino | Yuan chinois | Chinesischer Yuan | Yuan cinese |
-| `guide.currency.EUR` | Euro | Евро | 欧元 | 歐元 | ユーロ | 유로 | Euro | Euro | यूरो | Euro | Euro | Euro | Euro |
-| `guide.currency.GBP` | British pound | Британский фунт | 英镑 | 英鎊 | 英国ポンド | 영국 파운드 | Bảng Anh | Pound Inggris | ब्रिटिश पाउंड | Libra esterlina | Livre sterling | Britisches Pfund | Sterlina britannica |
-| `guide.currency.HKD` | Hong Kong dollar | Гонконгский доллар | 港元 | 港元 | 香港ドル | 홍콩 달러 | Đô la Hồng Kông | Dolar Hong Kong | हांगकांग डॉलर | Dólar de Hong Kong | Dollar de Hong Kong | Hongkong-Dollar | Dollaro di Hong Kong |
-| `guide.currency.IDR` | Indonesian rupiah | Индонезийская рупия | 印尼盾 | 印尼盾 | インドネシアルピア | 인도네시아 루피아 | Rupiah Indonesia | Rupiah Indonesia | इंडोनेशियाई रुपिया | Rupia indonesia | Roupie indonésienne | Indonesische Rupiah | Rupia indonesiana |
-| `guide.currency.ILS` | Israeli new shekel | Новый израильский шеकेль | 以色列新谢克尔 | 以色列新謝克爾 | イスラエル新シェケル | 이스라엘 신 셰켈 | Shekel mới của Israel | Shekel baru Israel | इज़राइली नया शेकेल | Nuevo séquel israelí | Nouveau shekel israélien | Israelischer Neuer Schekel | Nuovo shekel israeliano |
-| `guide.currency.INR` | Indian rupee | Индийская рупия | 印度卢比 | 印度盧比 | インドルピー | 인도 루피 | Rupee Ấn Độ | Rupee India | भारतीय रुपया | Rupia india | Roupie indienne | Indische Rupie | Rupia indiana |
-| `guide.currency.JPY` | Japanese yen | Японская иена | 日元 | 日圓 | 日本円 | 일본 엔 | Yên Nhật | Yen Jepang | जापानी येन | Yen japonés | Yen japonais | Japanischer Yen | Yen giapponese |
-| `guide.currency.KRW` | South Korean won | Южнокорейская вона | 韩元 | 韓元 | 韓国ウォン | 대한민국 원 | Won Hàn Quốc | Won Korea Selatan | दक्षिण कोरियाई वॉन | Won surcoreano | Won sud-coréen | Südkoreanischer Won | Won sudcoreano |
-| `guide.currency.MXN` | Mexican peso | Мексиканское песо | 墨西哥比索 | 墨西哥披索 | メキシコペソ | 멕시코 페소 | Peso Mexico | Peso Meksiko | मैक्सिकन पेसो | Peso mexicano | Peso mexicain | Mexikanischer Peso | Peso messicano |
-| `guide.currency.MYR` | Malaysian ringgit | Малайзийский ринггит | 马来西亚林吉特 | 馬來西亞令吉 | マレーシアリンギット | 말레이시아 링깃 | Ringgit Malaysia | Ringgit Malaysia | मलेशियाई रिंगित | Ringgit malayo | Ringgit malaisien | Malaysischer Ringgit | Ringgit malese |
-| `guide.currency.NOK` | Norwegian krone | Норвежская крона | 挪威克朗 | 挪威克朗 | ノルウェークローネ | 노르웨이 크로네 | Krone Na Uy | Krone Norwegia | नॉर्वेजियाई क्रोन | Corona noruega | Couronne norvégienne | Norwegische Krone | Corona norvegese |
-| `guide.currency.NZD` | New Zealand dollar | Новозеландский доллар | 新西兰元 | 紐西蘭元 | ニュージーランドドル | 뉴질랜드 달러 | Đô la New Zealand | Dolar Selandia Baru | न्यूज़ीलैंड डॉलर | Dólar neozelandés | Dollar néo-zélandais | Neuseeland-Dollar | Dollaro neozelandese |
-| `guide.currency.PHP` | Philippine peso | Филиппинское песо | 菲律宾比索 | 菲律賓披索 | フィリピンペソ | 필리핀 페소 | Peso Philippines | Peso Filipina | फ़िलिपीनी पेसो | Peso filipino | Peso philippin | Philippinischer Peso | Peso filippino |
-| `guide.currency.PLN` | Polish zloty | Польский злотый | 波兰兹罗提 | 波蘭茲沃提 | ポーランドズウォティ | 폴란드 즈워티 | Zloty Ba Lan | Zloty Polandia | पोलिश ज़्लॉटी | Esloti polaco | Zloty polonais | Polnischer Złoty | Zloty polacco |
-| `guide.currency.RUB` | Russian ruble | Российский рубль | 俄罗斯卢布 | 俄羅斯盧布 | ロシアルーブル | 러시아 루블 | Rúp Nga | Rubel Rusia | रूसी रूबल | Rublo ruso | Rouble russe | Russischer Rubel | Rublo russo |
-| `guide.currency.SEK` | Swedish krona | Шведская крона | 瑞典克朗 | 瑞典克朗 | スウェーデンクローナ | 스웨덴 크로나 | Krona Thụy Điển | Krona Swedia | स्वीडिश क्रोना | Corona sueca | Couronne suédoise | Schwedische Krone | Corona svedese |
-| `guide.currency.SGD` | Singapore dollar | Сингапурский доллар | 新加坡元 | 新加坡元 | シンガポールドル | 싱가포르 달러 | Đô la Singapore | Dolar Singapura | सिंगापुर डॉलर | Dólar de Singapur | Dollar de Singapour | Singapur-Dollar | Dollaro di Singapore |
-| `guide.currency.THB` | Thai baht | Тайский бат | 泰铢 | 泰銖 | タイバーツ | 태국 바트 | Baht Thái | Baht Thailand | थाई बाट | Baht tailandés | Baht thaïlandais | Thailändischer Baht | Baht thailandese |
-| `guide.currency.TWD` | New Taiwan dollar | Новый тайваньский доллар | 新台币 | 新臺幣 | 新台湾ドル | 신타이완 달러 | Đô la Đài Loan mới | Dolar Taiwan Baru | नया ताइवानी डॉलर | Nuevo dólar taiwanés | Nouveau dollar taïwanais | Neuer Taiwan-Dollar | Nuovo dollaro taiwanese |
-| `guide.currency.USD` | US dollar | Доллар США | 美元 | 美金 | 米ドル | 미국 달러 | Đô la Mỹ | Dolar AS | अमेरिकी डॉलर | Dólar estadounidense | Dollar américain | US-Dollar | Dollaro statunitense |
-| `guide.currency.VND` | Vietnamese dong | Вьетнамский донг | 越南盾 | 越南盾 | ベトナムドン | 베트남 동 | Đồng Việt Nam | Dong Vietnam | वियतनामी डोंग | Dong vietnamita | Dong vietnamien | Vietnamesischer Dong | Dong vietnamita |
-| `guide.currency.ZAR` | South African rand | Южноафриканский рэнд | 南非兰特 | 南非蘭特 | 南アフリカランド | 남아프리카 랜드 | Rand Nam Phi | Rand Afrika Selatan | दक्षिण अफ़्रीकी रैंड | Rand sudafricano | Rand sud-africain | Südafrikanischer Rand | Rand sudafricano |
-| `guide.currencyPicker` | Choose another currency | Выберите другую валюту | 选择其他货币 | 選擇其他貨幣 | 他の通貨を選ぶ | 다른 통화를 고르세요 | Chọn loại tiền khác | Pilih mata uang lain | दूसरी मुद्रा चुनें | Elige otra divisa | Choisis une autre devise | Wähl eine andere Währung | Scegli un’altra valuta |
-| `guide.fees` | Your bank or exchange bureau may use different rates and charge fees. | Курсы и комиссии банков и обменных пунктов могут отличаться. | 你的银行或兑换点用的汇率和手续费可能不一样。 | 你的銀行或兌換處，用的匯率和手續費可能不一樣。 | 銀行や両替所は、別のレートを使い、手数料を取ることがあります。 | 은행이나 환전소는 다른 환율을 쓰고 수수료를 받을 수 있어요. | Ngân hàng hoặc quầy đổi tiền của bạn có thể dùng tỷ giá khác và tính phí. | Bank atau tempat penukaran Anda mungkin memakai kurs yang berbeda dan memungut biaya. | आपका बैंक या मुद्रा बदलने वाला केंद्र अलग दर लगा सकता है और शुल्क ले सकता है। | Tu banco o tu casa de cambio pueden usar otros tipos y cobrar comisiones. | Ta banque ou ton bureau de change peut appliquer d’autres taux et prélever des frais. | Deine Bank oder deine Wechselstube kann andere Kurse nutzen und Gebühren nehmen. | La tua banca o il tuo cambio possono usare tassi diversi e applicare commissioni. |
-| `guide.historyIntro` | Begin beside the Birrarung, then follow the city’s streets inland. A river crossing, a customs house and two parliament buildings each tell a different part of Melbourne’s story. | Начните у Биррарунга и пройдите от набережной вглубь города. Переправа, старая таможня и два парламентских здания расскажут о том, как менялся Мельбурн. | 从 Birrarung 旁边开始，再顺着城市的街道往内陆走。一处过河的地方、一座海关大楼和两座议会建筑，各自讲述墨尔本故事的不同部分。 | 從 Birrarung 旁邊出發，再沿著城市的街道往內陸走。一處過河的地方、一座海關大樓和兩座議會建築，各自講著墨爾本故事裡不同的部分。 | Birrarungのほとりから始め、街の通りを内陸へたどりましょう。川の渡りと、税関と、2つの議事堂が、それぞれメルボルンの物語の違う部分を語ります。 | Birrarung 곁에서 시작해, 도시의 거리를 따라 안쪽으로 걸어 보세요. 강을 건너는 곳과 세관, 의회 건물 두 곳이 멜버른 이야기의 서로 다른 부분을 들려줘요. | Bắt đầu bên Birrarung, rồi đi theo các phố của thành phố vào phía trong. Một chỗ băng sông, một tòa hải quan và hai tòa quốc hội, mỗi nơi kể một phần khác nhau trong câu chuyện của Melbourne. | Mulailah di tepi Birrarung, lalu ikuti jalan kota menuju ke dalam. Sebuah penyeberangan sungai, sebuah rumah bea cukai, dan dua gedung parlemen masing-masing menceritakan bagian yang berbeda dari kisah Melbourne. | Birrarung के किनारे से शुरू कीजिए, फिर शहर की सड़कों के साथ भीतर की ओर चलिए। एक नदी-पार, एक सीमा-शुल्क भवन और दो संसद भवन, हर एक मेलबर्न की कहानी का अलग भाग बताता है। | Empieza junto al Birrarung y sigue las calles de la ciudad hacia el interior. Un cruce del río, una aduana y dos edificios del parlamento cuentan cada uno una parte distinta de la historia de Melbourne. | Commence au bord du Birrarung, puis suis les rues de la ville vers l’intérieur. Une traversée du fleuve, une douane et deux bâtiments du parlement racontent chacun une part différente de l’histoire de Melbourne. | Beginne am Birrarung und folge den Straßen der Stadt landeinwärts. Eine Flussquerung, ein Zollhaus und zwei Parlamentsgebäude erzählen jeweils einen anderen Teil von Melbournes Geschichte. | Comincia accanto al Birrarung, poi segui le strade della città verso l’interno. Un attraversamento del fiume, una dogana e due edifici del parlamento raccontano ciascuno una parte diversa della storia di Melbourne. |
-| `guide.historyPhoto` | Flinders Street Station beside the CBD street grid | Вокзал Флиндерс-стрит в центре Мельбурна | 市中心街道网格旁的 Flinders Street 车站 | 市中心街道格子旁邊的 Flinders Street 車站 | 中心部の街路の格子のそばにあるFlinders Street Station | 도심 거리 격자 옆의 Flinders Street Station | Ga Flinders Street bên lưới phố của CBD | Stasiun Flinders Street di samping kisi jalan CBD | CBD के सड़क-जाल के पास Flinders Street स्टेशन | La estación Flinders Street junto a la cuadrícula de calles del centro | La gare de Flinders Street à côté de la grille des rues du centre | Der Bahnhof Flinders Street neben dem Straßenraster der Innenstadt | La stazione di Flinders Street accanto alla griglia delle strade del centro |
-| `guide.historyTitle` | Melbourne through time | Мельбурн во времени | 时间里的墨尔本 | 時間之中的墨爾本 | 時間の中のメルボルン | 시간 속의 멜버른 | Melbourne qua thời gian | Melbourne sepanjang waktu | समय के साथ मेलबर्न | Melbourne a través del tiempo | Melbourne à travers le temps | Melbourne durch die Zeit | Melbourne nel tempo |
-| `guide.infoIntro` | Choose a stop, check whether your tram ride is free and work out what a price in Australian dollars means for you. | Выберите остановку, узнайте, будет ли поездка на трамвае бесплатной, и пересчитайте цену из австралийских долларов в привычную валюту. | 选一站，看看你这趟有轨电车是否免费，并算一算澳大利亚元的价格对你意味着什么。 | 選一站，看看這趟電車免不免費，再算一算澳元的價錢對你來說是多少。 | 停留所を選び、トラムの乗車が無料かどうかを確かめ、オーストラリア・ドルの値段が自分にとってどのくらいかを見てみましょう。 | 들르는 곳을 고르고, 트램이 무료인지 확인하고, 오스트레일리아 달러 가격이 나에게 어느 정도인지 가늠해 보세요. | Chọn một điểm dừng, xem chuyến xe điện của bạn có được miễn phí không, và tính xem một mức giá bằng đô la Úc nghĩa là gì với bạn. | Pilih satu perhentian, periksa apakah perjalanan trem Anda gratis, dan hitung apa arti sebuah harga dalam dolar Australia bagi Anda. | एक पड़ाव चुनिए, देखिए कि आपकी ट्राम यात्रा मुफ़्त है या नहीं, और समझिए कि ऑस्ट्रेलियाई डॉलर में एक कीमत आपके लिए क्या अर्थ रखती है। | Elige una parada, comprueba si tu trayecto en tranvía es gratuito y calcula qué significa para ti un precio en dólares australianos. | Choisis un arrêt, vérifie si ton trajet en tram est gratuit et vois ce qu’un prix en dollars australiens représente pour toi. | Wähl eine Haltestelle, prüfe, ob deine Straßenbahnfahrt kostenlos ist, und rechne aus, was ein Preis in australischen Dollar für dich bedeutet. | Scegli una fermata, controlla se la tua corsa in tram è gratuita e capisci che cosa significa per te un prezzo in dollari australiani. |
-| `guide.infoTitle` | Local information | Полезная информация | 本地信息 | 本地資訊 | 現地の情報 | 현지 정보 | Thông tin tại chỗ | Informasi setempat | स्थानीय जानकारी | Información local | Informations locales | Hinweise vor Ort | Informazioni locali |
-| `guide.invalid` | Enter a positive amount or zero. | Введите положительное число или ноль. | 请输入正数或零。 | 請輸入一個正數，或是零。 | 正の金額か、0を入力してください。 | 0보다 큰 금액이나 0을 입력하세요. | Hãy nhập một số dương hoặc số không. | Masukkan jumlah positif atau nol. | धनात्मक राशि या शून्य दर्ज कीजिए। | Escribe una cantidad positiva o cero. | Entre un montant positif ou zéro. | Gib einen positiven Betrag oder null ein. | Inserisci un importo positivo o zero. |
-| `guide.label` | Amount in Australian dollars | Сумма в австралийских долларах | 金额（澳大利亚元） | 金額（澳元） | オーストラリア・ドルでの金額 | 오스트레일리아 달러 금액 | Số tiền bằng đô la Úc | Jumlah dalam dolar Australia | ऑस्ट्रेलियाई डॉलर में राशि | Cantidad en dólares australianos | Montant en dollars australiens | Betrag in australischen Dollar | Importo in dollari australiani |
-| `guide.latestRates` | Reference rates | Справочные курсы | 参考汇率 | 參考匯率 | 参考レート | 참고 환율 | Tỷ giá tham khảo | Kurs acuan | संदर्भ दरें | Tipos de referencia | Taux de référence | Referenzkurse | Tassi di riferimento |
-| `guide.moreHistory` | Explore the collection at Museums Victoria | Коллекция музеев Виктории | 去 Museums Victoria 看看藏品 | 到 Museums Victoria 看看藏品 | Museums Victoriaのコレクションを見る | Museums Victoria 소장품 보기 | Khám phá bộ sưu tập tại Museums Victoria | Jelajahi koleksi di Museums Victoria | Museums Victoria में संग्रह देखिए | Explora la colección de Museums Victoria | Explorer la collection de Museums Victoria | Die Sammlung von Museums Victoria ansehen | Esplora la collezione di Museums Victoria |
-| `guide.photoCaption` | Flinders Street Station | Вокзал Флиндерс-стрит | Flinders Street 车站 | Flinders Street 車站 | Flinders Street Station | Flinders Street Station | Ga Flinders Street | Stasiun Flinders Street | Flinders Street स्टेशन | Estación Flinders Street | Gare de Flinders Street | Bahnhof Flinders Street | Stazione di Flinders Street |
-| `guide.rateLink` | Exchange-rate source | Источник курсов валют | 汇率来源 | 匯率出處 | 為替レートの出典 | 환율 출처 | Nguồn tỷ giá | Sumber kurs | विनिमय दर का स्रोत | Fuente de los tipos de cambio | Source des taux de change | Quelle der Wechselkurse | Fonte dei tassi di cambio |
-| `guide.rateNote` | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%。%fees% | %kind% · %date%。%fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% |
-| `guide.savedRates` | Saved reference rates | Сохранённые курсы | 已保存的参考汇率 | 已儲存的參考匯率 | 保存した参考レート | 저장해 둔 참고 환율 | Tỷ giá tham khảo đã lưu | Kurs acuan yang tersimpan | सहेजी गई संदर्भ दरें | Tipos de referencia guardados | Taux de référence enregistrés | Gespeicherte Referenzkurse | Tassi di riferimento salvati |
-| `guide.transport` | Getting around | Общественный транспорт | 出行 | 怎麼去 | 市内の移動 | 이동하기 | Đi lại | Bepergian | आना-जाना | Cómo moverse | Se déplacer | Unterwegs | Come muoversi |
-| `guide.ticketLink` | Check tickets and fares | Билеты и тарифы | 查看车票和票价 | 查看車票和車費 | 切符と運賃を確認する | 표와 요금 확인하기 | Xem vé và giá vé | Periksa tiket dan tarif | टिकट और किराया देखिए | Consultar billetes y tarifas | Vérifier les titres et les tarifs | Tickets und Tarife prüfen | Controlla biglietti e tariffe |
-| `guide.transportLink` | Plan a trip with Transport Victoria | Планировщик Transport Victoria | 用 Transport Victoria 规划行程 | 用 Transport Victoria 計劃行程 | Transport Victoriaで経路を探す | Transport Victoria에서 경로 찾기 | Lập một chuyến đi với Transport Victoria | Rencanakan perjalanan dengan Transport Victoria | Transport Victoria के साथ यात्रा बनाइए | Planifica un trayecto con Transport Victoria | Prépare un trajet avec Transport Victoria | Eine Fahrt mit Transport Victoria planen | Pianifica un viaggio con Transport Victoria |
-
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `guide.converter` | Currency converter | Калькулятор валют | 货币换算 | 貨幣換算 | 通貨の換算 | 환율 계산 | Bộ đổi tiền tệ | Pengubah mata uang | मुद्रा परिवर्तक | Conversor de divisas | Convertisseur de devises | Währungsrechner | Convertitore di valuta | מחשבון מטבע |
+| `guide.currency.AED` | UAE dirham | Дирхам ОАЭ | 阿联酋迪拉姆 | 阿聯酋迪拉姆 | UAEディルハム | 아랍에미리트 디르함 | Dirham UAE | Dirham UEA | यूएई दिरहम | Dírham de los Emiratos Árabes Unidos | Dirham des Émirats arabes unis | VAE-Dirham | Dirham degli Emirati Arabi Uniti | דירהם של איחוד האמירויות |
+| `guide.currency.BRL` | Brazilian real | Бразильский реал | 巴西雷亚尔 | 巴西雷亞爾 | ブラジルレアル | 브라질 레알 | Real Brazil | Real Brasil | ब्राज़ीली रियल | Real brasileño | Réal brésilien | Brasilianischer Real | Real brasiliano | ריאל ברזילאי |
+| `guide.currency.CAD` | Canadian dollar | Канадский доллар | 加拿大元 | 加拿大元 | カナダドル | 캐나다 달러 | Đô la Canada | Dolar Kanada | कनाडाई डॉलर | Dólar canadiense | Dollar canadien | Kanadischer Dollar | Dollaro canadese | דולר קנדי |
+| `guide.currency.CHF` | Swiss franc | Швейцарский франк | 瑞士法郎 | 瑞士法郎 | スイスフラン | 스위스 프랑 | Franc Thụy Sĩ | Franc Swiss | स्विस फ़्रैंक | Franco suizo | Franc suisse | Schweizer Franken | Franco svizzero | פרנק שווייצרי |
+| `guide.currency.CNY` | Chinese yuan | Китайский юань | 人民币 | 人民幣 | 中国元 | 중국 위안 | Nhân dân tệ | Yuan Tiongkok | चीनी युआन | Yuan chino | Yuan chinois | Chinesischer Yuan | Yuan cinese | יואן סיני |
+| `guide.currency.EUR` | Euro | Евро | 欧元 | 歐元 | ユーロ | 유로 | Euro | Euro | यूरो | Euro | Euro | Euro | Euro | אירו |
+| `guide.currency.GBP` | British pound | Британский фунт | 英镑 | 英鎊 | 英国ポンド | 영국 파운드 | Bảng Anh | Pound Inggris | ब्रिटिश पाउंड | Libra esterlina | Livre sterling | Britisches Pfund | Sterlina britannica | לירה שטרלינג |
+| `guide.currency.HKD` | Hong Kong dollar | Гонконгский доллар | 港元 | 港元 | 香港ドル | 홍콩 달러 | Đô la Hồng Kông | Dolar Hong Kong | हांगकांग डॉलर | Dólar de Hong Kong | Dollar de Hong Kong | Hongkong-Dollar | Dollaro di Hong Kong | דולר הונג קונגי |
+| `guide.currency.IDR` | Indonesian rupiah | Индонезийская рупия | 印尼盾 | 印尼盾 | インドネシアルピア | 인도네시아 루피아 | Rupiah Indonesia | Rupiah Indonesia | इंडोनेशियाई रुपिया | Rupia indonesia | Roupie indonésienne | Indonesische Rupiah | Rupia indonesiana | רופיה אינדונזית |
+| `guide.currency.ILS` | Israeli new shekel | Новый израильский шеकेль | 以色列新谢克尔 | 以色列新謝克爾 | イスラエル新シェケル | 이스라엘 신 셰켈 | Shekel mới của Israel | Shekel baru Israel | इज़राइली नया शेकेल | Nuevo séquel israelí | Nouveau shekel israélien | Israelischer Neuer Schekel | Nuovo shekel israeliano | שקל חדש |
+| `guide.currency.INR` | Indian rupee | Индийская рупия | 印度卢比 | 印度盧比 | インドルピー | 인도 루피 | Rupee Ấn Độ | Rupee India | भारतीय रुपया | Rupia india | Roupie indienne | Indische Rupie | Rupia indiana | רופי הודי |
+| `guide.currency.JPY` | Japanese yen | Японская иена | 日元 | 日圓 | 日本円 | 일본 엔 | Yên Nhật | Yen Jepang | जापानी येन | Yen japonés | Yen japonais | Japanischer Yen | Yen giapponese | ין יפני |
+| `guide.currency.KRW` | South Korean won | Южнокорейская вона | 韩元 | 韓元 | 韓国ウォン | 대한민국 원 | Won Hàn Quốc | Won Korea Selatan | दक्षिण कोरियाई वॉन | Won surcoreano | Won sud-coréen | Südkoreanischer Won | Won sudcoreano | וון דרום-קוריאני |
+| `guide.currency.MXN` | Mexican peso | Мексиканское песо | 墨西哥比索 | 墨西哥披索 | メキシコペソ | 멕시코 페소 | Peso Mexico | Peso Meksiko | मैक्सिकन पेसो | Peso mexicano | Peso mexicain | Mexikanischer Peso | Peso messicano | פסו מקסיקני |
+| `guide.currency.MYR` | Malaysian ringgit | Малайзийский ринггит | 马来西亚林吉特 | 馬來西亞令吉 | マレーシアリンギット | 말레이시아 링깃 | Ringgit Malaysia | Ringgit Malaysia | मलेशियाई रिंगित | Ringgit malayo | Ringgit malaisien | Malaysischer Ringgit | Ringgit malese | רינגיט מלזי |
+| `guide.currency.NOK` | Norwegian krone | Норвежская крона | 挪威克朗 | 挪威克朗 | ノルウェークローネ | 노르웨이 크로네 | Krone Na Uy | Krone Norwegia | नॉर्वेजियाई क्रोन | Corona noruega | Couronne norvégienne | Norwegische Krone | Corona norvegese | כתר נורווגי |
+| `guide.currency.NZD` | New Zealand dollar | Новозеландский доллар | 新西兰元 | 紐西蘭元 | ニュージーランドドル | 뉴질랜드 달러 | Đô la New Zealand | Dolar Selandia Baru | न्यूज़ीलैंड डॉलर | Dólar neozelandés | Dollar néo-zélandais | Neuseeland-Dollar | Dollaro neozelandese | דולר ניו זילנדי |
+| `guide.currency.PHP` | Philippine peso | Филиппинское песо | 菲律宾比索 | 菲律賓披索 | フィリピンペソ | 필리핀 페소 | Peso Philippines | Peso Filipina | फ़िलिपीनी पेसो | Peso filipino | Peso philippin | Philippinischer Peso | Peso filippino | פסו פיליפיני |
+| `guide.currency.PLN` | Polish zloty | Польский злотый | 波兰兹罗提 | 波蘭茲沃提 | ポーランドズウォティ | 폴란드 즈워티 | Zloty Ba Lan | Zloty Polandia | पोलिश ज़्लॉटी | Esloti polaco | Zloty polonais | Polnischer Złoty | Zloty polacco | זלוטי פולני |
+| `guide.currency.RUB` | Russian ruble | Российский рубль | 俄罗斯卢布 | 俄羅斯盧布 | ロシアルーブル | 러시아 루블 | Rúp Nga | Rubel Rusia | रूसी रूबल | Rublo ruso | Rouble russe | Russischer Rubel | Rublo russo | רובל רוסי |
+| `guide.currency.SEK` | Swedish krona | Шведская крона | 瑞典克朗 | 瑞典克朗 | スウェーデンクローナ | 스웨덴 크로나 | Krona Thụy Điển | Krona Swedia | स्वीडिश क्रोना | Corona sueca | Couronne suédoise | Schwedische Krone | Corona svedese | כתר שוודי |
+| `guide.currency.SGD` | Singapore dollar | Сингапурский доллар | 新加坡元 | 新加坡元 | シンガポールドル | 싱가포르 달러 | Đô la Singapore | Dolar Singapura | सिंगापुर डॉलर | Dólar de Singapur | Dollar de Singapour | Singapur-Dollar | Dollaro di Singapore | דולר סינגפורי |
+| `guide.currency.THB` | Thai baht | Тайский бат | 泰铢 | 泰銖 | タイバーツ | 태국 바트 | Baht Thái | Baht Thailand | थाई बाट | Baht tailandés | Baht thaïlandais | Thailändischer Baht | Baht thailandese | באט תאילנדי |
+| `guide.currency.TWD` | New Taiwan dollar | Новый тайваньский доллар | 新台币 | 新臺幣 | 新台湾ドル | 신타이완 달러 | Đô la Đài Loan mới | Dolar Taiwan Baru | नया ताइवानी डॉलर | Nuevo dólar taiwanés | Nouveau dollar taïwanais | Neuer Taiwan-Dollar | Nuovo dollaro taiwanese | דולר טייוואני חדש |
+| `guide.currency.USD` | US dollar | Доллар США | 美元 | 美金 | 米ドル | 미국 달러 | Đô la Mỹ | Dolar AS | अमेरिकी डॉलर | Dólar estadounidense | Dollar américain | US-Dollar | Dollaro statunitense | דולר אמריקאי |
+| `guide.currency.VND` | Vietnamese dong | Вьетнамский донг | 越南盾 | 越南盾 | ベトナムドン | 베트남 동 | Đồng Việt Nam | Dong Vietnam | वियतनामी डोंग | Dong vietnamita | Dong vietnamien | Vietnamesischer Dong | Dong vietnamita | דונג וייטנאמי |
+| `guide.currency.ZAR` | South African rand | Южноафриканский рэнд | 南非兰特 | 南非蘭特 | 南アフリカランド | 남아프리카 랜드 | Rand Nam Phi | Rand Afrika Selatan | दक्षिण अफ़्रीकी रैंड | Rand sudafricano | Rand sud-africain | Südafrikanischer Rand | Rand sudafricano | ראנד דרום-אפריקאי |
+| `guide.currencyPicker` | Choose another currency | Выберите другую валюту | 选择其他货币 | 選擇其他貨幣 | 他の通貨を選ぶ | 다른 통화를 고르세요 | Chọn loại tiền khác | Pilih mata uang lain | दूसरी मुद्रा चुनें | Elige otra divisa | Choisis une autre devise | Wähl eine andere Währung | Scegli un’altra valuta | בחרו מטבע אחר |
+| `guide.fees` | Your bank or exchange bureau may use different rates and charge fees. | Курсы и комиссии банков и обменных пунктов могут отличаться. | 你的银行或兑换点用的汇率和手续费可能不一样。 | 你的銀行或兌換處，用的匯率和手續費可能不一樣。 | 銀行や両替所は、別のレートを使い、手数料を取ることがあります。 | 은행이나 환전소는 다른 환율을 쓰고 수수료를 받을 수 있어요. | Ngân hàng hoặc quầy đổi tiền của bạn có thể dùng tỷ giá khác và tính phí. | Bank atau tempat penukaran Anda mungkin memakai kurs yang berbeda dan memungut biaya. | आपका बैंक या मुद्रा बदलने वाला केंद्र अलग दर लगा सकता है और शुल्क ले सकता है। | Tu banco o tu casa de cambio pueden usar otros tipos y cobrar comisiones. | Ta banque ou ton bureau de change peut appliquer d’autres taux et prélever des frais. | Deine Bank oder deine Wechselstube kann andere Kurse nutzen und Gebühren nehmen. | La tua banca o il tuo cambio possono usare tassi diversi e applicare commissioni. | הבנק או החלפן שלכם עשויים להשתמש בשער אחר ולגבות עמלה. |
+| `guide.historyIntro` | Begin beside the Birrarung, then follow the city’s streets inland. A river crossing, a customs house and two parliament buildings each tell a different part of Melbourne’s story. | Начните у Биррарунга и пройдите от набережной вглубь города. Переправа, старая таможня и два парламентских здания расскажут о том, как менялся Мельбурн. | 从 Birrarung 旁边开始，再顺着城市的街道往内陆走。一处过河的地方、一座海关大楼和两座议会建筑，各自讲述墨尔本故事的不同部分。 | 從 Birrarung 旁邊出發，再沿著城市的街道往內陸走。一處過河的地方、一座海關大樓和兩座議會建築，各自講著墨爾本故事裡不同的部分。 | Birrarungのほとりから始め、街の通りを内陸へたどりましょう。川の渡りと、税関と、2つの議事堂が、それぞれメルボルンの物語の違う部分を語ります。 | Birrarung 곁에서 시작해, 도시의 거리를 따라 안쪽으로 걸어 보세요. 강을 건너는 곳과 세관, 의회 건물 두 곳이 멜버른 이야기의 서로 다른 부분을 들려줘요. | Bắt đầu bên Birrarung, rồi đi theo các phố của thành phố vào phía trong. Một chỗ băng sông, một tòa hải quan và hai tòa quốc hội, mỗi nơi kể một phần khác nhau trong câu chuyện của Melbourne. | Mulailah di tepi Birrarung, lalu ikuti jalan kota menuju ke dalam. Sebuah penyeberangan sungai, sebuah rumah bea cukai, dan dua gedung parlemen masing-masing menceritakan bagian yang berbeda dari kisah Melbourne. | Birrarung के किनारे से शुरू कीजिए, फिर शहर की सड़कों के साथ भीतर की ओर चलिए। एक नदी-पार, एक सीमा-शुल्क भवन और दो संसद भवन, हर एक मेलबर्न की कहानी का अलग भाग बताता है। | Empieza junto al Birrarung y sigue las calles de la ciudad hacia el interior. Un cruce del río, una aduana y dos edificios del parlamento cuentan cada uno una parte distinta de la historia de Melbourne. | Commence au bord du Birrarung, puis suis les rues de la ville vers l’intérieur. Une traversée du fleuve, une douane et deux bâtiments du parlement racontent chacun une part différente de l’histoire de Melbourne. | Beginne am Birrarung und folge den Straßen der Stadt landeinwärts. Eine Flussquerung, ein Zollhaus und zwei Parlamentsgebäude erzählen jeweils einen anderen Teil von Melbournes Geschichte. | Comincia accanto al Birrarung, poi segui le strade della città verso l’interno. Un attraversamento del fiume, una dogana e due edifici del parlamento raccontano ciascuno una parte diversa della storia di Melbourne. | התחילו ליד ה-Birrarung, ואחר כך לכו בעקבות רחובות העיר פנימה. מעבר נהר, בית מכס ושני בנייני פרלמנט, כל אחד מהם מספר חלק אחר בסיפורה של מלבורן. |
+| `guide.historyPhoto` | Flinders Street Station beside the CBD street grid | Вокзал Флиндерс-стрит в центре Мельбурна | 市中心街道网格旁的 Flinders Street 车站 | 市中心街道格子旁邊的 Flinders Street 車站 | 中心部の街路の格子のそばにあるFlinders Street Station | 도심 거리 격자 옆의 Flinders Street Station | Ga Flinders Street bên lưới phố của CBD | Stasiun Flinders Street di samping kisi jalan CBD | CBD के सड़क-जाल के पास Flinders Street स्टेशन | La estación Flinders Street junto a la cuadrícula de calles del centro | La gare de Flinders Street à côté de la grille des rues du centre | Der Bahnhof Flinders Street neben dem Straßenraster der Innenstadt | La stazione di Flinders Street accanto alla griglia delle strade del centro | תחנת Flinders Street לצד רשת הרחובות של מרכז העיר |
+| `guide.historyTitle` | Melbourne through time | Мельбурн во времени | 时间里的墨尔本 | 時間之中的墨爾本 | 時間の中のメルボルン | 시간 속의 멜버른 | Melbourne qua thời gian | Melbourne sepanjang waktu | समय के साथ मेलबर्न | Melbourne a través del tiempo | Melbourne à travers le temps | Melbourne durch die Zeit | Melbourne nel tempo | מלבורן לאורך הזמן |
+| `guide.infoIntro` | Choose a stop, check whether your tram ride is free and work out what a price in Australian dollars means for you. | Выберите остановку, узнайте, будет ли поездка на трамвае бесплатной, и пересчитайте цену из австралийских долларов в привычную валюту. | 选一站，看看你这趟有轨电车是否免费，并算一算澳大利亚元的价格对你意味着什么。 | 選一站，看看這趟電車免不免費，再算一算澳元的價錢對你來說是多少。 | 停留所を選び、トラムの乗車が無料かどうかを確かめ、オーストラリア・ドルの値段が自分にとってどのくらいかを見てみましょう。 | 들르는 곳을 고르고, 트램이 무료인지 확인하고, 오스트레일리아 달러 가격이 나에게 어느 정도인지 가늠해 보세요. | Chọn một điểm dừng, xem chuyến xe điện của bạn có được miễn phí không, và tính xem một mức giá bằng đô la Úc nghĩa là gì với bạn. | Pilih satu perhentian, periksa apakah perjalanan trem Anda gratis, dan hitung apa arti sebuah harga dalam dolar Australia bagi Anda. | एक पड़ाव चुनिए, देखिए कि आपकी ट्राम यात्रा मुफ़्त है या नहीं, और समझिए कि ऑस्ट्रेलियाई डॉलर में एक कीमत आपके लिए क्या अर्थ रखती है। | Elige una parada, comprueba si tu trayecto en tranvía es gratuito y calcula qué significa para ti un precio en dólares australianos. | Choisis un arrêt, vérifie si ton trajet en tram est gratuit et vois ce qu’un prix en dollars australiens représente pour toi. | Wähl eine Haltestelle, prüfe, ob deine Straßenbahnfahrt kostenlos ist, und rechne aus, was ein Preis in australischen Dollar für dich bedeutet. | Scegli una fermata, controlla se la tua corsa in tram è gratuita e capisci che cosa significa per te un prezzo in dollari australiani. | בחרו תחנה, בדקו אם נסיעת הטראם שלכם חינם, וחשבו מה מחיר בדולרים אוסטרליים אומר בשבילכם. |
+| `guide.infoTitle` | Local information | Полезная информация | 本地信息 | 本地資訊 | 現地の情報 | 현지 정보 | Thông tin tại chỗ | Informasi setempat | स्थानीय जानकारी | Información local | Informations locales | Hinweise vor Ort | Informazioni locali | מידע מקומי |
+| `guide.invalid` | Enter a positive amount or zero. | Введите положительное число или ноль. | 请输入正数或零。 | 請輸入一個正數，或是零。 | 正の金額か、0を入力してください。 | 0보다 큰 금액이나 0을 입력하세요. | Hãy nhập một số dương hoặc số không. | Masukkan jumlah positif atau nol. | धनात्मक राशि या शून्य दर्ज कीजिए। | Escribe una cantidad positiva o cero. | Entre un montant positif ou zéro. | Gib einen positiven Betrag oder null ein. | Inserisci un importo positivo o zero. | הזינו סכום חיובי, או אפס. |
+| `guide.label` | Amount in Australian dollars | Сумма в австралийских долларах | 金额（澳大利亚元） | 金額（澳元） | オーストラリア・ドルでの金額 | 오스트레일리아 달러 금액 | Số tiền bằng đô la Úc | Jumlah dalam dolar Australia | ऑस्ट्रेलियाई डॉलर में राशि | Cantidad en dólares australianos | Montant en dollars australiens | Betrag in australischen Dollar | Importo in dollari australiani | סכום בדולרים אוסטרליים |
+| `guide.latestRates` | Reference rates | Справочные курсы | 参考汇率 | 參考匯率 | 参考レート | 참고 환율 | Tỷ giá tham khảo | Kurs acuan | संदर्भ दरें | Tipos de referencia | Taux de référence | Referenzkurse | Tassi di riferimento | שערי ייחוס |
+| `guide.moreHistory` | Explore the collection at Museums Victoria | Коллекция музеев Виктории | 去 Museums Victoria 看看藏品 | 到 Museums Victoria 看看藏品 | Museums Victoriaのコレクションを見る | Museums Victoria 소장품 보기 | Khám phá bộ sưu tập tại Museums Victoria | Jelajahi koleksi di Museums Victoria | Museums Victoria में संग्रह देखिए | Explora la colección de Museums Victoria | Explorer la collection de Museums Victoria | Die Sammlung von Museums Victoria ansehen | Esplora la collezione di Museums Victoria | לסייר באוסף של Museums Victoria |
+| `guide.photoCaption` | Flinders Street Station | Вокзал Флиндерс-стрит | Flinders Street 车站 | Flinders Street 車站 | Flinders Street Station | Flinders Street Station | Ga Flinders Street | Stasiun Flinders Street | Flinders Street स्टेशन | Estación Flinders Street | Gare de Flinders Street | Bahnhof Flinders Street | Stazione di Flinders Street | תחנת Flinders Street |
+| `guide.rateLink` | Exchange-rate source | Источник курсов валют | 汇率来源 | 匯率出處 | 為替レートの出典 | 환율 출처 | Nguồn tỷ giá | Sumber kurs | विनिमय दर का स्रोत | Fuente de los tipos de cambio | Source des taux de change | Quelle der Wechselkurse | Fonte dei tassi di cambio | מקור שערי החליפין |
+| `guide.rateNote` | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%。%fees% | %kind% · %date%。%fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% | %kind% · %date%. %fees% |
+| `guide.savedRates` | Saved reference rates | Сохранённые курсы | 已保存的参考汇率 | 已儲存的參考匯率 | 保存した参考レート | 저장해 둔 참고 환율 | Tỷ giá tham khảo đã lưu | Kurs acuan yang tersimpan | सहेजी गई संदर्भ दरें | Tipos de referencia guardados | Taux de référence enregistrés | Gespeicherte Referenzkurse | Tassi di riferimento salvati | שערי ייחוס שמורים |
+| `guide.transport` | Getting around | Общественный транспорт | 出行 | 怎麼去 | 市内の移動 | 이동하기 | Đi lại | Bepergian | आना-जाना | Cómo moverse | Se déplacer | Unterwegs | Come muoversi | איך מתניידים |
+| `guide.ticketLink` | Check tickets and fares | Билеты и тарифы | 查看车票和票价 | 查看車票和車費 | 切符と運賃を確認する | 표와 요금 확인하기 | Xem vé và giá vé | Periksa tiket dan tarif | टिकट और किराया देखिए | Consultar billetes y tarifas | Vérifier les titres et les tarifs | Tickets und Tarife prüfen | Controlla biglietti e tariffe | לבדוק כרטיסים ומחירים |
+| `guide.transportLink` | Plan a trip with Transport Victoria | Планировщик Transport Victoria | 用 Transport Victoria 规划行程 | 用 Transport Victoria 計劃行程 | Transport Victoriaで経路を探す | Transport Victoria에서 경로 찾기 | Lập một chuyến đi với Transport Victoria | Rencanakan perjalanan dengan Transport Victoria | Transport Victoria के साथ यात्रा बनाइए | Planifica un trayecto con Transport Victoria | Prépare un trajet avec Transport Victoria | Eine Fahrt mit Transport Victoria planen | Pianifica un viaggio con Transport Victoria | לתכנן נסיעה עם Transport Victoria |
 ### ui.app
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.app.description` | A bilingual walking guide to Melbourne’s city centre. | Двуязычный пеший путеводитель по центру Мельбурна. | 墨尔本市中心的自助步行指南，可用简体中文阅读。 | 墨爾本市中心的自助步行指南，可用繁體中文閱讀。 | メルボルン中心部を、自分のペースで歩くガイドです。日本語で読めます。 | 멜버른 도심을 스스로 걸어 보는 가이드예요. 한국어로 읽을 수 있어요. | Cẩm nang đi bộ tự hướng dẫn quanh trung tâm Melbourne, bằng tiếng Việt. | Panduan jalan kaki mandiri ke pusat kota Melbourne, dalam bahasa Indonesia. | केंद्रीय मेलबर्न की हिंदी में, अपने आप चलने की पैदल मार्गदर्शिका। | Una guía a pie autoguiada por el centro de Melbourne, para leer en español. | Un guide de promenade autonome dans le centre de Melbourne, à lire en français. | Ein selbstgeführter Spaziergang durch die Innenstadt von Melbourne, den du auf Deutsch lesen kannst. | Una guida a piedi autonoma per il centro di Melbourne, da leggere in italiano. |
-| `ui.app.shortName` | Melbourne Guide | Гид по Мельбурну | 墨尔本指南 | 墨爾本導覽 | メルボルンガイド | 멜버른 가이드 | Cẩm nang Melbourne | Panduan Melbourne | मेलबर्न मार्गदर्शिका | Guía de Melbourne | Guide Melbourne | Melbourne-Guide | Guida Melbourne |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.app.description` | A bilingual walking guide to Melbourne’s city centre. | Двуязычный пеший путеводитель по центру Мельбурна. | 墨尔本市中心的自助步行指南，可用简体中文阅读。 | 墨爾本市中心的自助步行指南，可用繁體中文閱讀。 | メルボルン中心部を、自分のペースで歩くガイドです。日本語で読めます。 | 멜버른 도심을 스스로 걸어 보는 가이드예요. 한국어로 읽을 수 있어요. | Cẩm nang đi bộ tự hướng dẫn quanh trung tâm Melbourne, bằng tiếng Việt. | Panduan jalan kaki mandiri ke pusat kota Melbourne, dalam bahasa Indonesia. | केंद्रीय मेलबर्न की हिंदी में, अपने आप चलने की पैदल मार्गदर्शिका। | Una guía a pie autoguiada por el centro de Melbourne, para leer en español. | Un guide de promenade autonome dans le centre de Melbourne, à lire en français. | Ein selbstgeführter Spaziergang durch die Innenstadt von Melbourne, den du auf Deutsch lesen kannst. | Una guida a piedi autonoma per il centro di Melbourne, da leggere in italiano. | מדריך הליכה עצמאי למרכז מלבורן, לקריאה בעברית. |
+| `ui.app.shortName` | Melbourne Guide | Гид по Мельбурну | 墨尔本指南 | 墨爾本導覽 | メルボルンガイド | 멜버른 가이드 | Cẩm nang Melbourne | Panduan Melbourne | मेलबर्न मार्गदर्शिका | Guía de Melbourne | Guide Melbourne | Melbourne-Guide | Guida Melbourne | מדריך מלבורן |
 
 ### ui.brand
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.brand.city` | Melbourne | Melbourne | Melbourne | Melbourne | メルボルン | 멜버른 | Melbourne | Melbourne | मेलबर्न | Melbourne | Melbourne | Melbourne | Melbourne |
-| `ui.brand.name` | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide | メルボルン・フィールドガイド | 멜버른 필드 가이드 | Cẩm nang thực địa Melbourne | Panduan Lapangan Melbourne | मेलबर्न क्षेत्र मार्गदर्शिका | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide |
-| `ui.brand.subtitle` | FIELD GUIDE | FIELD GUIDE | FIELD GUIDE | FIELD GUIDE | フィールドガイド | 필드 가이드 | CẨM NANG THỰC ĐỊA | PANDUAN LAPANGAN | क्षेत्र मार्गदर्शिका | GUÍA DE CAMPO | GUIDE DE TERRAIN | FELDFÜHRER | GUIDA DI CAMPO |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.brand.city` | Melbourne | Melbourne | Melbourne | Melbourne | メルボルン | 멜버른 | Melbourne | Melbourne | मेलबर्न | Melbourne | Melbourne | Melbourne | Melbourne | מלבורן |
+| `ui.brand.name` | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide | メルボルン・フィールドガイド | 멜버른 필드 가이드 | Cẩm nang thực địa Melbourne | Panduan Lapangan Melbourne | मेलबर्न क्षेत्र मार्गदर्शिका | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide | Melbourne Field Guide | מדריך השטח למלבורן |
+| `ui.brand.subtitle` | FIELD GUIDE | FIELD GUIDE | FIELD GUIDE | FIELD GUIDE | フィールドガイド | 필드 가이드 | CẨM NANG THỰC ĐỊA | PANDUAN LAPANGAN | क्षेत्र मार्गदर्शिका | GUÍA DE CAMPO | GUIDE DE TERRAIN | FELDFÜHRER | GUIDA DI CAMPO | מדריך שטח |
 
 ### ui.category
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.category.architecture` | Architecture | Архитектура | 建筑 | 建築 | 建築 | 건축 | Kiến trúc | Arsitektur | वास्तुकला | Arquitectura | Architecture | Architektur | Architettura |
-| `ui.category.culture` | Culture | Культура | 文化 | 文化 | 文化 | 문화 | Văn hóa | Budaya | संस्कृति | Cultura | Culture | Kultur | Cultura |
-| `ui.category.history` | History | История | 历史 | 歷史 | 歴史 | 역사 | Lịch sử | Sejarah | इतिहास | Historia | Histoire | Geschichte | Storia |
-| `ui.category.parks` | Parks | Парки | 公园 | 公園 | 公園 | 공원 | Công viên | Taman | उद्यान | Parques | Parcs | Parks | Parchi |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.category.architecture` | Architecture | Архитектура | 建筑 | 建築 | 建築 | 건축 | Kiến trúc | Arsitektur | वास्तुकला | Arquitectura | Architecture | Architektur | Architettura | אדריכלות |
+| `ui.category.culture` | Culture | Культура | 文化 | 文化 | 文化 | 문화 | Văn hóa | Budaya | संस्कृति | Cultura | Culture | Kultur | Cultura | תרבות |
+| `ui.category.history` | History | История | 历史 | 歷史 | 歴史 | 역사 | Lịch sử | Sejarah | इतिहास | Historia | Histoire | Geschichte | Storia | היסטוריה |
+| `ui.category.parks` | Parks | Парки | 公园 | 公園 | 公園 | 공원 | Công viên | Taman | उद्यान | Parques | Parcs | Parks | Parchi | פארקים |
 
 ### ui.counts
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.counts.few` | %count% landmarks | %count% места | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugares | %count% lieux | %count% Orte | %count% luoghi |
-| `ui.counts.many` | %count% landmarks | %count% мест | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugares | %count% lieux | %count% Orte | %count% luoghi |
-| `ui.counts.one` | %count% landmark | %count% место | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugar | %count% lieu | %count% Ort | %count% luogo |
-| `ui.counts.other` | %count% landmarks | %count% мест | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugares | %count% lieux | %count% Orte | %count% luoghi |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.counts.few` | %count% landmarks | %count% места | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugares | %count% lieux | %count% Orte | %count% luoghi | %count% אתרים |
+| `ui.counts.many` | %count% landmarks | %count% мест | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugares | %count% lieux | %count% Orte | %count% luoghi | %count% אתרים |
+| `ui.counts.one` | %count% landmark | %count% место | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugar | %count% lieu | %count% Ort | %count% luogo | %count% אתר |
+| `ui.counts.other` | %count% landmarks | %count% мест | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugares | %count% lieux | %count% Orte | %count% luoghi | %count% אתרים |
+| `ui.counts.two` | %count% landmarks | %count% мест | %count% 处地标 | %count% 個地標 | 見どころ%count%か所 | 명소 %count%곳 | %count% địa danh | %count% tempat | %count% स्थल | %count% lugares | %count% lieux | %count% Orte | %count% luoghi | %count% אתרים |
 
 ### ui.credits
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.credits.back` | Back to the guide | Вернуться в путеводитель | 返回指南 | 回到指南 | ガイドに戻る | 가이드로 돌아가기 | Về lại cẩm nang | Kembali ke panduan | मार्गदर्शिका पर लौटें | Volver a la guía | Retour au guide | Zurück zum Guide | Torna alla guida |
-| `ui.credits.fieldArt` | Original park illustration created with AI for this guide | Иллюстрация парка, созданная с помощью ИИ для путеводителя | 为本指南用 AI 创作的原创公园插图 | 為本指南以 AI 繪成的原創公園插圖 | このガイドのためにAIで描いた、公園のオリジナルイラスト | 이 가이드를 위해 AI로 그린 공원 일러스트 | Minh họa công viên gốc, tạo bằng AI cho cẩm nang này | Ilustrasi taman asli yang dibuat dengan AI untuk panduan ini | इस मार्गदर्शिका के लिए AI से बनाया गया पार्क का मूल चित्र | Ilustración original del parque creada con IA para esta guía | Illustration originale du parc créée avec l’IA pour ce guide | Originale Parkzeichnung, mit KI für diesen Guide gemacht | Illustrazione originale del parco creata con l’IA per questa guida |
-| `ui.credits.historicalArt` | Historical engraving | Историческая гравюра | 历史版画 | 歷史版畫 | 歴史の版画 | 역사 판화 | Bản khắc lịch sử | Ukiran bersejarah | ऐतिहासिक उत्कीर्ण चित्र | Grabado histórico | Gravure historique | Historischer Stich | Incisione storica |
-| `ui.credits.note` | The photographs are resized for this guide. Seven landmark photos use crops from Melbourne Visitor Explorer. The park illustrations are identified below. | Фотографии уменьшены для путеводителя. Семь снимков достопримечательностей кадрированы проектом Melbourne Visitor Explorer. Ниже указано, где использованы иллюстрации парков. | 照片已为这份指南调整尺寸。七张地标照片使用 Melbourne Visitor Explorer 的裁切。公园插图在下面标明。 | 照片已為這份指南調整過尺寸。七張地標照片採用 Melbourne Visitor Explorer 的裁切。公園插圖在下面註明。 | 写真はこのガイド用にサイズを変えてあります。名所の写真7枚は、Melbourne Visitor Explorerの画像を切り取って使っています。公園のイラストは、下に記しています。 | 사진은 이 가이드에 맞게 크기를 줄였어요. 명소 사진 7장은 Melbourne Visitor Explorer의 이미지를 잘라 썼어요. 공원 일러스트는 아래에 밝혀 두었어요. | Ảnh được chỉnh kích thước cho cẩm nang này. Bảy ảnh địa danh dùng phần cắt từ Melbourne Visitor Explorer. Các minh họa công viên được ghi ở dưới. | Foto diubah ukurannya untuk panduan ini. Tujuh foto tempat memakai potongan dari Melbourne Visitor Explorer. Ilustrasi taman disebutkan di bawah. | तस्वीरें इस मार्गदर्शिका के लिए नाप बदलकर लगाई गई हैं। सात स्थल-तस्वीरें Melbourne Visitor Explorer से काटकर ली गई हैं। पार्क के चित्र नीचे बताए गए हैं। | Las fotografías están redimensionadas para esta guía. Siete fotos de lugares usan recortes de Melbourne Visitor Explorer. Las ilustraciones de los parques se identifican abajo. | Les photographies sont redimensionnées pour ce guide. Sept photos de lieux utilisent des cadrages de Melbourne Visitor Explorer. Les illustrations des parcs sont indiquées plus bas. | Die Fotos sind für diesen Guide verkleinert. Sieben Fotos von Orten nutzen Ausschnitte von Melbourne Visitor Explorer. Die Parkzeichnungen sind unten benannt. | Le fotografie sono ridimensionate per questa guida. Sette foto di luoghi usano ritagli di Melbourne Visitor Explorer. Le illustrazioni dei parchi sono indicate sotto. |
-| `ui.credits.title` | Image credits | Авторы изображений | 图片来源 | 圖片來源 | 画像の出典 | 이미지 출처 | Nguồn ảnh | Kredit gambar | चित्र श्रेय | Créditos de las imágenes | Crédits des images | Bildnachweise | Crediti delle immagini |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.credits.back` | Back to the guide | Вернуться в путеводитель | 返回指南 | 回到指南 | ガイドに戻る | 가이드로 돌아가기 | Về lại cẩm nang | Kembali ke panduan | मार्गदर्शिका पर लौटें | Volver a la guía | Retour au guide | Zurück zum Guide | Torna alla guida | חזרה למדריך |
+| `ui.credits.fieldArt` | Original park illustration created with AI for this guide | Иллюстрация парка, созданная с помощью ИИ для путеводителя | 为本指南用 AI 创作的原创公园插图 | 為本指南以 AI 繪成的原創公園插圖 | このガイドのためにAIで描いた、公園のオリジナルイラスト | 이 가이드를 위해 AI로 그린 공원 일러스트 | Minh họa công viên gốc, tạo bằng AI cho cẩm nang này | Ilustrasi taman asli yang dibuat dengan AI untuk panduan ini | इस मार्गदर्शिका के लिए AI से बनाया गया पार्क का मूल चित्र | Ilustración original del parque creada con IA para esta guía | Illustration originale du parc créée avec l’IA pour ce guide | Originale Parkzeichnung, mit KI für diesen Guide gemacht | Illustrazione originale del parco creata con l’IA per questa guida | איור מקורי של פארק, שנוצר בעזרת בינה מלאכותית עבור המדריך הזה |
+| `ui.credits.historicalArt` | Historical engraving | Историческая гравюра | 历史版画 | 歷史版畫 | 歴史の版画 | 역사 판화 | Bản khắc lịch sử | Ukiran bersejarah | ऐतिहासिक उत्कीर्ण चित्र | Grabado histórico | Gravure historique | Historischer Stich | Incisione storica | תחריט היסטורי |
+| `ui.credits.note` | The photographs are resized for this guide. Seven landmark photos use crops from Melbourne Visitor Explorer. The park illustrations are identified below. | Фотографии уменьшены для путеводителя. Семь снимков достопримечательностей кадрированы проектом Melbourne Visitor Explorer. Ниже указано, где использованы иллюстрации парков. | 照片已为这份指南调整尺寸。七张地标照片使用 Melbourne Visitor Explorer 的裁切。公园插图在下面标明。 | 照片已為這份指南調整過尺寸。七張地標照片採用 Melbourne Visitor Explorer 的裁切。公園插圖在下面註明。 | 写真はこのガイド用にサイズを変えてあります。名所の写真7枚は、Melbourne Visitor Explorerの画像を切り取って使っています。公園のイラストは、下に記しています。 | 사진은 이 가이드에 맞게 크기를 줄였어요. 명소 사진 7장은 Melbourne Visitor Explorer의 이미지를 잘라 썼어요. 공원 일러스트는 아래에 밝혀 두었어요. | Ảnh được chỉnh kích thước cho cẩm nang này. Bảy ảnh địa danh dùng phần cắt từ Melbourne Visitor Explorer. Các minh họa công viên được ghi ở dưới. | Foto diubah ukurannya untuk panduan ini. Tujuh foto tempat memakai potongan dari Melbourne Visitor Explorer. Ilustrasi taman disebutkan di bawah. | तस्वीरें इस मार्गदर्शिका के लिए नाप बदलकर लगाई गई हैं। सात स्थल-तस्वीरें Melbourne Visitor Explorer से काटकर ली गई हैं। पार्क के चित्र नीचे बताए गए हैं। | Las fotografías están redimensionadas para esta guía. Siete fotos de lugares usan recortes de Melbourne Visitor Explorer. Las ilustraciones de los parques se identifican abajo. | Les photographies sont redimensionnées pour ce guide. Sept photos de lieux utilisent des cadrages de Melbourne Visitor Explorer. Les illustrations des parcs sont indiquées plus bas. | Die Fotos sind für diesen Guide verkleinert. Sieben Fotos von Orten nutzen Ausschnitte von Melbourne Visitor Explorer. Die Parkzeichnungen sind unten benannt. | Le fotografie sono ridimensionate per questa guida. Sette foto di luoghi usano ritagli di Melbourne Visitor Explorer. Le illustrazioni dei parchi sono indicate sotto. | התצלומים הותאמו בגודלם למדריך הזה. שבעה תצלומי אתרים הם חיתוכים מתוך Melbourne Visitor Explorer. איורי הפארקים מצוינים למטה. |
+| `ui.credits.title` | Image credits | Авторы изображений | 图片来源 | 圖片來源 | 画像の出典 | 이미지 출처 | Nguồn ảnh | Kredit gambar | चित्र श्रेय | Créditos de las imágenes | Crédits des images | Bildnachweise | Crediti delle immagini | קרדיטים לתמונות |
 
 ### ui.dialog
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.dialog.close` | Close | Закрыть | 关闭 | 關閉 | 閉じる | 닫기 | Đóng | Tutup | बंद करें | Cerrar | Fermer | Schließen | Chiudi |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.dialog.close` | Close | Закрыть | 关闭 | 關閉 | 閉じる | 닫기 | Đóng | Tutup | बंद करें | Cerrar | Fermer | Schließen | Chiudi | סגירה |
 
 ### ui.directory
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.directory.all` | All | Все | 全部 | 所有 | すべて | 전체 | Tất cả | Semua | सभी | Todo | Tout | Alle | Tutti |
-| `ui.directory.empty` | No places match your search. | По вашему запросу ничего не найдено. | 没有地点符合你的搜索。 | 沒有地點符合你的搜尋。 | 検索に合う場所がありません。 | 검색과 맞는 장소가 없어요. | Không có nơi nào khớp với tìm kiếm của bạn. | Tidak ada tempat yang cocok dengan pencarian Anda. | आपकी खोज से कोई स्थान नहीं मिला। | Ningún lugar coincide con tu búsqueda. | Aucun lieu ne correspond à ta recherche. | Kein Ort passt zu deiner Suche. | Nessun luogo corrisponde alla tua ricerca. |
-| `ui.directory.region` | MELBOURNE CBD | ЦЕНТР МЕЛЬБУРНА | 墨尔本市中心 | 墨爾本市中心 | メルボルン中心部 | 멜버른 도심 | MELBOURNE CBD | MELBOURNE CBD | MELBOURNE CBD | CENTRO DE MELBOURNE | CENTRE DE MELBOURNE | INNENSTADT MELBOURNE | CENTRO DI MELBOURNE |
-| `ui.directory.search` | Search landmarks | Найти место | 搜索地标 | 搜尋地標 | 名所を検索 | 명소 검색 | Tìm địa danh | Cari tempat | स्थल खोजें | Buscar lugares | Chercher un lieu | Orte suchen | Cerca luoghi |
-| `ui.directory.title` | All places | Все места | 全部地点 | 所有地點 | すべての場所 | 모든 장소 | Mọi nơi | Semua tempat | सभी स्थान | Todos los lugares | Tous les lieux | Alle Orte | Tutti i luoghi |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.directory.all` | All | Все | 全部 | 所有 | すべて | 전체 | Tất cả | Semua | सभी | Todo | Tout | Alle | Tutti | הכול |
+| `ui.directory.empty` | No places match your search. | По вашему запросу ничего не найдено. | 没有地点符合你的搜索。 | 沒有地點符合你的搜尋。 | 検索に合う場所がありません。 | 검색과 맞는 장소가 없어요. | Không có nơi nào khớp với tìm kiếm của bạn. | Tidak ada tempat yang cocok dengan pencarian Anda. | आपकी खोज से कोई स्थान नहीं मिला। | Ningún lugar coincide con tu búsqueda. | Aucun lieu ne correspond à ta recherche. | Kein Ort passt zu deiner Suche. | Nessun luogo corrisponde alla tua ricerca. | אין מקומות שתואמים לחיפוש. |
+| `ui.directory.region` | MELBOURNE CBD | ЦЕНТР МЕЛЬБУРНА | 墨尔本市中心 | 墨爾本市中心 | メルボルン中心部 | 멜버른 도심 | MELBOURNE CBD | MELBOURNE CBD | MELBOURNE CBD | CENTRO DE MELBOURNE | CENTRE DE MELBOURNE | INNENSTADT MELBOURNE | CENTRO DI MELBOURNE | מרכז מלבורן |
+| `ui.directory.search` | Search landmarks | Найти место | 搜索地标 | 搜尋地標 | 名所を検索 | 명소 검색 | Tìm địa danh | Cari tempat | स्थल खोजें | Buscar lugares | Chercher un lieu | Orte suchen | Cerca luoghi | חיפוש אתרים |
+| `ui.directory.title` | All places | Все места | 全部地点 | 所有地點 | すべての場所 | 모든 장소 | Mọi nơi | Semua tempat | सभी स्थान | Todos los lugares | Tous les lieux | Alle Orte | Tutti i luoghi | כל המקומות |
 
 ### ui.distance
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.distance.away` | %distance% away | %distance% от вас | 距你 %distance% | 離你 %distance% | ここから%distance% | 여기서 %distance% | cách %distance% | sejauh %distance% | %distance% दूर | a %distance% | à %distance% | %distance% entfernt | a %distance% |
-| `ui.distance.kilometres` | %distance% km | %distance% км | %distance% 公里 | %distance% 公里 | %distance% km | %distance% km | %distance% km | %distance% km | %distance% किमी | %distance% km | %distance% km | %distance% km | %distance% km |
-| `ui.distance.metres` | %distance% m | %distance% м | %distance% 米 | %distance% 公尺 | %distance% m | %distance% m | %distance% m | %distance% m | %distance% मी | %distance% m | %distance% m | %distance% m | %distance% m |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.distance.away` | %distance% away | %distance% от вас | 距你 %distance% | 離你 %distance% | ここから%distance% | 여기서 %distance% | cách %distance% | sejauh %distance% | %distance% दूर | a %distance% | à %distance% | %distance% entfernt | a %distance% | במרחק %distance% |
+| `ui.distance.kilometres` | %distance% km | %distance% км | %distance% 公里 | %distance% 公里 | %distance% km | %distance% km | %distance% km | %distance% km | %distance% किमी | %distance% km | %distance% km | %distance% km | %distance% km | %distance% ק״מ |
+| `ui.distance.metres` | %distance% m | %distance% м | %distance% 米 | %distance% 公尺 | %distance% m | %distance% m | %distance% m | %distance% m | %distance% मी | %distance% m | %distance% m | %distance% m | %distance% m | %distance% מ׳ |
 
 ### ui.document
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.document.description` | A bilingual walking companion to the landmarks, history and everyday life of Melbourne’s city centre. | Двуязычный пеший путеводитель по достопримечательностям, истории и повседневной жизни центра Мельбурна. | 用简体中文阅读的自助步行指南，介绍墨尔本市中心的地标、历史和日常。 | 用繁體中文閱讀的自助步行指南，介紹墨爾本市中心的地標、歷史和日常。 | メルボルン中心部の名所と歴史、ふだんの暮らしを、自分のペースで歩くガイドです。日本語で読めます。 | 멜버른 도심의 명소와 역사, 하루하루의 생활을 스스로 걸어 보는 가이드예요. 한국어로 읽을 수 있어요. | Người bạn đồng hành đi bộ tự hướng dẫn, bằng tiếng Việt, về các địa danh, lịch sử và đời sống thường ngày ở trung tâm Melbourne. | Teman berjalan yang mandiri, dalam bahasa Indonesia, untuk tempat-tempat, sejarah, dan kehidupan sehari-hari di pusat kota Melbourne. | केंद्रीय मेलबर्न के स्थलों, इतिहास और रोज़मर्रा की ज़िंदगी के लिए हिंदी में अपने आप चलने वाली पैदल साथी। | Una guía a pie autoguiada por los lugares, la historia y la vida cotidiana del centro de Melbourne, para leer en español. | Un compagnon de promenade autonome parmi les lieux, l’histoire et la vie quotidienne du centre de Melbourne, à lire en français. | Ein selbstgeführter Begleiter zu Fuß durch die Orte, die Geschichte und den Alltag der Innenstadt von Melbourne, zum Lesen auf Deutsch. | Una guida a piedi autonoma tra i luoghi, la storia e la vita quotidiana del centro di Melbourne, da leggere in italiano. |
-| `ui.document.title` | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.document.description` | A bilingual walking companion to the landmarks, history and everyday life of Melbourne’s city centre. | Двуязычный пеший путеводитель по достопримечательностям, истории и повседневной жизни центра Мельбурна. | 用简体中文阅读的自助步行指南，介绍墨尔本市中心的地标、历史和日常。 | 用繁體中文閱讀的自助步行指南，介紹墨爾本市中心的地標、歷史和日常。 | メルボルン中心部の名所と歴史、ふだんの暮らしを、自分のペースで歩くガイドです。日本語で読めます。 | 멜버른 도심의 명소와 역사, 하루하루의 생활을 스스로 걸어 보는 가이드예요. 한국어로 읽을 수 있어요. | Người bạn đồng hành đi bộ tự hướng dẫn, bằng tiếng Việt, về các địa danh, lịch sử và đời sống thường ngày ở trung tâm Melbourne. | Teman berjalan yang mandiri, dalam bahasa Indonesia, untuk tempat-tempat, sejarah, dan kehidupan sehari-hari di pusat kota Melbourne. | केंद्रीय मेलबर्न के स्थलों, इतिहास और रोज़मर्रा की ज़िंदगी के लिए हिंदी में अपने आप चलने वाली पैदल साथी। | Una guía a pie autoguiada por los lugares, la historia y la vida cotidiana del centro de Melbourne, para leer en español. | Un compagnon de promenade autonome parmi les lieux, l’histoire et la vie quotidienne du centre de Melbourne, à lire en français. | Ein selbstgeführter Begleiter zu Fuß durch die Orte, die Geschichte und den Alltag der Innenstadt von Melbourne, zum Lesen auf Deutsch. | Una guida a piedi autonoma tra i luoghi, la storia e la vita quotidiana del centro di Melbourne, da leggere in italiano. | בן לוויה להליכה, בעברית, בין האתרים, ההיסטוריה וחיי היומיום במרכז מלבורן. |
+| `ui.document.title` | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% | %section% · %brand% |
 
 ### ui.field
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.field.hide` | Hide answer | Скрыть ответ | 隐藏答案 | 隱藏答案 | 答えを隠す | 답 숨기기 | Ẩn câu trả lời | Sembunyikan jawaban | उत्तर छिपाएँ | Ocultar la respuesta | Cacher la réponse | Antwort verbergen | Nascondi la risposta |
-| `ui.field.label` | FIELD PROMPT | ВОПРОС НА ПРОГУЛКЕ | 路上的提问 | 路上的一問 | 散歩の問い | 걸으며 보는 질문 | GỢI Ý QUAN SÁT | AJAKAN MENGAMATI | देखने का संकेत | PREGUNTA EN EL LUGAR | QUESTION SUR PLACE | FRAGE VOR ORT | DOMANDA SUL POSTO |
-| `ui.field.open` | Explore prompt | Посмотреть вопрос | 看看这个问题 | 看看這道問題 | 問いを見る | 질문 보기 | Mở gợi ý | Buka ajakan | संकेत खोलिए | Ver la pregunta | Voir la question | Frage ansehen | Vedi la domanda |
-| `ui.field.reveal` | Reveal the answer | Узнать ответ | 揭晓答案 | 揭曉答案 | 答えを見る | 답 보기 | Xem câu trả lời | Tampilkan jawaban | उत्तर देखिए | Mostrar la respuesta | Montrer la réponse | Antwort zeigen | Mostra la risposta |
-| `ui.field.title` | Look a little closer | Присмотритесь внимательнее | 再走近一点看 | 再靠近一點看 | もう少しよく見てみましょう | 조금 더 가까이 봐 보세요 | Nhìn gần thêm một chút | Lihat sedikit lebih dekat | थोड़ा और पास से देखिए | Mira un poco más de cerca | Regarde d’un peu plus près | Schau etwas genauer hin | Guarda un po’ più da vicino |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.field.hide` | Hide answer | Скрыть ответ | 隐藏答案 | 隱藏答案 | 答えを隠す | 답 숨기기 | Ẩn câu trả lời | Sembunyikan jawaban | उत्तर छिपाएँ | Ocultar la respuesta | Cacher la réponse | Antwort verbergen | Nascondi la risposta | הסתרת התשובה |
+| `ui.field.label` | FIELD PROMPT | ВОПРОС НА ПРОГУЛКЕ | 路上的提问 | 路上的一問 | 散歩の問い | 걸으며 보는 질문 | GỢI Ý QUAN SÁT | AJAKAN MENGAMATI | देखने का संकेत | PREGUNTA EN EL LUGAR | QUESTION SUR PLACE | FRAGE VOR ORT | DOMANDA SUL POSTO | שאלה בדרך |
+| `ui.field.open` | Explore prompt | Посмотреть вопрос | 看看这个问题 | 看看這道問題 | 問いを見る | 질문 보기 | Mở gợi ý | Buka ajakan | संकेत खोलिए | Ver la pregunta | Voir la question | Frage ansehen | Vedi la domanda | לפתוח את השאלה |
+| `ui.field.reveal` | Reveal the answer | Узнать ответ | 揭晓答案 | 揭曉答案 | 答えを見る | 답 보기 | Xem câu trả lời | Tampilkan jawaban | उत्तर देखिए | Mostrar la respuesta | Montrer la réponse | Antwort zeigen | Mostra la risposta | גילוי התשובה |
+| `ui.field.title` | Look a little closer | Присмотритесь внимательнее | 再走近一点看 | 再靠近一點看 | もう少しよく見てみましょう | 조금 더 가까이 봐 보세요 | Nhìn gần thêm một chút | Lihat sedikit lebih dekat | थोड़ा और पास से देखिए | Mira un poco más de cerca | Regarde d’un peu plus près | Schau etwas genauer hin | Guarda un po’ più da vicino | להסתכל מקרוב |
 
 ### ui.footer
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.footer.credits` | Image credits | Авторы изображений | 图片来源 | 圖片來源 | 画像の出典 | 이미지 출처 | Nguồn ảnh | Kredit gambar | चित्र श्रेय | Créditos de las imágenes | Crédits des images | Bildnachweise | Crediti delle immagini |
-| `ui.footer.install` | Install guide | Установка | 安装指南 | 安裝指南 | ガイドをインストール | 가이드 설치 | Cài cẩm nang | Pasang panduan | मार्गदर्शिका लगाएँ | Instalar la guía | Installer le guide | Guide installieren | Installa la guida |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.footer.credits` | Image credits | Авторы изображений | 图片来源 | 圖片來源 | 画像の出典 | 이미지 출처 | Nguồn ảnh | Kredit gambar | चित्र श्रेय | Créditos de las imágenes | Crédits des images | Bildnachweise | Crediti delle immagini | קרדיטים לתמונות |
+| `ui.footer.install` | Install guide | Установка | 安装指南 | 安裝指南 | ガイドをインストール | 가이드 설치 | Cài cẩm nang | Pasang panduan | मार्गदर्शिका लगाएँ | Instalar la guía | Installer le guide | Guide installieren | Installa la guida | התקנת המדריך |
 
 ### ui.hero
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.hero.city` | Melbourne | Мельбурн | 墨尔本 | 墨爾本 | メルボルン | 멜버른 | Melbourne | Melbourne | मेलबर्न | Melbourne | Melbourne | Melbourne | Melbourne |
-| `ui.hero.coordinates` | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E |
-| `ui.hero.description` | Your walking companion to the landmarks and stories of the CBD. | Ваш пеший путеводитель по достопримечательностям и истории центра. | 陪你走走市中心，看看地标，听听它们的故事。 | 陪你在市中心散步，認識地標和它們的故事。 | 中心部の名所と物語に寄り添う、散歩の連れです。 | 도심의 명소와 이야기를 함께 걷는 길동무예요. | Người bạn đồng hành khi đi bộ, tới các địa danh và câu chuyện của CBD. | Teman berjalan Anda menuju tempat-tempat dan cerita di CBD. | CBD के स्थलों और कहानियों के लिए आपकी पैदल साथी। | Tu compañía de paseo por los lugares y las historias del centro. | Ton compagnon de promenade parmi les lieux et les récits du centre. | Dein Begleiter zu Fuß durch die Orte und Geschichten der Innenstadt. | La tua compagnia a piedi tra i luoghi e le storie del centro. |
-| `ui.hero.lead` | Explore | Откройте | 探索 | 逛逛 | めぐりましょう | 함께 걸어요 | Khám phá | Jelajahi | घूमिए | Explora | Explore | Erkunde | Esplora |
-| `ui.hero.period` | . | . | 。 | 。 | 。 | . | . | . | . | . | . | . | . |
-| `ui.hero.region` | VICTORIA, AUSTRALIA | ВИКТОРИЯ, АВСТРАЛИЯ | 维多利亚，澳大利亚 | 維多利亞，澳洲 | ビクトリア州、オーストラリア | 빅토리아, 호주 | VICTORIA, ÚC | VICTORIA, AUSTRALIA | विक्टोरिया, ऑस्ट्रेलिया | VICTORIA, AUSTRALIA | VICTORIA, AUSTRALIE | VICTORIA, AUSTRALIEN | VICTORIA, AUSTRALIA |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.hero.city` | Melbourne | Мельбурн | 墨尔本 | 墨爾本 | メルボルン | 멜버른 | Melbourne | Melbourne | मेलबर्न | Melbourne | Melbourne | Melbourne | Melbourne | מלבורן |
+| `ui.hero.coordinates` | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E | 37°48′ S　144°58′ E |
+| `ui.hero.description` | Your walking companion to the landmarks and stories of the CBD. | Ваш пеший путеводитель по достопримечательностям и истории центра. | 陪你走走市中心，看看地标，听听它们的故事。 | 陪你在市中心散步，認識地標和它們的故事。 | 中心部の名所と物語に寄り添う、散歩の連れです。 | 도심의 명소와 이야기를 함께 걷는 길동무예요. | Người bạn đồng hành khi đi bộ, tới các địa danh và câu chuyện của CBD. | Teman berjalan Anda menuju tempat-tempat dan cerita di CBD. | CBD के स्थलों और कहानियों के लिए आपकी पैदल साथी। | Tu compañía de paseo por los lugares y las historias del centro. | Ton compagnon de promenade parmi les lieux et les récits du centre. | Dein Begleiter zu Fuß durch die Orte und Geschichten der Innenstadt. | La tua compagnia a piedi tra i luoghi e le storie del centro. | בן לוויה להליכה בין האתרים והסיפורים של מרכז העיר. |
+| `ui.hero.lead` | Explore | Откройте | 探索 | 逛逛 | めぐりましょう | 함께 걸어요 | Khám phá | Jelajahi | घूमिए | Explora | Explore | Erkunde | Esplora | גלו את |
+| `ui.hero.period` | . | . | 。 | 。 | 。 | . | . | . | . | . | . | . | . | . |
+| `ui.hero.region` | VICTORIA, AUSTRALIA | ВИКТОРИЯ, АВСТРАЛИЯ | 维多利亚，澳大利亚 | 維多利亞，澳洲 | ビクトリア州、オーストラリア | 빅토리아, 호주 | VICTORIA, ÚC | VICTORIA, AUSTRALIA | विक्टोरिया, ऑस्ट्रेलिया | VICTORIA, AUSTRALIA | VICTORIA, AUSTRALIE | VICTORIA, AUSTRALIEN | VICTORIA, AUSTRALIA | ויקטוריה, אוסטרליה |
 
 ### ui.install
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.install.android` | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome |
-| `ui.install.androidInstall` | Tap %installApp% or %addToHome%, then confirm %install% or %add%. | Выберите %installApp% или %addToHome%, затем нажмите %install% или %add%. | 点 %installApp% 或 %addToHome%，然后确认 %install% 或 %add%。 | 輕觸 %installApp% 或 %addToHome%，然後確認 %install% 或 %add%。 | %installApp%か%addToHome%をタップし、%install%か%add%で確定してください。 | %installApp% 또는 %addToHome%를 누르고, %install%이나 %add%로 확인하세요. | Chạm %installApp% hoặc %addToHome%, rồi xác nhận %install% hoặc %add%. | Ketuk %installApp% atau %addToHome%, lalu konfirmasi %install% atau %add%. | %installApp% या %addToHome% दबाइए, फिर %install% या %add% की पुष्टि कीजिए। | Toca %installApp% o %addToHome% y luego confirma %install% o %add%. | Touche %installApp% ou %addToHome%, puis confirme %install% ou %add%. | Tippe auf %installApp% oder %addToHome% und bestätige dann %install% oder %add%. | Tocca %installApp% o %addToHome%, poi conferma %install% o %add%. |
-| `ui.install.androidMenu` | Open the guide in Chrome. Tap the %menu% menu. | Откройте путеводитель в Chrome и нажмите %menu%. | 用 Chrome 打开指南。点 %menu% 菜单。 | 用 Chrome 打開指南。輕觸 %menu% 選單。 | Chromeでガイドを開きます。%menu%のメニューをタップしてください。 | Chrome에서 가이드를 여세요. %menu% 메뉴를 누르세요. | Mở cẩm nang trong Chrome. Chạm menu %menu%. | Buka panduan di Chrome. Ketuk menu %menu%. | Chrome में मार्गदर्शिका खोलिए। %menu% वाली सूची दबाइए। | Abre la guía en Chrome. Toca el menú %menu%. | Ouvre le guide dans Chrome. Touche le menu %menu%. | Öffne den Guide in Chrome. Tippe auf das Menü %menu%. | Apri la guida in Chrome. Tocca il menu %menu%. |
-| `ui.install.control.add` | Add | «Добавить» | 添加 | 加入 | 「追加」 | 「추가」 | Thêm | Tambahkan | जोड़ें | Añadir | Ajouter | Hinzufügen | Aggiungi |
-| `ui.install.control.addToHome` | Add to Home screen | «Добавить на главный экран» | 添加到主屏幕 | 加到主畫面 | 「ホーム画面に追加」 | 「홈 화면에 추가」 | Thêm vào màn hình chính | Tambahkan ke layar utama | होम स्क्रीन पर जोड़ें | Añadir a pantalla de inicio | Ajouter à l’écran d’accueil | Zum Startbildschirm hinzufügen | Aggiungi a schermata Home |
-| `ui.install.control.homeScreen` | Add to Home Screen | «На экран “Домой”» | 添加到主屏幕 | 加入主畫面 | 「ホーム画面に追加」 | 「홈 화면에 추가」 | Thêm vào Màn hình chính | Tambahkan ke Layar Utama | होम स्क्रीन पर जोड़ें | Añadir a pantalla de inicio | Sur l’écran d’accueil | Zum Home-Bildschirm | Aggiungi a Home |
-| `ui.install.control.install` | Install | «Установить» | 安装 | 安裝 | 「インストール」 | 「설치」 | Cài đặt | Instal | इंस्टॉल करें | Instalar | Installer | Installieren | Installa |
-| `ui.install.control.installApp` | Install app | «Установить приложение» | 安装应用 | 安裝應用程式 | 「アプリをインストール」 | 「앱 설치」 | Cài ứng dụng | Instal aplikasi | ऐप इंस्टॉल करें | Instalar aplicación | Installer l’application | App installieren | Installa app |
-| `ui.install.control.menu` | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ |
-| `ui.install.control.more` | More (…) | «Ещё» (…) | 更多（…） | 更多（…） | 「その他」（…） | 「더보기」(…) | Thêm (…) | Lainnya (…) | और (…) | Más (…) | Plus (…) | Mehr (…) | Altro (…) |
-| `ui.install.control.share` | Share | «Поделиться» | 分享 | 分享 | 「共有」 | 「공유」 | Chia sẻ | Bagikan | साझा करें | Compartir | Partager | Teilen | Condividi |
-| `ui.install.control.webApp` | Open as Web App | «Открывать как веб-приложение» | 作为网页应用打开 | 以網頁 App 開啟 | 「Webアプリとして開く」 | 「웹 앱으로 열기」 | Mở dưới dạng ứng dụng web | Buka sebagai Aplikasi Web | वेब ऐप के रूप में खोलें | Abrir como app web | Ouvrir comme app web | Als Web-App öffnen | Apri come app web |
-| `ui.install.documentTitle` | Install the guide · %brand% | Как установить путеводитель · %brand% | 安装指南 · %brand% | 安裝指南 · %brand% | ガイドをインストールする · %brand% | 가이드 설치하기 · %brand% | Cài cẩm nang · %brand% | Pasang panduan · %brand% | मार्गदर्शिका लगाएँ · %brand% | Instalar la guía · %brand% | Installer le guide · %brand% | Guide installieren · %brand% | Installa la guida · %brand% |
-| `ui.install.ios` | iPhone or iPad · Safari | iPhone или iPad · Safari | iPhone 或 iPad · Safari | iPhone 或 iPad · Safari | iPhoneまたはiPad · Safari | iPhone 또는 iPad · Safari | iPhone hoặc iPad · Safari | iPhone atau iPad · Safari | iPhone या iPad · Safari | iPhone o iPad · Safari | iPhone ou iPad · Safari | iPhone oder iPad · Safari | iPhone o iPad · Safari |
-| `ui.install.iosAdd` | Tap %add%. Open the guide from its tram icon on your Home Screen. | Нажмите %add%. Чтобы открыть путеводитель, нажмите на значок с трамваем на экране «Домой». | 点 %add%。从主屏幕上的有轨电车图标打开指南。 | 輕觸 %add%。從主畫面上的電車圖示打開指南。 | %add%をタップしてください。ホーム画面のトラムのアイコンから、ガイドを開きます。 | %add%를 누르세요. 홈 화면의 트램 아이콘에서 가이드를 여세요. | Chạm %add%. Mở cẩm nang từ biểu tượng xe điện trên Màn hình chính. | Ketuk %add%. Buka panduan dari ikon trem di Layar Utama Anda. | %add% दबाइए। मार्गदर्शिका को अपनी होम स्क्रीन पर ट्राम के चिह्न से खोलिए। | Toca %add%. Abre la guía desde su icono de tranvía en la pantalla de inicio. | Touche %add%. Ouvre le guide depuis son icône de tram sur ton écran d’accueil. | Tippe auf %add%. Öffne den Guide über das Straßenbahn-Symbol auf deinem Home-Bildschirm. | Tocca %add%. Apri la guida dalla sua icona del tram sulla schermata Home. |
-| `ui.install.iosHome` | Scroll down and tap %homeScreen%. If you see %webApp%, turn it on. | Прокрутите список вниз и нажмите %homeScreen%. Если видите переключатель %webApp%, включите его. | 向下滚动，点 %homeScreen%。如果看到 %webApp%，把它打开。 | 向下捲動，輕觸 %homeScreen%。如果看到 %webApp%，把它開啟。 | 下へスクロールして%homeScreen%をタップしてください。%webApp%が出たら、オンにしてください。 | 아래로 스크롤해 %homeScreen%를 누르세요. %webApp%가 보이면 켜 주세요. | Cuộn xuống và chạm %homeScreen%. Nếu bạn thấy %webApp%, hãy bật nó. | Gulir ke bawah dan ketuk %homeScreen%. Jika Anda melihat %webApp%, nyalakan. | नीचे सरकाइए और %homeScreen% दबाइए। यदि %webApp% दिखे, उसे चालू कीजिए। | Desplázate hacia abajo y toca %homeScreen%. Si ves %webApp%, actívalo. | Fais défiler vers le bas et touche %homeScreen%. Si tu vois %webApp%, active-le. | Scrolle nach unten und tippe auf %homeScreen%. Wenn du %webApp% siehst, schalte es ein. | Scorri in basso e tocca %homeScreen%. Se vedi %webApp%, attivalo. |
-| `ui.install.iosShare` | Open the guide in Safari. Tap %share% (the square with an upward arrow). In some layouts, tap %more% first. | Откройте путеводитель в Safari. Нажмите %share% (квадрат со стрелкой вверх). Иногда сначала нужно нажать %more%. | 用 Safari 打开指南。点 %share%（带向上箭头的方块）。有些布局要先点 %more%。 | 用 Safari 打開指南。輕觸 %share%（帶向上箭頭的方塊）。有些排版要先輕觸 %more%。 | Safariでガイドを開きます。上向きの矢印がついた四角の%share%をタップしてください。画面によっては、先に%more%をタップします。 | Safari에서 가이드를 여세요. 위쪽 화살표가 있는 사각형 %share%를 누르세요. 화면 배치에 따라 먼저 %more%를 눌러야 할 수 있어요. | Mở cẩm nang trong Safari. Chạm %share% (hình vuông có mũi tên hướng lên). Với một số cách bố trí, hãy chạm %more% trước. | Buka panduan di Safari. Ketuk %share% (persegi dengan panah ke atas). Pada beberapa tata letak, ketuk %more% lebih dulu. | Safari में मार्गदर्शिका खोलिए। %share% दबाइए (वर्ग जिसमें ऊपर की ओर तीर है)। कुछ विन्यास में पहले %more% दबाइए। | Abre la guía en Safari. Toca %share% (el cuadrado con una flecha hacia arriba). En algunas disposiciones, toca primero %more%. | Ouvre le guide dans Safari. Touche %share% (le carré avec une flèche vers le haut). Dans certaines dispositions, touche d’abord %more%. | Öffne den Guide in Safari. Tippe auf %share% (das Quadrat mit dem Pfeil nach oben). In manchen Anordnungen tippst du zuerst auf %more%. | Apri la guida in Safari. Tocca %share% (il quadrato con la freccia verso l’alto). In alcune disposizioni, tocca prima %more%. |
-| `ui.install.note` | Open the guide while you’re online so the map, photos and stories can download for your walk. To take a voice guide offline, play it once online in the installed app and wait until it is saved on that phone. | Перед прогулкой откройте путеводитель с подключением к интернету, чтобы загрузились карта, фотографии и рассказы. Чтобы слушать аудиогид без интернета, запустите его онлайн в установленном приложении и дождитесь сохранения записи на этом телефоне. | 走路之前先在联网时打开指南，让地图、照片和故事下载下来。若要把语音指南带去离线听，在已安装的应用里联网播放一次，并等到它保存在这台手机上。 | 出門散步前，先在有網絡時打開指南，讓地圖、照片和故事下載下來。若要把語音指南帶去離線聽，在已安裝的應用程式裡連線播放一次，並等到它儲存在這支手機上。 | 散歩の前に、インターネットにつながった状態でガイドを開いてください。地図と写真と物語を取り込んでおけます。音声ガイドをオフラインで持つには、インストールしたアプリでオンラインのうちに一度再生し、そのスマホに保存されるまで待ってください。 | 산책 전에 인터넷에 연결된 상태로 가이드를 여세요. 지도와 사진, 이야기가 받아져 두어져요. 음성 가이드를 오프라인으로 가지려면, 설치한 앱에서 온라인일 때 한 번 재생하고 그 휴대폰에 저장될 때까지 기다리세요. | Hãy mở cẩm nang khi bạn đang có mạng, để bản đồ, ảnh và câu chuyện tải về cho cuộc đi bộ. Muốn mang phần thuyết minh giọng nói đi khi không có mạng, hãy phát một lần khi đang có mạng trong ứng dụng đã cài, và đợi đến khi nó được lưu trên chính điện thoại đó. | Buka panduan saat Anda tersambung ke internet supaya peta, foto, dan cerita dapat diunduh untuk perjalanan Anda. Untuk membawa panduan suara tanpa internet, putar sekali saat tersambung di aplikasi yang sudah dipasang, dan tunggu sampai rekaman tersimpan di ponsel itu. | पैदल चलने से पहले मार्गदर्शिका तब खोलिए जब इंटरनेट जुड़ा हो, ताकि नक्शा, तस्वीरें और कहानियाँ उतर आएँ। आवाज़ को बिना इंटरनेट साथ ले जाने के लिए, लगाई हुई मार्गदर्शिका में उसे एक बार इंटरनेट पर चलाइए, और तब तक रुकिए जब तक वह उसी फ़ोन पर सहेज न जाए। | Abre la guía con conexión para que el mapa, las fotos y los relatos se descarguen antes del paseo. Para llevar el audio sin conexión, reprodúcelo una vez en línea dentro de la aplicación instalada y espera a que se guarde en ese teléfono. | Ouvre le guide pendant que tu es en ligne, pour que la carte, les photos et les récits se téléchargent avant la promenade. Pour emporter l’audio hors ligne, lance-le une fois en ligne dans l’application installée et attends qu’il soit enregistré sur ce téléphone. | Öffne den Guide, solange du online bist, damit Karte, Fotos und Geschichten sich für den Gang laden. Um die Stimme offline mitzunehmen, spiel sie einmal online in der installierten App ab und warte, bis sie auf diesem Telefon gespeichert ist. | Apri la guida mentre sei online, così mappa, foto e storie si scaricano per la passeggiata. Per portare l’audio offline, riproducilo una volta online nell’app installata e aspetta che sia salvato su quel telefono. |
-| `ui.install.open` | Open the guide | Открыть путеводитель | 打开指南 | 打開指南 | ガイドを開く | 가이드 열기 | Mở cẩm nang | Buka panduan | मार्गदर्शिका खोलिए | Abrir la guía | Ouvrir le guide | Guide öffnen | Apri la guida |
-| `ui.install.title` | Install the guide | Как установить путеводитель | 安装指南 | 安裝指南 | ガイドをインストールする | 가이드 설치하기 | Cài cẩm nang | Pasang panduan | मार्गदर्शिका लगाएँ | Instalar la guía | Installer le guide | Guide installieren | Installa la guida |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.install.android` | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome | Android · Chrome |
+| `ui.install.androidInstall` | Tap %installApp% or %addToHome%, then confirm %install% or %add%. | Выберите %installApp% или %addToHome%, затем нажмите %install% или %add%. | 点 %installApp% 或 %addToHome%，然后确认 %install% 或 %add%。 | 輕觸 %installApp% 或 %addToHome%，然後確認 %install% 或 %add%。 | %installApp%か%addToHome%をタップし、%install%か%add%で確定してください。 | %installApp% 또는 %addToHome%를 누르고, %install%이나 %add%로 확인하세요. | Chạm %installApp% hoặc %addToHome%, rồi xác nhận %install% hoặc %add%. | Ketuk %installApp% atau %addToHome%, lalu konfirmasi %install% atau %add%. | %installApp% या %addToHome% दबाइए, फिर %install% या %add% की पुष्टि कीजिए। | Toca %installApp% o %addToHome% y luego confirma %install% o %add%. | Touche %installApp% ou %addToHome%, puis confirme %install% ou %add%. | Tippe auf %installApp% oder %addToHome% und bestätige dann %install% oder %add%. | Tocca %installApp% o %addToHome%, poi conferma %install% o %add%. | הקישו על %installApp% או על %addToHome%, ואז אשרו %install% או %add%. |
+| `ui.install.androidMenu` | Open the guide in Chrome. Tap the %menu% menu. | Откройте путеводитель в Chrome и нажмите %menu%. | 用 Chrome 打开指南。点 %menu% 菜单。 | 用 Chrome 打開指南。輕觸 %menu% 選單。 | Chromeでガイドを開きます。%menu%のメニューをタップしてください。 | Chrome에서 가이드를 여세요. %menu% 메뉴를 누르세요. | Mở cẩm nang trong Chrome. Chạm menu %menu%. | Buka panduan di Chrome. Ketuk menu %menu%. | Chrome में मार्गदर्शिका खोलिए। %menu% वाली सूची दबाइए। | Abre la guía en Chrome. Toca el menú %menu%. | Ouvre le guide dans Chrome. Touche le menu %menu%. | Öffne den Guide in Chrome. Tippe auf das Menü %menu%. | Apri la guida in Chrome. Tocca il menu %menu%. | פתחו את המדריך ב-Chrome. הקישו על תפריט %menu%. |
+| `ui.install.control.add` | Add | «Добавить» | 添加 | 加入 | 「追加」 | 「추가」 | Thêm | Tambahkan | जोड़ें | Añadir | Ajouter | Hinzufügen | Aggiungi | הוספה |
+| `ui.install.control.addToHome` | Add to Home screen | «Добавить на главный экран» | 添加到主屏幕 | 加到主畫面 | 「ホーム画面に追加」 | 「홈 화면에 추가」 | Thêm vào màn hình chính | Tambahkan ke layar utama | होम स्क्रीन पर जोड़ें | Añadir a pantalla de inicio | Ajouter à l’écran d’accueil | Zum Startbildschirm hinzufügen | Aggiungi a schermata Home | הוספה למסך הבית |
+| `ui.install.control.homeScreen` | Add to Home Screen | «На экран “Домой”» | 添加到主屏幕 | 加入主畫面 | 「ホーム画面に追加」 | 「홈 화면에 추가」 | Thêm vào Màn hình chính | Tambahkan ke Layar Utama | होम स्क्रीन पर जोड़ें | Añadir a pantalla de inicio | Sur l’écran d’accueil | Zum Home-Bildschirm | Aggiungi a Home | הוספה למסך הבית |
+| `ui.install.control.install` | Install | «Установить» | 安装 | 安裝 | 「インストール」 | 「설치」 | Cài đặt | Instal | इंस्टॉल करें | Instalar | Installer | Installieren | Installa | התקנה |
+| `ui.install.control.installApp` | Install app | «Установить приложение» | 安装应用 | 安裝應用程式 | 「アプリをインストール」 | 「앱 설치」 | Cài ứng dụng | Instal aplikasi | ऐप इंस्टॉल करें | Instalar aplicación | Installer l’application | App installieren | Installa app | התקנת האפליקציה |
+| `ui.install.control.menu` | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ | ⋮ |
+| `ui.install.control.more` | More (…) | «Ещё» (…) | 更多（…） | 更多（…） | 「その他」（…） | 「더보기」(…) | Thêm (…) | Lainnya (…) | और (…) | Más (…) | Plus (…) | Mehr (…) | Altro (…) | עוד (…) |
+| `ui.install.control.share` | Share | «Поделиться» | 分享 | 分享 | 「共有」 | 「공유」 | Chia sẻ | Bagikan | साझा करें | Compartir | Partager | Teilen | Condividi | שיתוף |
+| `ui.install.control.webApp` | Open as Web App | «Открывать как веб-приложение» | 作为网页应用打开 | 以網頁 App 開啟 | 「Webアプリとして開く」 | 「웹 앱으로 열기」 | Mở dưới dạng ứng dụng web | Buka sebagai Aplikasi Web | वेब ऐप के रूप में खोलें | Abrir como app web | Ouvrir comme app web | Als Web-App öffnen | Apri come app web | פתיחה כאפליקציית רשת |
+| `ui.install.documentTitle` | Install the guide · %brand% | Как установить путеводитель · %brand% | 安装指南 · %brand% | 安裝指南 · %brand% | ガイドをインストールする · %brand% | 가이드 설치하기 · %brand% | Cài cẩm nang · %brand% | Pasang panduan · %brand% | मार्गदर्शिका लगाएँ · %brand% | Instalar la guía · %brand% | Installer le guide · %brand% | Guide installieren · %brand% | Installa la guida · %brand% | התקנת המדריך · %brand% |
+| `ui.install.ios` | iPhone or iPad · Safari | iPhone или iPad · Safari | iPhone 或 iPad · Safari | iPhone 或 iPad · Safari | iPhoneまたはiPad · Safari | iPhone 또는 iPad · Safari | iPhone hoặc iPad · Safari | iPhone atau iPad · Safari | iPhone या iPad · Safari | iPhone o iPad · Safari | iPhone ou iPad · Safari | iPhone oder iPad · Safari | iPhone o iPad · Safari | iPhone או iPad · Safari |
+| `ui.install.iosAdd` | Tap %add%. Open the guide from its tram icon on your Home Screen. | Нажмите %add%. Чтобы открыть путеводитель, нажмите на значок с трамваем на экране «Домой». | 点 %add%。从主屏幕上的有轨电车图标打开指南。 | 輕觸 %add%。從主畫面上的電車圖示打開指南。 | %add%をタップしてください。ホーム画面のトラムのアイコンから、ガイドを開きます。 | %add%를 누르세요. 홈 화면의 트램 아이콘에서 가이드를 여세요. | Chạm %add%. Mở cẩm nang từ biểu tượng xe điện trên Màn hình chính. | Ketuk %add%. Buka panduan dari ikon trem di Layar Utama Anda. | %add% दबाइए। मार्गदर्शिका को अपनी होम स्क्रीन पर ट्राम के चिह्न से खोलिए। | Toca %add%. Abre la guía desde su icono de tranvía en la pantalla de inicio. | Touche %add%. Ouvre le guide depuis son icône de tram sur ton écran d’accueil. | Tippe auf %add%. Öffne den Guide über das Straßenbahn-Symbol auf deinem Home-Bildschirm. | Tocca %add%. Apri la guida dalla sua icona del tram sulla schermata Home. | הקישו על %add%. פתחו את המדריך מסמל הטראם שלו במסך הבית. |
+| `ui.install.iosHome` | Scroll down and tap %homeScreen%. If you see %webApp%, turn it on. | Прокрутите список вниз и нажмите %homeScreen%. Если видите переключатель %webApp%, включите его. | 向下滚动，点 %homeScreen%。如果看到 %webApp%，把它打开。 | 向下捲動，輕觸 %homeScreen%。如果看到 %webApp%，把它開啟。 | 下へスクロールして%homeScreen%をタップしてください。%webApp%が出たら、オンにしてください。 | 아래로 스크롤해 %homeScreen%를 누르세요. %webApp%가 보이면 켜 주세요. | Cuộn xuống và chạm %homeScreen%. Nếu bạn thấy %webApp%, hãy bật nó. | Gulir ke bawah dan ketuk %homeScreen%. Jika Anda melihat %webApp%, nyalakan. | नीचे सरकाइए और %homeScreen% दबाइए। यदि %webApp% दिखे, उसे चालू कीजिए। | Desplázate hacia abajo y toca %homeScreen%. Si ves %webApp%, actívalo. | Fais défiler vers le bas et touche %homeScreen%. Si tu vois %webApp%, active-le. | Scrolle nach unten und tippe auf %homeScreen%. Wenn du %webApp% siehst, schalte es ein. | Scorri in basso e tocca %homeScreen%. Se vedi %webApp%, attivalo. | גללו למטה והקישו על %homeScreen%. אם מופיע %webApp%, הפעילו אותו. |
+| `ui.install.iosShare` | Open the guide in Safari. Tap %share% (the square with an upward arrow). In some layouts, tap %more% first. | Откройте путеводитель в Safari. Нажмите %share% (квадрат со стрелкой вверх). Иногда сначала нужно нажать %more%. | 用 Safari 打开指南。点 %share%（带向上箭头的方块）。有些布局要先点 %more%。 | 用 Safari 打開指南。輕觸 %share%（帶向上箭頭的方塊）。有些排版要先輕觸 %more%。 | Safariでガイドを開きます。上向きの矢印がついた四角の%share%をタップしてください。画面によっては、先に%more%をタップします。 | Safari에서 가이드를 여세요. 위쪽 화살표가 있는 사각형 %share%를 누르세요. 화면 배치에 따라 먼저 %more%를 눌러야 할 수 있어요. | Mở cẩm nang trong Safari. Chạm %share% (hình vuông có mũi tên hướng lên). Với một số cách bố trí, hãy chạm %more% trước. | Buka panduan di Safari. Ketuk %share% (persegi dengan panah ke atas). Pada beberapa tata letak, ketuk %more% lebih dulu. | Safari में मार्गदर्शिका खोलिए। %share% दबाइए (वर्ग जिसमें ऊपर की ओर तीर है)। कुछ विन्यास में पहले %more% दबाइए। | Abre la guía en Safari. Toca %share% (el cuadrado con una flecha hacia arriba). En algunas disposiciones, toca primero %more%. | Ouvre le guide dans Safari. Touche %share% (le carré avec une flèche vers le haut). Dans certaines dispositions, touche d’abord %more%. | Öffne den Guide in Safari. Tippe auf %share% (das Quadrat mit dem Pfeil nach oben). In manchen Anordnungen tippst du zuerst auf %more%. | Apri la guida in Safari. Tocca %share% (il quadrato con la freccia verso l’alto). In alcune disposizioni, tocca prima %more%. | פתחו את המדריך ב-Safari. הקישו על %share% (הריבוע עם החץ כלפי מעלה). בחלק מהפריסות, הקישו קודם על %more%. |
+| `ui.install.note` | Open the guide while you’re online so the map, photos and stories can download for your walk. To take a voice guide offline, play it once online in the installed app and wait until it is saved on that phone. | Перед прогулкой откройте путеводитель с подключением к интернету, чтобы загрузились карта, фотографии и рассказы. Чтобы слушать аудиогид без интернета, запустите его онлайн в установленном приложении и дождитесь сохранения записи на этом телефоне. | 走路之前先在联网时打开指南，让地图、照片和故事下载下来。若要把语音指南带去离线听，在已安装的应用里联网播放一次，并等到它保存在这台手机上。 | 出門散步前，先在有網絡時打開指南，讓地圖、照片和故事下載下來。若要把語音指南帶去離線聽，在已安裝的應用程式裡連線播放一次，並等到它儲存在這支手機上。 | 散歩の前に、インターネットにつながった状態でガイドを開いてください。地図と写真と物語を取り込んでおけます。音声ガイドをオフラインで持つには、インストールしたアプリでオンラインのうちに一度再生し、そのスマホに保存されるまで待ってください。 | 산책 전에 인터넷에 연결된 상태로 가이드를 여세요. 지도와 사진, 이야기가 받아져 두어져요. 음성 가이드를 오프라인으로 가지려면, 설치한 앱에서 온라인일 때 한 번 재생하고 그 휴대폰에 저장될 때까지 기다리세요. | Hãy mở cẩm nang khi bạn đang có mạng, để bản đồ, ảnh và câu chuyện tải về cho cuộc đi bộ. Muốn mang phần thuyết minh giọng nói đi khi không có mạng, hãy phát một lần khi đang có mạng trong ứng dụng đã cài, và đợi đến khi nó được lưu trên chính điện thoại đó. | Buka panduan saat Anda tersambung ke internet supaya peta, foto, dan cerita dapat diunduh untuk perjalanan Anda. Untuk membawa panduan suara tanpa internet, putar sekali saat tersambung di aplikasi yang sudah dipasang, dan tunggu sampai rekaman tersimpan di ponsel itu. | पैदल चलने से पहले मार्गदर्शिका तब खोलिए जब इंटरनेट जुड़ा हो, ताकि नक्शा, तस्वीरें और कहानियाँ उतर आएँ। आवाज़ को बिना इंटरनेट साथ ले जाने के लिए, लगाई हुई मार्गदर्शिका में उसे एक बार इंटरनेट पर चलाइए, और तब तक रुकिए जब तक वह उसी फ़ोन पर सहेज न जाए। | Abre la guía con conexión para que el mapa, las fotos y los relatos se descarguen antes del paseo. Para llevar el audio sin conexión, reprodúcelo una vez en línea dentro de la aplicación instalada y espera a que se guarde en ese teléfono. | Ouvre le guide pendant que tu es en ligne, pour que la carte, les photos et les récits se téléchargent avant la promenade. Pour emporter l’audio hors ligne, lance-le une fois en ligne dans l’application installée et attends qu’il soit enregistré sur ce téléphone. | Öffne den Guide, solange du online bist, damit Karte, Fotos und Geschichten sich für den Gang laden. Um die Stimme offline mitzunehmen, spiel sie einmal online in der installierten App ab und warte, bis sie auf diesem Telefon gespeichert ist. | Apri la guida mentre sei online, così mappa, foto e storie si scaricano per la passeggiata. Per portare l’audio offline, riproducilo una volta online nell’app installata e aspetta che sia salvato su quel telefono. | פתחו את המדריך כשאתם מחוברים לרשת, כדי שהמפה, התצלומים והסיפורים יירדו לקראת ההליכה. כדי לקחת מדריך קולי בלי רשת, השמיעו אותו פעם אחת בתוך האפליקציה המותקנת בזמן חיבור, וחכו עד שהוא נשמר בטלפון הזה. |
+| `ui.install.open` | Open the guide | Открыть путеводитель | 打开指南 | 打開指南 | ガイドを開く | 가이드 열기 | Mở cẩm nang | Buka panduan | मार्गदर्शिका खोलिए | Abrir la guía | Ouvrir le guide | Guide öffnen | Apri la guida | פתיחת המדריך |
+| `ui.install.title` | Install the guide | Как установить путеводитель | 安装指南 | 安裝指南 | ガイドをインストールする | 가이드 설치하기 | Cài cẩm nang | Pasang panduan | मार्गदर्शिका लगाएँ | Instalar la guía | Installer le guide | Guide installieren | Installa la guida | התקנת המדריך |
 
 ### ui.language
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.language.en` | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN |
-| `ui.language.english` | English | English | English | English | English | English | English | English | English | English | English | English | English |
-| `ui.language.label` | Language | Язык | 语言 | 語言 | 言語 | 언어 | Ngôn ngữ | Bahasa | भाषा | Idioma | Langue | Sprache | Lingua |
-| `ui.language.ru` | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU |
-| `ui.language.russian` | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский |
-| `ui.language.zh-hans` | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 |
-| `ui.language.zh-hant` | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 |
-| `ui.language.ja` | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 |
-| `ui.language.ko` | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 |
-| `ui.language.vi` | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI |
-| `ui.language.id` | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID |
-| `ui.language.hi` | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि |
-| `ui.language.es` | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES |
-| `ui.language.fr` | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
-| `ui.language.de` | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE |
-| `ui.language.it` | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT |
-| `ui.language.zhHans` | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 |
-| `ui.language.zhHant` | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 |
-| `ui.language.japanese` | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 |
-| `ui.language.korean` | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 |
-| `ui.language.vietnamese` | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt |
-| `ui.language.indonesian` | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia |
-| `ui.language.hindi` | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी |
-| `ui.language.spanish` | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español |
-| `ui.language.french` | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français |
-| `ui.language.german` | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch |
-| `ui.language.italian` | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.language.en` | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN | EN |
+| `ui.language.english` | English | English | English | English | English | English | English | English | English | English | English | English | English | English |
+| `ui.language.label` | Language | Язык | 语言 | 語言 | 言語 | 언어 | Ngôn ngữ | Bahasa | भाषा | Idioma | Langue | Sprache | Lingua | שפה |
+| `ui.language.ru` | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU | RU |
+| `ui.language.russian` | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский | Русский |
+| `ui.language.zh-hans` | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 | 简 |
+| `ui.language.zh-hant` | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 | 繁 |
+| `ui.language.ja` | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 | 日 |
+| `ui.language.ko` | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 | 한 |
+| `ui.language.vi` | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI | VI |
+| `ui.language.id` | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID | ID |
+| `ui.language.hi` | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि | हि |
+| `ui.language.es` | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES | ES |
+| `ui.language.fr` | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| `ui.language.de` | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE | DE |
+| `ui.language.it` | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT | IT |
+| `ui.language.he` | עב | עב | עב | עב | עב | עב | עב | עב | עב | עב | עב | עב | עב | עב |
+| `ui.language.zhHans` | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 | 简体中文 |
+| `ui.language.zhHant` | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 | 繁體中文 |
+| `ui.language.japanese` | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 | 日本語 |
+| `ui.language.korean` | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 | 한국어 |
+| `ui.language.vietnamese` | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt | Tiếng Việt |
+| `ui.language.indonesian` | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia | Bahasa Indonesia |
+| `ui.language.hindi` | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी | हिन्दी |
+| `ui.language.spanish` | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español | Español |
+| `ui.language.french` | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français | Français |
+| `ui.language.german` | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch | Deutsch |
+| `ui.language.italian` | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano | Italiano |
+| `ui.language.hebrew` | עברית | עברית | עברית | עברית | עברית | עברית | עברית | עברית | עברית | עברית | עברית | עברית | עברית | עברית |
 
 ### ui.location
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.location.denied` | Allow location in browser settings to see nearby stops. | Разрешите геолокацию в настройках браузера, чтобы увидеть ближайшие места. | 在浏览器设置里允许定位，才能看到附近的站点。 | 在瀏覽器設定裡允許定位，才能看到附近的站點。 | 近くの停留所を見るには、ブラウザの設定で位置情報を許可してください。 | 가까운 장소를 보려면 브라우저 설정에서 위치를 허용해 주세요. | Hãy cho phép vị trí trong cài đặt trình duyệt để thấy các điểm gần. | Izinkan lokasi di pengaturan peramban untuk melihat perhentian terdekat. | पास के पड़ाव देखने के लिए ब्राउज़र की सेटिंग में स्थान की अनुमति दीजिए। | Permite la ubicación en los ajustes del navegador para ver las paradas cercanas. | Autorise la position dans les réglages du navigateur pour voir les arrêts proches. | Erlaube den Standort in den Browser-Einstellungen, um nahe Haltestellen zu sehen. | Consenti la posizione nelle impostazioni del browser per vedere le fermate vicine. |
-| `ui.location.error` | Location unavailable. Browse the city map or try again. | Не удалось определить местоположение. Воспользуйтесь картой или попробуйте ещё раз. | 暂时无法定位。浏览城市地图，或再试一次。 | 暫時無法定位。瀏覽城市地圖，或再試一次。 | 位置を取得できません。街の地図を見るか、もう一度試してください。 | 위치를 알 수 없어요. 도시 지도를 보거나 다시 시도해 주세요. | Không lấy được vị trí. Hãy xem bản đồ thành phố hoặc thử lại. | Lokasi tidak tersedia. Lihat peta kota atau coba lagi. | स्थान उपलब्ध नहीं। शहर का नक्शा देखिए या फिर कोशिश कीजिए। | Ubicación no disponible. Recorre el mapa de la ciudad o inténtalo de nuevo. | Position indisponible. Parcours le plan de la ville ou réessaie. | Standort nicht verfügbar. Schau auf die Stadtkarte oder versuch es noch einmal. | Posizione non disponibile. Scorri la mappa della città o riprova. |
-| `ui.location.found` | Places are sorted by distance from you. | Места отсортированы по расстоянию от вас. | 地点已按离你的距离排序。 | 地點已按離你的距離排列。 | 場所は、あなたからの距離順に並んでいます。 | 장소는 당신에게서의 거리순으로 정렬되어 있어요. | Các nơi được sắp theo khoảng cách từ bạn. | Tempat diurutkan menurut jarak dari Anda. | स्थान आपसे दूरी के अनुसार क्रम में हैं। | Los lugares están ordenados por la distancia desde ti. | Les lieux sont triés selon la distance qui te sépare d’eux. | Die Orte sind nach der Entfernung von dir sortiert. | I luoghi sono ordinati per distanza da te. |
-| `ui.location.idle` | Find the closest places to you. | Найдите ближайшие к вам места. | 找出离你最近的地点。 | 找出離你最近的地點。 | いちばん近い場所を見つけましょう。 | 가장 가까운 장소를 찾아보세요. | Tìm những nơi gần bạn nhất. | Cari tempat yang paling dekat dengan Anda. | अपने सबसे पास के स्थान खोजिए। | Encuentra los lugares más cercanos a ti. | Trouve les lieux les plus proches de toi. | Finde die Orte, die dir am nächsten sind. | Trova i luoghi più vicini a te. |
-| `ui.location.intro` | Explore from your location | Начните прогулку рядом с вами | 从你所在的位置出发 | 從你現在的位置開始 | 今いる場所から歩いてみましょう | 지금 있는 곳에서 걸어 보세요 | Khám phá từ vị trí của bạn | Jelajahi dari lokasi Anda | अपनी जगह से देखिए | Explora desde donde estás | Explore depuis là où tu es | Erkunde von deinem Standort aus | Esplora da dove ti trovi |
-| `ui.location.locate` | Locate me | Найти меня | 定位我 | 定位我的位置 | 現在地を見る | 내 위치 찾기 | Định vị tôi | Temukan saya | मेरा स्थान बताएँ | Localízame | Me localiser | Mich orten | Localizzami |
-| `ui.location.outside` | You’re outside the CBD | Вы за пределами центра | 你在市中心以外 | 你已走出市中心 | 中心部の外にいます | 도심 밖에 있어요 | Bạn đang ở ngoài CBD | Anda berada di luar CBD | आप CBD के बाहर हैं | Estás fuera del centro | Tu es en dehors du centre | Du bist außerhalb der Innenstadt | Sei fuori dal centro |
-| `ui.location.pending` | Checking your location… | Определяем ваше местоположение… | 正在确认你的位置… | 正在確認你的位置… | 位置を確認しています… | 위치를 확인하고 있어요… | Đang kiểm vị trí của bạn… | Memeriksa lokasi Anda… | आपका स्थान देखा जा रहा है… | Comprobando tu ubicación… | Vérification de ta position… | Dein Standort wird geprüft… | Controllo della tua posizione… |
-| `ui.location.refresh` | Refresh | Обновить | 刷新 | 重新整理 | 更新 | 새로고침 | Làm mới | Segarkan | फिर से देखें | Actualizar | Actualiser | Aktualisieren | Aggiorna |
-| `ui.location.using` | Using your location | Показываем места рядом | 正在使用你的位置 | 正在用你的位置 | 現在地を使っています | 현재 위치를 쓰고 있어요 | Đang dùng vị trí của bạn | Memakai lokasi Anda | आपकी जगह इस्तेमाल हो रही है | Usando tu ubicación | Avec ta position | Mit deinem Standort | Con la tua posizione |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.location.denied` | Allow location in browser settings to see nearby stops. | Разрешите геолокацию в настройках браузера, чтобы увидеть ближайшие места. | 在浏览器设置里允许定位，才能看到附近的站点。 | 在瀏覽器設定裡允許定位，才能看到附近的站點。 | 近くの停留所を見るには、ブラウザの設定で位置情報を許可してください。 | 가까운 장소를 보려면 브라우저 설정에서 위치를 허용해 주세요. | Hãy cho phép vị trí trong cài đặt trình duyệt để thấy các điểm gần. | Izinkan lokasi di pengaturan peramban untuk melihat perhentian terdekat. | पास के पड़ाव देखने के लिए ब्राउज़र की सेटिंग में स्थान की अनुमति दीजिए। | Permite la ubicación en los ajustes del navegador para ver las paradas cercanas. | Autorise la position dans les réglages du navigateur pour voir les arrêts proches. | Erlaube den Standort in den Browser-Einstellungen, um nahe Haltestellen zu sehen. | Consenti la posizione nelle impostazioni del browser per vedere le fermate vicine. | אפשרו מיקום בהגדרות הדפדפן כדי לראות תחנות קרובות. |
+| `ui.location.error` | Location unavailable. Browse the city map or try again. | Не удалось определить местоположение. Воспользуйтесь картой или попробуйте ещё раз. | 暂时无法定位。浏览城市地图，或再试一次。 | 暫時無法定位。瀏覽城市地圖，或再試一次。 | 位置を取得できません。街の地図を見るか、もう一度試してください。 | 위치를 알 수 없어요. 도시 지도를 보거나 다시 시도해 주세요. | Không lấy được vị trí. Hãy xem bản đồ thành phố hoặc thử lại. | Lokasi tidak tersedia. Lihat peta kota atau coba lagi. | स्थान उपलब्ध नहीं। शहर का नक्शा देखिए या फिर कोशिश कीजिए। | Ubicación no disponible. Recorre el mapa de la ciudad o inténtalo de nuevo. | Position indisponible. Parcours le plan de la ville ou réessaie. | Standort nicht verfügbar. Schau auf die Stadtkarte oder versuch es noch einmal. | Posizione non disponibile. Scorri la mappa della città o riprova. | המיקום אינו זמין. עיינו במפת העיר, או נסו שוב. |
+| `ui.location.found` | Places are sorted by distance from you. | Места отсортированы по расстоянию от вас. | 地点已按离你的距离排序。 | 地點已按離你的距離排列。 | 場所は、あなたからの距離順に並んでいます。 | 장소는 당신에게서의 거리순으로 정렬되어 있어요. | Các nơi được sắp theo khoảng cách từ bạn. | Tempat diurutkan menurut jarak dari Anda. | स्थान आपसे दूरी के अनुसार क्रम में हैं। | Los lugares están ordenados por la distancia desde ti. | Les lieux sont triés selon la distance qui te sépare d’eux. | Die Orte sind nach der Entfernung von dir sortiert. | I luoghi sono ordinati per distanza da te. | המקומות מסודרים לפי המרחק מכם. |
+| `ui.location.idle` | Find the closest places to you. | Найдите ближайшие к вам места. | 找出离你最近的地点。 | 找出離你最近的地點。 | いちばん近い場所を見つけましょう。 | 가장 가까운 장소를 찾아보세요. | Tìm những nơi gần bạn nhất. | Cari tempat yang paling dekat dengan Anda. | अपने सबसे पास के स्थान खोजिए। | Encuentra los lugares más cercanos a ti. | Trouve les lieux les plus proches de toi. | Finde die Orte, die dir am nächsten sind. | Trova i luoghi più vicini a te. | מצאו את המקומות הקרובים אליכם. |
+| `ui.location.intro` | Explore from your location | Начните прогулку рядом с вами | 从你所在的位置出发 | 從你現在的位置開始 | 今いる場所から歩いてみましょう | 지금 있는 곳에서 걸어 보세요 | Khám phá từ vị trí của bạn | Jelajahi dari lokasi Anda | अपनी जगह से देखिए | Explora desde donde estás | Explore depuis là où tu es | Erkunde von deinem Standort aus | Esplora da dove ti trovi | לצאת לדרך מהמקום שלכם |
+| `ui.location.locate` | Locate me | Найти меня | 定位我 | 定位我的位置 | 現在地を見る | 내 위치 찾기 | Định vị tôi | Temukan saya | मेरा स्थान बताएँ | Localízame | Me localiser | Mich orten | Localizzami | אתרו אותי |
+| `ui.location.outside` | You’re outside the CBD | Вы за пределами центра | 你在市中心以外 | 你已走出市中心 | 中心部の外にいます | 도심 밖에 있어요 | Bạn đang ở ngoài CBD | Anda berada di luar CBD | आप CBD के बाहर हैं | Estás fuera del centro | Tu es en dehors du centre | Du bist außerhalb der Innenstadt | Sei fuori dal centro | אתם מחוץ למרכז העיר |
+| `ui.location.pending` | Checking your location… | Определяем ваше местоположение… | 正在确认你的位置… | 正在確認你的位置… | 位置を確認しています… | 위치를 확인하고 있어요… | Đang kiểm vị trí của bạn… | Memeriksa lokasi Anda… | आपका स्थान देखा जा रहा है… | Comprobando tu ubicación… | Vérification de ta position… | Dein Standort wird geprüft… | Controllo della tua posizione… | בודקים את המיקום שלכם… |
+| `ui.location.refresh` | Refresh | Обновить | 刷新 | 重新整理 | 更新 | 새로고침 | Làm mới | Segarkan | फिर से देखें | Actualizar | Actualiser | Aktualisieren | Aggiorna | רענון |
+| `ui.location.using` | Using your location | Показываем места рядом | 正在使用你的位置 | 正在用你的位置 | 現在地を使っています | 현재 위치를 쓰고 있어요 | Đang dùng vị trí của bạn | Memakai lokasi Anda | आपकी जगह इस्तेमाल हो रही है | Usando tu ubicación | Avec ta position | Mit deinem Standort | Con la tua posizione | משתמשים במיקום שלכם |
 
 ### ui.map
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.map.carlton` | CARLTON | КАРЛТОН | 卡尔顿 | 卡爾頓 | カールトン | 칼턴 | CARLTON | CARLTON | CARLTON | CARLTON | CARLTON | CARLTON | CARLTON |
-| `ui.map.location` | Your location | Ваше местоположение | 你的位置 | 你在這裡 | 現在地 | 현재 위치 | Vị trí của bạn | Lokasi Anda | आपका स्थान | Tu ubicación | Ta position | Dein Standort | La tua posizione |
-| `ui.map.melbourne` | MELBOURNE | МЕЛЬБУРН | 墨尔本 | 墨爾本 | メルボルン | 멜버른 | MELBOURNE | MELBOURNE | मेलबर्न | MELBOURNE | MELBOURNE | MELBOURNE | MELBOURNE |
-| `ui.map.north` | N | С | 北 | 北 | 北 | 북 | B | U | उ | N | N | N | N |
-| `ui.map.region` | Interactive map of Melbourne CBD | Интерактивная карта центра Мельбурна | 墨尔本市中心交互地图 | 墨爾本市中心的互動地圖 | メルボルン中心部の、操作できる地図 | 멜버른 도심을 조작할 수 있는 지도 | Bản đồ tương tác của Melbourne CBD | Peta interaktif Melbourne CBD | मेलबर्न CBD का संवादात्मक नक्शा | Mapa interactivo del centro de Melbourne | Carte interactive du centre de Melbourne | Interaktive Karte der Innenstadt von Melbourne | Mappa interattiva del centro di Melbourne |
-| `ui.map.southbank` | SOUTHBANK | САУТБАНК | 南岸 | 南岸 | サウスバンク | 사우스뱅크 | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK |
-| `ui.map.street.bourke` | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST |
-| `ui.map.street.collins` | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST |
-| `ui.map.street.elizabeth` | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST |
-| `ui.map.street.exhibition` | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST |
-| `ui.map.street.flinders` | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST |
-| `ui.map.street.franklin` | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST |
-| `ui.map.street.king` | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST |
-| `ui.map.street.la-trobe` | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST |
-| `ui.map.street.lonsdale` | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST |
-| `ui.map.street.queen` | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST |
-| `ui.map.street.russell` | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST |
-| `ui.map.street.spring` | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST |
-| `ui.map.street.swanston` | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST |
-| `ui.map.street.victoria` | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST |
-| `ui.map.street.william` | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST |
-| `ui.map.tag` | MELBOURNE CBD | ЦЕНТР МЕЛЬБУРНА | 墨尔本市中心 | 墨爾本市中心 | メルボルン中心部 | 멜버른 도심 | MELBOURNE CBD | MELBOURNE CBD | MELBOURNE CBD | CENTRO DE MELBOURNE | CENTRE DE MELBOURNE | INNENSTADT MELBOURNE | CENTRO DI MELBOURNE |
-| `ui.map.title` | City map | Карта центра | 城市地图 | 城市地圖 | 街の地図 | 도시 지도 | Bản đồ thành phố | Peta kota | शहर का नक्शा | Mapa de la ciudad | Plan de la ville | Stadtkarte | Mappa della città |
-| `ui.map.yarra` | Yarra River | Ярра | 亚拉河 | 亞拉河 | ヤラ川 | 야라강 | Sông Yarra | Sungai Yarra | यारा नदी | Río Yarra | Yarra | Yarra | Fiume Yarra |
-| `ui.map.zoomIn` | Zoom in | Увеличить масштаб | 放大 | 放大 | 拡大 | 확대 | Phóng to | Perbesar | बड़ा करें | Acercar | Zoom avant | Heranzoomen | Ingrandisci |
-| `ui.map.zoomOut` | Zoom out | Уменьшить масштаб | 缩小 | 縮小 | 縮小 | 축소 | Thu nhỏ | Perkecil | छोटा करें | Alejar | Zoom arrière | Herauszoomen | Riduci |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.map.carlton` | CARLTON | КАРЛТОН | 卡尔顿 | 卡爾頓 | カールトン | 칼턴 | CARLTON | CARLTON | CARLTON | CARLTON | CARLTON | CARLTON | CARLTON | קרלטון |
+| `ui.map.location` | Your location | Ваше местоположение | 你的位置 | 你在這裡 | 現在地 | 현재 위치 | Vị trí của bạn | Lokasi Anda | आपका स्थान | Tu ubicación | Ta position | Dein Standort | La tua posizione | המיקום שלכם |
+| `ui.map.melbourne` | MELBOURNE | МЕЛЬБУРН | 墨尔本 | 墨爾本 | メルボルン | 멜버른 | MELBOURNE | MELBOURNE | मेलबर्न | MELBOURNE | MELBOURNE | MELBOURNE | MELBOURNE | מלבורן |
+| `ui.map.north` | N | С | 北 | 北 | 北 | 북 | B | U | उ | N | N | N | N | צ |
+| `ui.map.region` | Interactive map of Melbourne CBD | Интерактивная карта центра Мельбурна | 墨尔本市中心交互地图 | 墨爾本市中心的互動地圖 | メルボルン中心部の、操作できる地図 | 멜버른 도심을 조작할 수 있는 지도 | Bản đồ tương tác của Melbourne CBD | Peta interaktif Melbourne CBD | मेलबर्न CBD का संवादात्मक नक्शा | Mapa interactivo del centro de Melbourne | Carte interactive du centre de Melbourne | Interaktive Karte der Innenstadt von Melbourne | Mappa interattiva del centro di Melbourne | מפה אינטראקטיבית של מרכז מלבורן |
+| `ui.map.southbank` | SOUTHBANK | САУТБАНК | 南岸 | 南岸 | サウスバンク | 사우스뱅크 | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK | SOUTHBANK | סאות׳בנק |
+| `ui.map.street.bourke` | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST | BOURKE ST |
+| `ui.map.street.collins` | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST | COLLINS ST |
+| `ui.map.street.elizabeth` | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST | ELIZABETH ST |
+| `ui.map.street.exhibition` | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST | EXHIBITION ST |
+| `ui.map.street.flinders` | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST | FLINDERS ST |
+| `ui.map.street.franklin` | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST | FRANKLIN ST |
+| `ui.map.street.king` | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST | KING ST |
+| `ui.map.street.la-trobe` | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST | LA TROBE ST |
+| `ui.map.street.lonsdale` | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST | LONSDALE ST |
+| `ui.map.street.queen` | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST | QUEEN ST |
+| `ui.map.street.russell` | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST | RUSSELL ST |
+| `ui.map.street.spring` | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST | SPRING ST |
+| `ui.map.street.swanston` | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST | SWANSTON ST |
+| `ui.map.street.victoria` | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST | VICTORIA ST |
+| `ui.map.street.william` | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST | WILLIAM ST |
+| `ui.map.tag` | MELBOURNE CBD | ЦЕНТР МЕЛЬБУРНА | 墨尔本市中心 | 墨爾本市中心 | メルボルン中心部 | 멜버른 도심 | MELBOURNE CBD | MELBOURNE CBD | MELBOURNE CBD | CENTRO DE MELBOURNE | CENTRE DE MELBOURNE | INNENSTADT MELBOURNE | CENTRO DI MELBOURNE | מרכז מלבורן |
+| `ui.map.title` | City map | Карта центра | 城市地图 | 城市地圖 | 街の地図 | 도시 지도 | Bản đồ thành phố | Peta kota | शहर का नक्शा | Mapa de la ciudad | Plan de la ville | Stadtkarte | Mappa della città | מפת העיר |
+| `ui.map.yarra` | Yarra River | Ярра | 亚拉河 | 亞拉河 | ヤラ川 | 야라강 | Sông Yarra | Sungai Yarra | यारा नदी | Río Yarra | Yarra | Yarra | Fiume Yarra | נהר היאירה |
+| `ui.map.zoomIn` | Zoom in | Увеличить масштаб | 放大 | 放大 | 拡大 | 확대 | Phóng to | Perbesar | बड़ा करें | Acercar | Zoom avant | Heranzoomen | Ingrandisci | הגדלה |
+| `ui.map.zoomOut` | Zoom out | Уменьшить масштаб | 缩小 | 縮小 | 縮小 | 축소 | Thu nhỏ | Perkecil | छोटा करें | Alejar | Zoom arrière | Herauszoomen | Riduci | הקטנה |
 
 ### ui.nav
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.nav.explore` | Explore | Обзор | 探索 | 漫步 | めぐる | 둘러보기 | Khám phá | Jelajahi | घूमिए | Explorar | Explorer | Entdecken | Esplora |
-| `ui.nav.history` | History | История | 历史 | 歷史 | 歴史 | 역사 | Lịch sử | Sejarah | इतिहास | Historia | Histoire | Geschichte | Storia |
-| `ui.nav.info` | Local info | На месте | 本地信息 | 本地資訊 | 現地情報 | 현지 정보 | Thông tin tại chỗ | Info setempat | स्थानीय जानकारी | Info local | Infos locales | Vor Ort | Info locali |
-| `ui.nav.label` | Main navigation | Главное меню | 主导航 | 主要導覽 | 主なメニュー | 주요 메뉴 | Điều hướng chính | Navigasi utama | मुख्य मार्ग-सूची | Navegación principal | Navigation principale | Hauptnavigation | Navigazione principale |
-| `ui.nav.skip` | Skip to content | К содержанию | 跳到正文 | 跳至內文 | 本文へ進む | 본문으로 가기 | Tới nội dung | Lewati ke isi | सामग्री पर जाएँ | Saltar al contenido | Aller au contenu | Zum Inhalt | Vai al contenuto |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.nav.explore` | Explore | Обзор | 探索 | 漫步 | めぐる | 둘러보기 | Khám phá | Jelajahi | घूमिए | Explorar | Explorer | Entdecken | Esplora | סיור |
+| `ui.nav.history` | History | История | 历史 | 歷史 | 歴史 | 역사 | Lịch sử | Sejarah | इतिहास | Historia | Histoire | Geschichte | Storia | היסטוריה |
+| `ui.nav.info` | Local info | На месте | 本地信息 | 本地資訊 | 現地情報 | 현지 정보 | Thông tin tại chỗ | Info setempat | स्थानीय जानकारी | Info local | Infos locales | Vor Ort | Info locali | מידע מקומי |
+| `ui.nav.label` | Main navigation | Главное меню | 主导航 | 主要導覽 | 主なメニュー | 주요 메뉴 | Điều hướng chính | Navigasi utama | मुख्य मार्ग-सूची | Navegación principal | Navigation principale | Hauptnavigation | Navigazione principale | ניווט ראשי |
+| `ui.nav.skip` | Skip to content | К содержанию | 跳到正文 | 跳至內文 | 本文へ進む | 본문으로 가기 | Tới nội dung | Lewati ke isi | सामग्री पर जाएँ | Saltar al contenido | Aller au contenu | Zum Inhalt | Vai al contenuto | דילוג לתוכן |
 
 ### ui.nearby
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.nearby.all` | View all | Все места | 查看全部 | 看全部 | すべて見る | 모두 보기 | Xem tất cả | Lihat semua | सभी देखें | Ver todo | Tout voir | Alle ansehen | Vedi tutto |
-| `ui.nearby.discover` | Discover nearby | Что посмотреть | 发现附近 | 看看附近 | 近くを見つける | 근처 찾기 | Khám phá quanh đây | Temukan yang dekat | पास में खोजिए | Descubre lo que hay cerca | Découvre à proximité | In der Nähe entdecken | Scopri qui vicino |
-| `ui.nearby.title` | Near you | Рядом с вами | 在你附近 | 離你近的 | 近く | 근처 | Gần bạn | Dekat Anda | आपके पास | Cerca de ti | Près de toi | In deiner Nähe | Vicino a te |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.nearby.all` | View all | Все места | 查看全部 | 看全部 | すべて見る | 모두 보기 | Xem tất cả | Lihat semua | सभी देखें | Ver todo | Tout voir | Alle ansehen | Vedi tutto | כל המקומות |
+| `ui.nearby.discover` | Discover nearby | Что посмотреть | 发现附近 | 看看附近 | 近くを見つける | 근처 찾기 | Khám phá quanh đây | Temukan yang dekat | पास में खोजिए | Descubre lo que hay cerca | Découvre à proximité | In der Nähe entdecken | Scopri qui vicino | לגלות מה קרוב |
+| `ui.nearby.title` | Near you | Рядом с вами | 在你附近 | 離你近的 | 近く | 근처 | Gần bạn | Dekat Anda | आपके पास | Cerca de ti | Près de toi | In deiner Nähe | Vicino a te | קרוב אליכם |
 
 ### ui.site
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.site.directions` | Walking directions | Пеший маршрут | 步行指路 | 步行路線 | 歩き方 | 걸어가는 길 | Chỉ đường đi bộ | Petunjuk jalan kaki | पैदल दिशा | Cómo llegar a pie | Itinéraire à pied | Weg zu Fuß | Indicazioni a piedi |
-| `ui.site.next` | Next stop | Следующая остановка | 下一站 | 下一處 | 次の停留所 | 다음 장소 | Điểm dừng kế | Perhentian berikutnya | अगला पड़ाव | Siguiente parada | Arrêt suivant | Nächster Halt | Prossima tappa |
-| `ui.site.readMore` | Read more | Подробнее | 继续读 | 繼續讀 | 続きを読む | 더 읽기 | Đọc thêm | Baca selengkapnya | और पढ़िए | Leer más | Lire la suite | Weiterlesen | Leggi di più |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.site.directions` | Walking directions | Пеший маршрут | 步行指路 | 步行路線 | 歩き方 | 걸어가는 길 | Chỉ đường đi bộ | Petunjuk jalan kaki | पैदल दिशा | Cómo llegar a pie | Itinéraire à pied | Weg zu Fuß | Indicazioni a piedi | הליכה לשם |
+| `ui.site.next` | Next stop | Следующая остановка | 下一站 | 下一處 | 次の停留所 | 다음 장소 | Điểm dừng kế | Perhentian berikutnya | अगला पड़ाव | Siguiente parada | Arrêt suivant | Nächster Halt | Prossima tappa | התחנה הבאה |
+| `ui.site.readMore` | Read more | Подробнее | 继续读 | 繼續讀 | 続きを読む | 더 읽기 | Đọc thêm | Baca selengkapnya | और पढ़िए | Leer más | Lire la suite | Weiterlesen | Leggi di più | לקריאה נוספת |
 
 ### ui.voice
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.voice.changed` | The recording has changed. Reopen the updated guide and try again. | Аудиозапись обновилась. Откройте обновлённый путеводитель и попробуйте снова. | 录音已经改了。重新打开更新后的指南，再试一次。 | 錄音有變動。請重新開啟更新後的指南，再試一次。 | 録音が変わっています。更新されたガイドを開き直して、もう一度試してください。 | 녹음이 바뀌었어요. 업데이트된 가이드를 다시 열고 한 번 더 시도해 주세요. | Bản ghi đã thay đổi. Hãy mở lại cẩm nang đã cập nhật và thử lần nữa. | Rekaman telah berubah. Buka lagi panduan yang sudah diperbarui, lalu coba sekali lagi. | रिकॉर्ड बदल गया है। अद्यतन मार्गदर्शिका फिर खोलिए और दोबारा कोशिश कीजिए। | La grabación ha cambiado. Vuelve a abrir la guía actualizada e inténtalo otra vez. | L’enregistrement a changé. Rouvre le guide mis à jour et réessaie. | Die Aufnahme hat sich geändert. Öffne den aktualisierten Guide erneut und versuch es noch einmal. | La registrazione è cambiata. Riapri la guida aggiornata e riprova. |
-| `ui.voice.error` | The recording couldn’t be loaded. Please try again. | Не удалось загрузить аудиозапись. Попробуйте ещё раз. | 这段录音加载不了。请再试一次。 | 這段錄音載入不了。請再試一次。 | 録音を読み込めませんでした。もう一度試してください。 | 녹음을 불러오지 못했어요. 다시 시도해 주세요. | Không tải được bản ghi. Vui lòng thử lại. | Rekaman tidak dapat dimuat. Silakan coba lagi. | रिकॉर्ड नहीं खुल सका। कृपया फिर कोशिश कीजिए। | No se ha podido cargar la grabación. Inténtalo de nuevo. | L’enregistrement n’a pas pu être chargé. Réessaie. | Die Aufnahme konnte nicht geladen werden. Versuch es noch einmal. | Non è stato possibile caricare la registrazione. Riprova. |
-| `ui.voice.listen` | Listen to the guide | Слушать аудиогид | 听导览 | 聽導覽 | ガイドを聞く | 가이드 듣기 | Nghe cẩm nang | Dengarkan panduan | मार्गदर्शिका सुनिए | Escuchar la guía | Écouter le guide | Guide anhören | Ascolta la guida |
-| `ui.voice.loading` | Loading audio… | Загружаем аудиозапись… | 正在加载音频… | 正在載入音訊… | 音声を読み込んでいます… | 음성을 불러오는 중… | Đang tải âm thanh… | Memuat audio… | आवाज़ तैयार हो रही है… | Cargando el audio… | Chargement de l’audio… | Audio wird geladen… | Caricamento audio… |
-| `ui.voice.missing` | This recording isn’t available yet. | Эта аудиозапись пока недоступна. | 这段录音还没有。 | 這段錄音還沒有。 | この録音は、まだありません。 | 이 녹음은 아직 없어요. | Bản ghi này chưa có. | Rekaman ini belum tersedia. | यह रिकॉर्ड अभी उपलब्ध नहीं है। | Esta grabación todavía no está disponible. | Cet enregistrement n’est pas encore disponible. | Diese Aufnahme gibt es noch nicht. | Questa registrazione non è ancora disponibile. |
-| `ui.voice.offline` | Connect to the internet to download this recording for the first time. | Чтобы впервые загрузить эту аудиозапись, подключитесь к интернету. | 第一次下载这段录音，请先连接互联网。 | 第一次下載這段錄音，請先連上網絡。 | この録音を初めて取り込むには、インターネットに接続してください。 | 이 녹음을 처음 받으려면 인터넷에 연결하세요. | Hãy kết nối internet để tải bản ghi này lần đầu. | Sambungkan ke internet untuk mengunduh rekaman ini pertama kali. | इस रिकॉर्ड को पहली बार पाने के लिए इंटरनेट से जुड़िए। | Conéctate a internet para descargar esta grabación por primera vez. | Connecte-toi à internet pour télécharger cet enregistrement la première fois. | Verbinde dich mit dem Internet, um diese Aufnahme zum ersten Mal zu laden. | Collegati a internet per scaricare questa registrazione la prima volta. |
-| `ui.voice.ready` | Audio ready. | Аудиозапись готова. | 音频已准备好。 | 音訊已準備好。 | 音声の準備ができました。 | 음성 준비가 됐어요. | Âm thanh đã sẵn sàng. | Audio siap. | आवाज़ तैयार है। | Audio listo. | Audio prêt. | Audio bereit. | Audio pronto. |
-| `ui.voice.retry` | Try again | Попробовать снова | 再试一次 | 再試一次 | もう一度試す | 다시 시도 | Thử lại | Coba lagi | फिर कोशिश कीजिए | Intentar de nuevo | Réessayer | Noch einmal versuchen | Riprova |
-| `ui.voice.saved` | Available offline on this device. | Аудиозапись доступна на этом устройстве без интернета. | 在这台设备上可以离线使用。 | 在這部裝置上可以離線使用。 | この端末に保存したので、オフラインでも聴けます。 | 이 기기에 저장되어 오프라인에서도 들을 수 있어요. | Nghe được không cần mạng trên thiết bị này. | Tersedia tanpa internet di perangkat ini. | इस उपकरण पर बिना इंटरनेट उपलब्ध है। | Disponible sin conexión en este dispositivo. | Disponible hors ligne sur cet appareil. | Auf diesem Gerät offline verfügbar. | Disponibile offline su questo dispositivo. |
-| `ui.voice.streaming` | Streaming audio… | Воспроизводим аудиозапись… | 正在流式播放音频… | 正在串流音訊… | 音声を流しています… | 음성을 재생하는 중… | Đang phát âm thanh… | Memutar audio… | आवाज़ चल रही है… | Reproduciendo el audio… | Lecture de l’audio… | Audio wird abgespielt… | Riproduzione audio… |
-| `ui.voice.tap` | Press play to listen. | Нажмите кнопку воспроизведения. | 按播放收听。 | 按下播放來聽。 | 再生を押すと、聴けます。 | 재생을 누르면 들을 수 있어요. | Nhấn phát để nghe. | Tekan putar untuk mendengarkan. | सुनने के लिए चलाएँ दबाइए। | Pulsa reproducir para escuchar. | Appuie sur lecture pour écouter. | Drück auf Wiedergabe, um zu hören. | Premi play per ascoltare. |
-| `ui.voice.unconfigured` | Audio narration hasn’t been set up yet. | Аудиогид пока не настроен. | 语音讲解还没有设置。 | 語音講解還沒有設定。 | 音声の読み上げは、まだ設定されていません。 | 음성 안내는 아직 설정되지 않았어요. | Phần thuyết minh bằng giọng nói chưa được thiết lập. | Narasi suara belum disiapkan. | आवाज़ में कथन अभी तैयार नहीं हुआ है। | La narración en audio todavía no está preparada. | La narration audio n’est pas encore en place. | Die gesprochene Führung ist noch nicht eingerichtet. | La narrazione audio non è ancora stata preparata. |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.voice.changed` | The recording has changed. Reopen the updated guide and try again. | Аудиозапись обновилась. Откройте обновлённый путеводитель и попробуйте снова. | 录音已经改了。重新打开更新后的指南，再试一次。 | 錄音有變動。請重新開啟更新後的指南，再試一次。 | 録音が変わっています。更新されたガイドを開き直して、もう一度試してください。 | 녹음이 바뀌었어요. 업데이트된 가이드를 다시 열고 한 번 더 시도해 주세요. | Bản ghi đã thay đổi. Hãy mở lại cẩm nang đã cập nhật và thử lần nữa. | Rekaman telah berubah. Buka lagi panduan yang sudah diperbarui, lalu coba sekali lagi. | रिकॉर्ड बदल गया है। अद्यतन मार्गदर्शिका फिर खोलिए और दोबारा कोशिश कीजिए। | La grabación ha cambiado. Vuelve a abrir la guía actualizada e inténtalo otra vez. | L’enregistrement a changé. Rouvre le guide mis à jour et réessaie. | Die Aufnahme hat sich geändert. Öffne den aktualisierten Guide erneut und versuch es noch einmal. | La registrazione è cambiata. Riapri la guida aggiornata e riprova. | ההקלטה השתנתה. פתחו מחדש את המדריך המעודכן ונסו שוב. |
+| `ui.voice.error` | The recording couldn’t be loaded. Please try again. | Не удалось загрузить аудиозапись. Попробуйте ещё раз. | 这段录音加载不了。请再试一次。 | 這段錄音載入不了。請再試一次。 | 録音を読み込めませんでした。もう一度試してください。 | 녹음을 불러오지 못했어요. 다시 시도해 주세요. | Không tải được bản ghi. Vui lòng thử lại. | Rekaman tidak dapat dimuat. Silakan coba lagi. | रिकॉर्ड नहीं खुल सका। कृपया फिर कोशिश कीजिए। | No se ha podido cargar la grabación. Inténtalo de nuevo. | L’enregistrement n’a pas pu être chargé. Réessaie. | Die Aufnahme konnte nicht geladen werden. Versuch es noch einmal. | Non è stato possibile caricare la registrazione. Riprova. | לא הצלחנו לטעון את ההקלטה. נסו שוב. |
+| `ui.voice.listen` | Listen to the guide | Слушать аудиогид | 听导览 | 聽導覽 | ガイドを聞く | 가이드 듣기 | Nghe cẩm nang | Dengarkan panduan | मार्गदर्शिका सुनिए | Escuchar la guía | Écouter le guide | Guide anhören | Ascolta la guida | האזנה למדריך |
+| `ui.voice.loading` | Loading audio… | Загружаем аудиозапись… | 正在加载音频… | 正在載入音訊… | 音声を読み込んでいます… | 음성을 불러오는 중… | Đang tải âm thanh… | Memuat audio… | आवाज़ तैयार हो रही है… | Cargando el audio… | Chargement de l’audio… | Audio wird geladen… | Caricamento audio… | טוענים שמע… |
+| `ui.voice.missing` | This recording isn’t available yet. | Эта аудиозапись пока недоступна. | 这段录音还没有。 | 這段錄音還沒有。 | この録音は、まだありません。 | 이 녹음은 아직 없어요. | Bản ghi này chưa có. | Rekaman ini belum tersedia. | यह रिकॉर्ड अभी उपलब्ध नहीं है। | Esta grabación todavía no está disponible. | Cet enregistrement n’est pas encore disponible. | Diese Aufnahme gibt es noch nicht. | Questa registrazione non è ancora disponibile. | ההקלטה הזו עדיין לא זמינה. |
+| `ui.voice.offline` | Connect to the internet to download this recording for the first time. | Чтобы впервые загрузить эту аудиозапись, подключитесь к интернету. | 第一次下载这段录音，请先连接互联网。 | 第一次下載這段錄音，請先連上網絡。 | この録音を初めて取り込むには、インターネットに接続してください。 | 이 녹음을 처음 받으려면 인터넷에 연결하세요. | Hãy kết nối internet để tải bản ghi này lần đầu. | Sambungkan ke internet untuk mengunduh rekaman ini pertama kali. | इस रिकॉर्ड को पहली बार पाने के लिए इंटरनेट से जुड़िए। | Conéctate a internet para descargar esta grabación por primera vez. | Connecte-toi à internet pour télécharger cet enregistrement la première fois. | Verbinde dich mit dem Internet, um diese Aufnahme zum ersten Mal zu laden. | Collegati a internet per scaricare questa registrazione la prima volta. | התחברו לאינטרנט כדי להוריד את ההקלטה הזו בפעם הראשונה. |
+| `ui.voice.ready` | Audio ready. | Аудиозапись готова. | 音频已准备好。 | 音訊已準備好。 | 音声の準備ができました。 | 음성 준비가 됐어요. | Âm thanh đã sẵn sàng. | Audio siap. | आवाज़ तैयार है। | Audio listo. | Audio prêt. | Audio bereit. | Audio pronto. | השמע מוכן. |
+| `ui.voice.retry` | Try again | Попробовать снова | 再试一次 | 再試一次 | もう一度試す | 다시 시도 | Thử lại | Coba lagi | फिर कोशिश कीजिए | Intentar de nuevo | Réessayer | Noch einmal versuchen | Riprova | נסו שוב |
+| `ui.voice.saved` | Available offline on this device. | Аудиозапись доступна на этом устройстве без интернета. | 在这台设备上可以离线使用。 | 在這部裝置上可以離線使用。 | この端末に保存したので、オフラインでも聴けます。 | 이 기기에 저장되어 오프라인에서도 들을 수 있어요. | Nghe được không cần mạng trên thiết bị này. | Tersedia tanpa internet di perangkat ini. | इस उपकरण पर बिना इंटरनेट उपलब्ध है। | Disponible sin conexión en este dispositivo. | Disponible hors ligne sur cet appareil. | Auf diesem Gerät offline verfügbar. | Disponibile offline su questo dispositivo. | זמין בלי רשת במכשיר הזה. |
+| `ui.voice.streaming` | Streaming audio… | Воспроизводим аудиозапись… | 正在流式播放音频… | 正在串流音訊… | 音声を流しています… | 음성을 재생하는 중… | Đang phát âm thanh… | Memutar audio… | आवाज़ चल रही है… | Reproduciendo el audio… | Lecture de l’audio… | Audio wird abgespielt… | Riproduzione audio… | משמיעים שמע… |
+| `ui.voice.tap` | Press play to listen. | Нажмите кнопку воспроизведения. | 按播放收听。 | 按下播放來聽。 | 再生を押すと、聴けます。 | 재생을 누르면 들을 수 있어요. | Nhấn phát để nghe. | Tekan putar untuk mendengarkan. | सुनने के लिए चलाएँ दबाइए। | Pulsa reproducir para escuchar. | Appuie sur lecture pour écouter. | Drück auf Wiedergabe, um zu hören. | Premi play per ascoltare. | לחצו על ניגון כדי להאזין. |
+| `ui.voice.unconfigured` | Audio narration hasn’t been set up yet. | Аудиогид пока не настроен. | 语音讲解还没有设置。 | 語音講解還沒有設定。 | 音声の読み上げは、まだ設定されていません。 | 음성 안내는 아직 설정되지 않았어요. | Phần thuyết minh bằng giọng nói chưa được thiết lập. | Narasi suara belum disiapkan. | आवाज़ में कथन अभी तैयार नहीं हुआ है। | La narración en audio todavía no está preparada. | La narration audio n’est pas encore en place. | Die gesprochene Führung ist noch nicht eingerichtet. | La narrazione audio non è ancora stata preparata. | הקריינות הקולית עדיין לא הוגדרה. |
 
 ### Walking loop
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ui.loop.title` | A short loop from the station | Короткая прогулка от вокзала | 从车站出发的一条短环线 | 從車站出發的一圈短路線 | 駅から歩く短い一周 | 역에서 시작하는 짧은 한 바퀴 | Một vòng ngắn từ nhà ga | Satu putaran pendek dari stasiun | स्टेशन से एक छोटा चक्कर | Un circuito corto desde la estación | Une courte boucle depuis la gare | Eine kurze Runde vom Bahnhof | Un giro breve dalla stazione |
-| `ui.loop.intro` | Start under the clocks. Cross at the lights to Federation Square, then cross Flinders Street at the marked crossing near the square and walk to Hosier Lane. Return along Flinders Street past St Paul’s Cathedral and cross back to the station. Allow extra time to stop and look. | Начните под часами вокзала. По светофору перейдите к площади Федерации, затем у площади перейдите Флиндерс-стрит по пешеходному переходу и дойдите до Хозиер-лейн. Возвращайтесь по Флиндерс-стрит мимо собора Святого Павла и перейдите дорогу обратно к вокзалу. Оставьте время на остановки. | 从大钟下出发。在红绿灯处过到 Federation Square，再在广场附近有标志的人行横道穿过 Flinders Street，走到 Hosier Lane。沿 Flinders Street 返回，经过 St Paul’s 大教堂，再过马路回到车站。留出额外的时间停下看看。 | 從大鐘下出發。在紅綠燈處走到 Federation Square，再在廣場附近有標示的行人過路處穿過 Flinders Street，走到 Hosier Lane。沿 Flinders Street 折返，經過 St Paul’s 座堂，再過馬路回到車站。留出額外的時間停下來看。 | 時計の下から出発します。信号を渡ってFederation Squareへ行き、広場の近くの横断歩道でFlinders Streetを渡り、Hosier Laneまで歩きます。Flinders StreetをSt Paul’s Cathedralの前まで戻り、駅へ渡り直してください。立ち止まる時間を余分に見ておきましょう。 | 시계 아래에서 출발해요. 신호등을 건너 Federation Square로 가고, 광장 근처 횡단보도에서 Flinders Street를 건너 Hosier Lane까지 걸어요. Flinders Street를 따라 St Paul’s Cathedral 앞을 지나 역으로 다시 건너세요. 멈추어 볼 시간을 더 두세요. | Bắt đầu dưới những chiếc đồng hồ. Băng đèn sang Federation Square, rồi băng Flinders Street ở vạch qua đường gần quảng trường và đi tới Hosier Lane. Quay lại dọc Flinders Street, qua nhà thờ St Paul, rồi băng về ga. Hãy dành thêm thời gian để dừng và nhìn. | Mulai di bawah jam. Seberangi di lampu menuju Federation Square, lalu seberangi Flinders Street di penyeberangan bertanda dekat alun-alun itu dan berjalanlah ke Hosier Lane. Kembali menyusuri Flinders Street melewati Katedral St Paul, lalu seberangi kembali ke stasiun. Sisihkan waktu lebih untuk berhenti dan melihat. | घड़ियों के नीचे से शुरू कीजिए। बत्तियों पर से Federation Square की ओर पार कीजिए, फिर चौक के पास बने चिह्नित पार-स्थान से Flinders Street पार करके Hosier Lane तक चलिए। Flinders Street के साथ लौटिए, St Paul's Cathedral के पास से, और वापस स्टेशन की ओर पार कीजिए। रुककर देखने के लिए अतिरिक्त समय रखिए। | Empieza bajo los relojes. Cruza con el semáforo hasta Federation Square, luego cruza Flinders Street por el paso señalado junto a la plaza y camina hasta Hosier Lane. Vuelve por Flinders Street pasando la catedral de San Pablo y cruza de nuevo hasta la estación. Deja tiempo de sobra para pararte y mirar. | Pars sous les horloges. Traverse au feu jusqu’à Federation Square, puis traverse Flinders Street au passage indiqué près de la place et marche jusqu’à Hosier Lane. Reviens le long de Flinders Street en passant devant la cathédrale Saint-Paul et retraverse jusqu’à la gare. Garde du temps pour t’arrêter et regarder. | Beginn unter den Uhren. Geh bei der Ampel hinüber zu Federation Square, überquere dann Flinders Street am markierten Übergang nahe dem Platz und geh zu Hosier Lane. Komm die Flinders Street entlang an der Kathedrale St. Paul vorbei zurück und überquere wieder zum Bahnhof. Lass dir Zeit zum Anhalten und Schauen. | Parti sotto gli orologi. Attraversa col semaforo fino a Federation Square, poi attraversa Flinders Street sull’attraversamento segnalato vicino alla piazza e cammina fino a Hosier Lane. Torna lungo Flinders Street passando la cattedrale di San Paolo e riattraversa fino alla stazione. Lascia tempo in più per fermarti e guardare. |
-| `ui.loop.return` | Return to the station clocks | Вернуться к часам на вокзале | 回到车站的大钟 | 回到車站的大鐘下 | 駅の時計へ戻る | 역 시계로 돌아가기 | Quay lại các đồng hồ của nhà ga | Kembali ke jam stasiun | स्टेशन की घड़ियों पर लौटिए | Volver a los relojes de la estación | Retour aux horloges de la gare | Zurück zu den Uhren am Bahnhof | Torna agli orologi della stazione |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ui.loop.title` | A short loop from the station | Короткая прогулка от вокзала | 从车站出发的一条短环线 | 從車站出發的一圈短路線 | 駅から歩く短い一周 | 역에서 시작하는 짧은 한 바퀴 | Một vòng ngắn từ nhà ga | Satu putaran pendek dari stasiun | स्टेशन से एक छोटा चक्कर | Un circuito corto desde la estación | Une courte boucle depuis la gare | Eine kurze Runde vom Bahnhof | Un giro breve dalla stazione | לולאה קצרה מהתחנה |
+| `ui.loop.intro` | Start under the clocks. Cross at the lights to Federation Square, then cross Flinders Street at the marked crossing near the square and walk to Hosier Lane. Return along Flinders Street past St Paul’s Cathedral and cross back to the station. Allow extra time to stop and look. | Начните под часами вокзала. По светофору перейдите к площади Федерации, затем у площади перейдите Флиндерс-стрит по пешеходному переходу и дойдите до Хозиер-лейн. Возвращайтесь по Флиндерс-стрит мимо собора Святого Павла и перейдите дорогу обратно к вокзалу. Оставьте время на остановки. | 从大钟下出发。在红绿灯处过到 Federation Square，再在广场附近有标志的人行横道穿过 Flinders Street，走到 Hosier Lane。沿 Flinders Street 返回，经过 St Paul’s 大教堂，再过马路回到车站。留出额外的时间停下看看。 | 從大鐘下出發。在紅綠燈處走到 Federation Square，再在廣場附近有標示的行人過路處穿過 Flinders Street，走到 Hosier Lane。沿 Flinders Street 折返，經過 St Paul’s 座堂，再過馬路回到車站。留出額外的時間停下來看。 | 時計の下から出発します。信号を渡ってFederation Squareへ行き、広場の近くの横断歩道でFlinders Streetを渡り、Hosier Laneまで歩きます。Flinders StreetをSt Paul’s Cathedralの前まで戻り、駅へ渡り直してください。立ち止まる時間を余分に見ておきましょう。 | 시계 아래에서 출발해요. 신호등을 건너 Federation Square로 가고, 광장 근처 횡단보도에서 Flinders Street를 건너 Hosier Lane까지 걸어요. Flinders Street를 따라 St Paul’s Cathedral 앞을 지나 역으로 다시 건너세요. 멈추어 볼 시간을 더 두세요. | Bắt đầu dưới những chiếc đồng hồ. Băng đèn sang Federation Square, rồi băng Flinders Street ở vạch qua đường gần quảng trường và đi tới Hosier Lane. Quay lại dọc Flinders Street, qua nhà thờ St Paul, rồi băng về ga. Hãy dành thêm thời gian để dừng và nhìn. | Mulai di bawah jam. Seberangi di lampu menuju Federation Square, lalu seberangi Flinders Street di penyeberangan bertanda dekat alun-alun itu dan berjalanlah ke Hosier Lane. Kembali menyusuri Flinders Street melewati Katedral St Paul, lalu seberangi kembali ke stasiun. Sisihkan waktu lebih untuk berhenti dan melihat. | घड़ियों के नीचे से शुरू कीजिए। बत्तियों पर से Federation Square की ओर पार कीजिए, फिर चौक के पास बने चिह्नित पार-स्थान से Flinders Street पार करके Hosier Lane तक चलिए। Flinders Street के साथ लौटिए, St Paul's Cathedral के पास से, और वापस स्टेशन की ओर पार कीजिए। रुककर देखने के लिए अतिरिक्त समय रखिए। | Empieza bajo los relojes. Cruza con el semáforo hasta Federation Square, luego cruza Flinders Street por el paso señalado junto a la plaza y camina hasta Hosier Lane. Vuelve por Flinders Street pasando la catedral de San Pablo y cruza de nuevo hasta la estación. Deja tiempo de sobra para pararte y mirar. | Pars sous les horloges. Traverse au feu jusqu’à Federation Square, puis traverse Flinders Street au passage indiqué près de la place et marche jusqu’à Hosier Lane. Reviens le long de Flinders Street en passant devant la cathédrale Saint-Paul et retraverse jusqu’à la gare. Garde du temps pour t’arrêter et regarder. | Beginn unter den Uhren. Geh bei der Ampel hinüber zu Federation Square, überquere dann Flinders Street am markierten Übergang nahe dem Platz und geh zu Hosier Lane. Komm die Flinders Street entlang an der Kathedrale St. Paul vorbei zurück und überquere wieder zum Bahnhof. Lass dir Zeit zum Anhalten und Schauen. | Parti sotto gli orologi. Attraversa col semaforo fino a Federation Square, poi attraversa Flinders Street sull’attraversamento segnalato vicino alla piazza e cammina fino a Hosier Lane. Torna lungo Flinders Street passando la cattedrale di San Paolo e riattraversa fino alla stazione. Lascia tempo in più per fermarti e guardare. | התחילו מתחת לשעונים. חצו ברמזור אל Federation Square, אחר כך חצו את Flinders Street במעבר המסומן ליד הכיכר, והמשיכו אל Hosier Lane. חזרו לאורך Flinders Street, על פני קתדרלת St Paul’s, וחצו בחזרה אל התחנה. השאירו זמן נוסף לעצור ולהסתכל. |
+| `ui.loop.return` | Return to the station clocks | Вернуться к часам на вокзале | 回到车站的大钟 | 回到車站的大鐘下 | 駅の時計へ戻る | 역 시계로 돌아가기 | Quay lại các đồng hồ của nhà ga | Kembali ke jam stasiun | स्टेशन की घड़ियों पर लौटिए | Volver a los relojes de la estación | Retour aux horloges de la gare | Zurück zu den Uhren am Bahnhof | Torna agli orologi della stazione | חזרה אל שעוני התחנה |
 
 ### seo.landing
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `seo.landing.audioBody` | Open a place in the guide and tap Listen to the guide. English is read by Jarrah and Russian by Polina. The first play needs a connection; that phone can then play the same recording offline. There is no account to create. | Откройте место в путеводителе и нажмите «Слушать аудиогид». По-английски читает Jarrah, по-русски — Полина. Первое прослушивание требует интернета; затем этот же телефон может воспроизвести запись без сети. Учётная запись не нужна. | 在指南里打开一处地点，点“听导览”。英语由 Jarrah 朗读，俄语由 Polina 朗读。简体中文现在可以在屏幕上阅读；口语录音会在录好之后加上。第一次播放需要联网；之后这台手机就可以离线播放同一段录音。不用注册账号。 | 在指南裡打開一個地點，輕觸「聽導覽」。英文由 Jarrah 朗讀，俄文由 Polina 朗讀。繁體中文目前可以在畫面上閱讀，口述錄音會在錄好之後補上。第一次播放需要連線；其後這支手機就可以離線播放同一段錄音。不必建立帳號。 | ガイドの中で場所を開き、「ガイドを聞く」をタップしてください。英語はJarrahが、ロシア語はPolinaが読んでいます。日本語は今読めます。話される音声は、録音の準備ができてから届きます。最初の再生には接続が必要です。その後は、そのスマホで同じ録音をオフラインでも再生できます。作るアカウントはありません。 | 가이드에서 장소를 열고 「가이드 듣기」를 눌러 주세요. 영어는 Jarrah가, 러시아어는 Polina가 읽어요. 한국어는 지금 읽을 수 있어요. 말로 듣는 음성은 녹음이 준비되면 나와요. 처음 재생할 때는 인터넷 연결이 필요해요. 그다음에는 그 휴대폰에서 같은 녹음을 오프라인으로도 재생할 수 있어요. 만들 계정은 없어요. | Mở một nơi trong cẩm nang và chạm Nghe cẩm nang. Tiếng Anh do Jarrah đọc, tiếng Nga do Polina đọc. Bản tiếng Việt đọc được ngay bây giờ. Phần âm thanh được thêm khi bản ghi sẵn sàng. Lần nghe đầu cần có kết nối. Sau đó chính điện thoại ấy phát lại được bản ghi khi không có mạng. Không có tài khoản nào để tạo. | Buka sebuah tempat di panduan dan ketuk Dengarkan panduan. Bahasa Inggris dibacakan oleh Jarrah dan bahasa Rusia oleh Polina. Bahasa Indonesia dapat dibaca sekarang. Audio ditambahkan ketika rekamannya siap. Pemutaran pertama membutuhkan sambungan. Setelah itu ponsel itu dapat memutar rekaman yang sama tanpa internet. Tidak ada akun yang perlu dibuat. | मार्गदर्शिका में एक स्थान खोलिए और मार्गदर्शिका सुनिए दबाइए। अंग्रेज़ी Jarrah की आवाज़ में है और रूसी Polina की आवाज़ में। हिंदी अभी पढ़ी जा सकती है। आवाज़ तब जोड़ी जाएगी जब रिकॉर्ड तैयार होगा। पहली बार चलाने के लिए इंटरनेट चाहिए। उसके बाद वही फ़ोन उसी रिकॉर्ड को बिना इंटरनेट चला सकता है। कोई खाता बनाना नहीं है। | Abre un lugar en la guía y toca Escuchar la guía. El inglés lo lee Jarrah y el ruso lo lee Polina. El español ya se puede leer; el audio hablado se añade cuando su grabación esté lista. La primera reproducción necesita conexión; después ese teléfono puede volver a reproducir la misma grabación sin conexión. No hace falta crear una cuenta. | Ouvre un lieu dans le guide et touche Écouter le guide. Jarrah lit l’anglais et Polina lit le russe. Le français se lit déjà ; l’audio parlé s’ajoute quand son enregistrement est prêt. La première lecture a besoin d’une connexion ; ce téléphone peut ensuite rejouer le même enregistrement hors ligne. Il n’y a pas de compte à créer. | Öffne einen Ort im Guide und tippe auf Guide anhören. Jarrah liest das Englische, Polina das Russische. Deutsch kannst du jetzt lesen; die gesprochene Aufnahme kommt dazu, wenn sie fertig ist. Das erste Abspielen braucht eine Verbindung; dieses Telefon kann dieselbe Aufnahme danach offline wiedergeben. Ein Konto musst du nicht anlegen. | Apri un luogo nella guida e tocca Ascolta la guida. L’inglese lo legge Jarrah e il russo lo legge Polina. L’italiano si può già leggere; l’audio parlato si aggiunge quando la registrazione è pronta. La prima riproduzione ha bisogno di una connessione; quel telefono può poi riascoltare la stessa registrazione offline. Non c’è un account da creare. |
-| `seo.landing.audioTitle` | How the audio works | Как устроено аудио | 语音怎样工作 | 語音是怎樣運作的 | 音声の仕組み | 음성은 이렇게 동작해요 | Âm thanh hoạt động thế nào | Cara kerja audio | आवाज़ कैसे काम करती है | Cómo funciona el audio | Comment l’audio fonctionne | Wie das Audio funktioniert | Come funziona l’audio |
-| `seo.landing.coversBody` | Every place on the guide’s map has a short history. There are also chapters on the city’s past, and practical notes on trams and everyday prices. The map, photos and stories open in the guide. | У каждого места на карте путеводителя есть короткая история. Есть главы о прошлом города и практические заметки о трамваях и повседневных ценах. Карта, фотографии и рассказы открываются в путеводителе. | 指南地图上的每一处都有一段短历史。也有关于城市过去的章节，以及有轨电车和日常价格的实用说明。地图、照片和故事在指南里打开。 | 指南地圖上的每一處都有一段短的歷史。另外還有城市過去的章節，以及關於電車和日常價格的實用說明。地圖、照片和故事都在指南裡打開。 | ガイドの地図にあるどの場所にも、短い歴史があります。街の過去の章と、トラムや日々の値段についての実用のメモもあります。地図と写真と物語は、ガイドの中で開きます。 | 가이드 지도의 모든 장소에는 짧은 역사가 있어요. 도시의 과거를 다룬 장과, 트램과 하루 물가에 대한 실용 메모도 있어요. 지도와 사진, 이야기는 가이드 안에서 열려요. | Mỗi nơi trên bản đồ của cẩm nang có một đoạn lịch sử ngắn. Còn có các chương về quá khứ của thành phố, và những ghi chú thực tế về xe điện cùng giá cả hằng ngày. Bản đồ, ảnh và câu chuyện mở trong cẩm nang. | Setiap tempat pada peta panduan memiliki sejarah yang pendek. Ada juga bab tentang masa lalu kota, serta catatan praktis tentang trem dan harga sehari-hari. Peta, foto, dan cerita terbuka di dalam panduan. | मार्गदर्शिका के नक्शे के हर स्थान का एक छोटा इतिहास है। शहर के अतीत के अध्याय भी हैं, और ट्राम तथा रोज़ की कीमतों पर व्यावहारिक टिप्पणियाँ भी। नक्शा, तस्वीरें और कहानियाँ मार्गदर्शिका में खुलती हैं। | Cada lugar del mapa de la guía tiene una historia breve. También hay capítulos sobre el pasado de la ciudad y notas prácticas sobre tranvías y precios de cada día. El mapa, las fotos y los relatos se abren en la guía. | Chaque lieu sur la carte du guide a une courte histoire. Il y a aussi des chapitres sur le passé de la ville, et des notes pratiques sur les trams et les prix du quotidien. La carte, les photos et les récits s’ouvrent dans le guide. | Jeder Ort auf der Karte des Guides hat eine kurze Geschichte. Es gibt auch Kapitel zur Vergangenheit der Stadt und praktische Notizen zu Straßenbahnen und Alltagspreisen. Karte, Fotos und Geschichten öffnen sich im Guide. | Ogni luogo sulla mappa della guida ha una storia breve. Ci sono anche capitoli sul passato della città e note pratiche su tram e prezzi di tutti i giorni. Mappa, foto e storie si aprono nella guida. |
-| `seo.landing.coversTitle` | What the guide covers | Что входит в путеводитель | 指南涵盖什么 | 指南裡有什麼 | ガイドに入っているもの | 가이드에 들어 있는 것 | Cẩm nang gồm những gì | Apa yang dicakup panduan | मार्गदर्शिका में क्या है | Qué incluye la guía | Ce que couvre le guide | Was der Guide umfasst | Che cosa copre la guida |
-| `seo.landing.description` | A free self-guided map and audio walk through central Melbourne, made for my mum. Read the stops and listen on your phone. This does not book a person to guide you. | Бесплатный самостоятельный аудиогид и карта центра Мельбурна, собранные для мамы. Читайте остановки и слушайте на телефоне. Это не экскурсия с живым гидом. | 一份免费的墨尔本市中心自助地图和语音步行，做给我妈妈。在手机上读这些站点、听讲解。这里不会为你约一位带路的人。 | 一份免費的墨爾本市中心自助地圖和語音散步，做給我媽媽。在手機上讀站點、聽講解。這裡不會替你約一位帶路的人。 | 母のために作った、メルボルン中心部の無料の自走式マップと音声の散歩です。停留所を読み、スマホで音声を聴けます。案内してくれる人を予約するものではありません。 | 엄마를 위해 만든, 멜버른 도심의 무료 셀프 가이드 지도와 오디오 산책이에요. 들르는 곳의 글을 읽고 휴대폰으로 음성을 들을 수 있어요. 안내해 줄 사람을 예약하는 것이 아니에요. | Bản đồ và cuộc đi bộ có âm thanh, tự hướng dẫn, miễn phí qua trung tâm Melbourne, làm cho mẹ tôi. Hãy đọc các điểm dừng và nghe trên điện thoại. Cẩm nang này không đặt một người để dẫn bạn. | Peta dan jalan kaki dengan audio, mandiri dan gratis, melalui pusat kota Melbourne, dibuat untuk ibu saya. Bacalah perhentiannya dan dengarkan di ponsel. Panduan ini tidak memesan seorang pemandu untuk Anda. | मेरी माँ के लिए बनी, मध्य मेलबर्न से होकर अपने आप चलने की मुफ़्त नक्शा-सैर और आवाज़। पड़ाव पढ़िए और फ़ोन पर सुनिए। यह किसी व्यक्ति को आपको घुमाने के लिए नहीं बुलाती। | Un mapa y un paseo en audio gratuitos y autoguiados por el centro de Melbourne, hechos para mi mamá. Lee las paradas y escucha en el teléfono. Esto no reserva a una persona que te guíe. | Une carte et une promenade audio gratuites et autonomes dans le centre de Melbourne, faites pour ma maman. Lis les arrêts et écoute sur ton téléphone. Cela ne réserve personne pour te guider. | Kostenlose, selbstgeführte Karte und Audio-Runde durch die Innenstadt von Melbourne, gemacht für meine Mama. Lies die Stationen und hör auf dem Telefon zu. Hier wird niemand gebucht, der dich führt. | Una mappa e una passeggiata audio gratuite e autonome nel centro di Melbourne, fatte per mia mamma. Leggi le tappe e ascolta sul telefono. Questo non prenota una persona che ti faccia da guida. |
-| `seo.landing.heading` | An audio guide to Melbourne, in English | Аудиогид по Мельбурну на русском | 墨尔本语音导览，简体中文 | 墨爾本語音導覽，繁體中文 | 日本語で読む、メルボルンの音声ガイド | 한국어로 읽는 멜버른 오디오 가이드 | Cẩm nang âm thanh về Melbourne, bằng tiếng Việt | Panduan audio untuk Melbourne, dalam bahasa Indonesia | मेलबर्न की आवाज़ वाली मार्गदर्शिका, हिंदी में | Una audioguía de Melbourne, en español | Un audioguide de Melbourne, en français | Ein Audioguide für Melbourne, auf Deutsch | Un’audioguida di Melbourne, in italiano |
-| `seo.landing.imageAlt` | Illustrated older mother exploring Melbourne with her phone and audio guide, beside Flinders Street Station and a green tram. | Иллюстрация: пожилая мама гуляет по Мельбурну с телефоном и аудиогидом, рядом вокзал Флиндерс-стрит и зелёный трамвай. | 插图：一位年长的母亲拿着手机和语音导览在墨尔本走走，旁边是 Flinders Street 车站和一辆绿色有轨电车。 | 插圖：一位年長的母親拿著手機和語音導覽在墨爾本走走，旁邊是 Flinders Street 車站和一輛綠色電車。 | 年配の母が、スマホと音声ガイドを手にメルボルンを歩いているイラスト。そばにFlinders Street Stationと緑のトラムがあります。 | 연세 있는 엄마가 휴대폰과 오디오 가이드를 들고 멜버른을 걷는 일러스트. 옆에는 Flinders Street Station과 초록색 트램이 있어요. | Minh họa một người mẹ lớn tuổi khám phá Melbourne với điện thoại và cẩm nang âm thanh, bên Ga Flinders Street và một xe điện màu xanh. | Ilustrasi seorang ibu yang lebih tua menjelajahi Melbourne dengan ponsel dan panduan audionya, di samping Stasiun Flinders Street dan sebuah trem hijau. | चित्र में एक बड़ी उम्र की माँ अपने फ़ोन और आवाज़ वाली मार्गदर्शिका के साथ मेलबर्न घूम रही हैं, Flinders Street स्टेशन और एक हरी ट्राम के पास। | Ilustración de una madre mayor que recorre Melbourne con su teléfono y una audioguía, junto a la estación Flinders Street y un tranvía verde. | Illustration d’une mère plus âgée qui explore Melbourne avec son téléphone et un audioguide, à côté de la gare de Flinders Street et d’un tram vert. | Zeichnung einer älteren Mutter, die Melbourne mit ihrem Telefon und einem Audioguide erkundet, neben dem Bahnhof Flinders Street und einer grünen Straßenbahn. | Illustrazione di una madre anziana che esplora Melbourne con il telefono e un’audioguida, accanto alla stazione di Flinders Street e a un tram verde. |
-| `seo.landing.lede` | This guide was made for my mum, so we could walk Melbourne’s city centre together with a map, short stories and audio on her phone. You can use it the same way. It is not a tour you reserve, and nobody will meet you at the station. | Этот путеводитель сделан для мамы, чтобы можно было вместе гулять по центру Мельбурна: карта, короткие рассказы и аудио на её телефоне. Им можно пользоваться так же. Это не экскурсия по записи, и у вокзала вас никто не встречает. | 这份指南是做给我妈妈的，这样我们可以一起走墨尔本市中心：她的手机上有地图、短短的故事和语音。你也可以这样用。它是自助的，不是要预约的游览，也不会有人在车站等你。 | 這份指南是做給我媽媽的，好讓我們可以一起走墨爾本市中心：她的手機上有地圖、短篇故事和語音。你也可以照這樣自己走。它不是一趟要預訂的觀光，車站也不會有人來接你。 | このガイドは母のために作りました。地図と短い話と、母のスマホの音声があれば、一緒にメルボルンの中心部を歩けます。あなたも同じように使えます。予約するツアーではなく、駅で誰かが待っているわけでもありません。 | 이 가이드는 엄마를 위해 만들었어요. 지도와 짧은 이야기, 엄마 휴대폰 속 오디오가 있으면 함께 멜버른 도심을 걸을 수 있어요. 같은 방식으로 쓰시면 돼요. 예약하는 투어가 아니고, 역에서 누군가 기다리고 있지도 않아요. | Cẩm nang này được làm cho mẹ tôi, để chúng tôi cùng đi bộ qua trung tâm Melbourne với một bản đồ, những câu chuyện ngắn và âm thanh trên điện thoại của mẹ. Bạn cũng có thể dùng theo cách ấy. Đây không phải một chuyến tham quan bạn đặt trước, và không có ai đợi bạn ở nhà ga. | Panduan ini dibuat untuk ibu saya, supaya kami dapat berjalan bersama di pusat kota Melbourne dengan peta, cerita pendek, dan audio di ponsel beliau. Anda dapat memakainya dengan cara yang sama. Ini bukan perjalanan yang Anda pesan, dan tidak ada yang akan menemui Anda di stasiun. | यह मार्गदर्शिका मैंने अपनी माँ के लिए बनाई, ताकि हम मेलबर्न के शहर के बीच का हिस्सा साथ चल सकें, नक्शे, छोटी कहानियों और उनके फ़ोन पर आवाज़ के साथ। आप भी इसे इसी तरह इस्तेमाल कर सकते हैं। यह कोई ऐसा दौरा नहीं जिसे आप पहले से ठहराते हैं, और स्टेशन पर कोई आपसे मिलने नहीं आएगा। | Esta guía la hice para mi mamá, para que pudiéramos recorrer juntos el centro de Melbourne con un mapa, relatos cortos y audio en su teléfono. Tú puedes usarla del mismo modo. No es una visita que se reserva, y nadie te esperará en la estación. | J’ai fait ce guide pour ma maman, pour que nous puissions marcher ensemble dans le centre de Melbourne, avec une carte, de courts récits et l’audio sur son téléphone. Tu peux t’en servir de la même façon. Ce n’est pas une visite que l’on réserve, et personne ne viendra te chercher à la gare. | Diesen Guide habe ich für meine Mama gemacht, damit wir die Innenstadt von Melbourne zusammen gehen konnten, mit Karte, kurzen Geschichten und Audio auf ihrem Telefon. Du kannst ihn genauso nutzen. Es ist keine Tour, die du buchst, und niemand trifft dich am Bahnhof. | Questa guida l’ho fatta per mia mamma, così potevamo camminare insieme nel centro di Melbourne, con una mappa, storie brevi e l’audio sul suo telefono. Puoi usarla allo stesso modo. Non è una visita che si prenota, e nessuno ti verrà incontro in stazione. |
-| `seo.landing.open` | Open the guide | Открыть путеводитель | 打开指南 | 打開指南 | ガイドを開く | 가이드 열기 | Mở cẩm nang | Buka panduan | मार्गदर्शिका खोलिए | Abrir la guía | Ouvrir le guide | Guide öffnen | Apri la guida |
-| `seo.landing.practicalBody` | The guide’s local notes explain the Free Tram Zone and where to check current tickets and fares. Fares and opening hours change, so this page does not quote them. Cross at the lights and leave time to stop. | В заметках путеводителя объясняется бесплатная трамвайная зона и где проверить актуальные билеты и тарифы. Тарифы и часы работы меняются, поэтому здесь они не указаны. Переходите дорогу на светофоре и оставьте время на остановки. | 指南里的本地说明解释 Free Tram Zone，以及到哪里查看现行车票和票价。票价和开放时间会变，所以本页不引用它们。在红绿灯处过马路，并留出停下的时间。 | 指南裡的本地說明解釋 Free Tram Zone，以及到哪裡查看現行的車票和車費。車費和開放時間會變，所以這一頁不引用它們。請在紅綠燈處過馬路，並留出停下來看的時間。 | ガイドの現地メモは、Free Tram Zoneと、今の切符と運賃をどこで確認するかを説明しています。運賃と開館時間は変わるので、このページには書いてありません。信号を渡り、立ち止まる時間を残しておきましょう。 | 가이드의 현지 메모는 Free Tram Zone과, 지금 표와 요금을 어디서 확인하는지를 설명해요. 요금과 개장 시간은 바뀌므로 이 페이지에는 적지 않아요. 신호등에서 건너고, 멈출 시간을 남겨 두세요. | Phần ghi chú tại chỗ của cẩm nang giải thích Free Tram Zone và chỗ để kiểm vé cùng giá vé hiện hành. Giá vé và giờ mở cửa hay đổi, nên trang này không trích chúng. Hãy băng đường ở đèn tín hiệu và dành thời gian để dừng lại. | Catatan setempat dalam panduan menjelaskan Free Tram Zone dan tempat untuk memeriksa tiket serta tarif yang berlaku. Tarif dan jam buka berubah, jadi halaman ini tidak mencantumkannya. Menyeberanglah di lampu lalu lintas dan sisihkan waktu untuk berhenti. | मार्गदर्शिका की स्थानीय टिप्पणियाँ Free Tram Zone समझाती हैं, और बताती हैं कि वर्तमान टिकट तथा किराया कहाँ जाँचें। किराये और खुलने का समय बदलते रहते हैं, इसलिए यह पृष्ठ उन्हें नहीं लिखता। बत्तियों वाले स्थान से सड़क पार कीजिए और रुकने का समय रखिए। | Las notas locales de la guía explican la Free Tram Zone y dónde consultar los billetes y las tarifas actuales. Las tarifas y los horarios de apertura cambian, así que esta página no los cita. Cruza con el semáforo y deja tiempo para detenerte. | Les notes locales du guide expliquent la Free Tram Zone et où vérifier les titres et les tarifs en cours. Les tarifs et les horaires d’ouverture changent, donc cette page ne les cite pas. Traverse au feu et garde du temps pour t’arrêter. | Die Hinweise vor Ort im Guide erklären die Free Tram Zone und wo du aktuelle Tickets und Tarife prüfst. Tarife und Öffnungszeiten ändern sich, deshalb nennt diese Seite sie nicht. Überquere bei der Ampel und lass dir Zeit zum Anhalten. | Le note locali della guida spiegano la Free Tram Zone e dove controllare biglietti e tariffe aggiornati. Tariffe e orari di apertura cambiano, quindi questa pagina non li riporta. Attraversa col semaforo e lascia tempo per fermarti. |
-| `seo.landing.practicalLink` | Open local information | Открыть полезную информацию | 打开本地信息 | 打開本地資訊 | 現地の情報を開く | 현지 정보 열기 | Mở thông tin tại chỗ | Buka informasi setempat | स्थानीय जानकारी खोलिए | Abrir la información local | Ouvrir les informations locales | Hinweise vor Ort öffnen | Apri le informazioni locali |
-| `seo.landing.practicalTitle` | Practical walking information | Практическая информация для прогулки | 步行的实用信息 | 步行時用得上的資訊 | 歩くための実用情報 | 걷기에 필요한 실용 정보 | Thông tin đi bộ thực tế | Informasi berjalan yang praktis | पैदल चलने की व्यावहारिक जानकारी | Información práctica para caminar | Informations pratiques pour marcher | Praktisches zum Gehen | Informazioni pratiche per camminare |
-| `seo.landing.routeBody` | One short loop starts under the clocks at Flinders Street Station, crosses to Federation Square and Hosier Lane, and returns past St Paul’s Cathedral. The route page uses the guide’s own directions. Allow extra time to look. It is one way to walk, not the only way to use the guide. | Короткая петля начинается под часами вокзала Флиндерс-стрит, ведёт к площади Федерации и Хозиер-лейн и возвращается мимо собора Святого Павла. На странице маршрута — те же указания, что и в путеводителе. Оставьте время, чтобы посмотреть вокруг. Это один способ пройтись, а не единственный способ пользоваться путеводителем. | 一条短环线从 Flinders Street 车站的大钟下出发，过到 Federation Square 和 Hosier Lane，再经 St Paul’s 大教堂返回。路线页用的是指南自己的指路。留出额外的时间看一看。这是一种走法，不是使用指南的唯一方式。 | 一條短環線從 Flinders Street 車站的大鐘下出發，走到 Federation Square 和 Hosier Lane，再經 St Paul’s 座堂折返。路線頁用的是指南自己的指路。留出額外的時間張望。這是一種走法，不是使用指南的唯一方式。 | 短い一周の一つは、Flinders Street Stationの時計の下から始まり、Federation SquareとHosier Laneへ渡り、St Paul’s Cathedralの前を戻ります。経路のページは、ガイド自身の道案内を使います。見る時間を余分に見ておきましょう。歩き方の一つであって、ガイドの唯一の使い方ではありません。 | 짧은 한 바퀴 하나는 Flinders Street Station 시계 아래에서 시작해 Federation Square와 Hosier Lane으로 건너고, St Paul’s Cathedral 앞을 지나 돌아와요. 경로 페이지는 가이드 자신의 길 안내를 써요. 둘러볼 시간을 더 두세요. 걷는 방법의 하나일 뿐, 가이드를 쓰는 유일한 방법은 아니에요. | Một vòng ngắn bắt đầu dưới những chiếc đồng hồ ở Ga Flinders Street, băng sang Federation Square và Hosier Lane, rồi quay về qua nhà thờ St Paul. Trang lộ trình dùng chính lời chỉ đường của cẩm nang. Hãy dành thêm thời gian để nhìn. Đó là một cách đi bộ, không phải cách duy nhất để dùng cẩm nang. | Satu putaran pendek dimulai di bawah jam di Stasiun Flinders Street, menyeberang ke Federation Square dan Hosier Lane, lalu kembali melewati Katedral St Paul. Halaman rute memakai petunjuk dari panduan sendiri. Sisihkan waktu lebih untuk melihat-lihat. Itu satu cara berjalan, bukan satu-satunya cara memakai panduan. | एक छोटा चक्कर Flinders Street स्टेशन की घड़ियों के नीचे से शुरू होता है, Federation Square और Hosier Lane तक पार करता है, और St Paul's Cathedral के पास से लौटता है। मार्ग-पृष्ठ मार्गदर्शिका के अपने निर्देश इस्तेमाल करता है। देखने के लिए अतिरिक्त समय रखिए। यह चलने का एक तरीका है। मार्गदर्शिका इस्तेमाल करने का यही एक तरीका नहीं। | Un circuito corto empieza bajo los relojes de la estación Flinders Street, cruza hasta Federation Square y Hosier Lane, y vuelve pasando la catedral de San Pablo. La página del recorrido usa las indicaciones de la propia guía. Deja tiempo de sobra para mirar. Es una forma de caminar, no la única manera de usar la guía. | Une courte boucle part sous les horloges de la gare de Flinders Street, traverse vers Federation Square et Hosier Lane, et revient devant la cathédrale Saint-Paul. La page du parcours reprend les indications du guide lui-même. Garde du temps pour regarder. C’est une façon de marcher, pas la seule façon d’utiliser le guide. | Eine kurze Runde beginnt unter den Uhren am Bahnhof Flinders Street, führt zu Federation Square und Hosier Lane und kommt an der Kathedrale St. Paul vorbei zurück. Die Routenseite nutzt die eigenen Wegangaben des Guides. Lass dir Zeit zum Schauen. Es ist eine Art zu gehen, nicht die einzige Art, den Guide zu nutzen. | Un giro breve parte sotto gli orologi della stazione di Flinders Street, attraversa verso Federation Square e Hosier Lane e torna passando la cattedrale di San Paolo. La pagina del percorso usa le indicazioni della guida stessa. Lascia tempo in più per guardare. È un modo di camminare, non l’unico modo di usare la guida. |
-| `seo.landing.routeLink` | Read the walking route | Читать пешеходный маршрут | 阅读步行路线 | 閱讀這條步行路線 | 歩く経路を読む | 걷는 경로 읽기 | Đọc lộ trình đi bộ | Baca rute berjalan | पैदल मार्ग पढ़िए | Leer el recorrido a pie | Lire le parcours à pied | Den Fußweg lesen | Leggi il percorso a piedi |
-| `seo.landing.routeTitle` | One walking route | Один пеший маршрут | 一条步行路线 | 其中一條步行路線 | 歩く経路の一つ | 걷는 경로 하나 | Một lộ trình đi bộ | Satu rute berjalan | एक पैदल मार्ग | Un recorrido a pie | Un parcours à pied | Ein Fußweg | Un percorso a piedi |
-| `seo.landing.selfGuided` | Self-guided audio and map. Not a booked tour. | Самостоятельные аудио и карта. Это не заказанная экскурсия. | 自助的语音和地图。不是预约的导游带领。 | 自己走的語音和地圖。不是預先訂下、由人帶路的行程。 | 自分のペースで歩く音声と地図です。予約するツアーではありません。 | 스스로 걷는 오디오와 지도예요. 예약 투어가 아니에요. | Âm thanh và bản đồ để tự đi. Không phải chuyến tham quan đặt trước. | Audio dan peta untuk berjalan mandiri. Bukan perjalanan berpemandu yang dipesan. | अपने आप चलने की आवाज़ और नक्शा। कोई आरक्षित दौरा नहीं। | Audio y mapa autoguiados. No es una visita reservada. | Audio et carte en autonomie. Pas une visite réservée. | Selbstgeführtes Audio und Karte. Keine gebuchte Tour. | Audio e mappa autonomi. Non è una visita prenotata. |
-| `seo.landing.title` | An audio guide to Melbourne, in English | Аудиогид по Мельбурну на русском | 墨尔本语音导览，简体中文 | 墨爾本語音導覽，繁體中文 | 日本語で読む、メルボルンの音声ガイド | 한국어로 읽는 멜버른 오디오 가이드 | Cẩm nang âm thanh về Melbourne, bằng tiếng Việt | Panduan audio untuk Melbourne, dalam bahasa Indonesia | मेलबर्न की आवाज़ वाली मार्गदर्शिका, हिंदी में | Una audioguía de Melbourne, en español | Un audioguide de Melbourne, en français | Ein Audioguide für Melbourne, auf Deutsch | Un’audioguida di Melbourne, in italiano |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `seo.landing.audioBody` | Open a place in the guide and tap Listen to the guide. English is read by Jarrah and Russian by Polina. The first play needs a connection; that phone can then play the same recording offline. There is no account to create. | Откройте место в путеводителе и нажмите «Слушать аудиогид». По-английски читает Jarrah, по-русски — Полина. Первое прослушивание требует интернета; затем этот же телефон может воспроизвести запись без сети. Учётная запись не нужна. | 在指南里打开一处地点，点“听导览”。英语由 Jarrah 朗读，俄语由 Polina 朗读。简体中文现在可以在屏幕上阅读；口语录音会在录好之后加上。第一次播放需要联网；之后这台手机就可以离线播放同一段录音。不用注册账号。 | 在指南裡打開一個地點，輕觸「聽導覽」。英文由 Jarrah 朗讀，俄文由 Polina 朗讀。繁體中文目前可以在畫面上閱讀，口述錄音會在錄好之後補上。第一次播放需要連線；其後這支手機就可以離線播放同一段錄音。不必建立帳號。 | ガイドの中で場所を開き、「ガイドを聞く」をタップしてください。英語はJarrahが、ロシア語はPolinaが読んでいます。日本語は今読めます。話される音声は、録音の準備ができてから届きます。最初の再生には接続が必要です。その後は、そのスマホで同じ録音をオフラインでも再生できます。作るアカウントはありません。 | 가이드에서 장소를 열고 「가이드 듣기」를 눌러 주세요. 영어는 Jarrah가, 러시아어는 Polina가 읽어요. 한국어는 지금 읽을 수 있어요. 말로 듣는 음성은 녹음이 준비되면 나와요. 처음 재생할 때는 인터넷 연결이 필요해요. 그다음에는 그 휴대폰에서 같은 녹음을 오프라인으로도 재생할 수 있어요. 만들 계정은 없어요. | Mở một nơi trong cẩm nang và chạm Nghe cẩm nang. Tiếng Anh do Jarrah đọc, tiếng Nga do Polina đọc. Bản tiếng Việt đọc được ngay bây giờ. Phần âm thanh được thêm khi bản ghi sẵn sàng. Lần nghe đầu cần có kết nối. Sau đó chính điện thoại ấy phát lại được bản ghi khi không có mạng. Không có tài khoản nào để tạo. | Buka sebuah tempat di panduan dan ketuk Dengarkan panduan. Bahasa Inggris dibacakan oleh Jarrah dan bahasa Rusia oleh Polina. Bahasa Indonesia dapat dibaca sekarang. Audio ditambahkan ketika rekamannya siap. Pemutaran pertama membutuhkan sambungan. Setelah itu ponsel itu dapat memutar rekaman yang sama tanpa internet. Tidak ada akun yang perlu dibuat. | मार्गदर्शिका में एक स्थान खोलिए और मार्गदर्शिका सुनिए दबाइए। अंग्रेज़ी Jarrah की आवाज़ में है और रूसी Polina की आवाज़ में। हिंदी अभी पढ़ी जा सकती है। आवाज़ तब जोड़ी जाएगी जब रिकॉर्ड तैयार होगा। पहली बार चलाने के लिए इंटरनेट चाहिए। उसके बाद वही फ़ोन उसी रिकॉर्ड को बिना इंटरनेट चला सकता है। कोई खाता बनाना नहीं है। | Abre un lugar en la guía y toca Escuchar la guía. El inglés lo lee Jarrah y el ruso lo lee Polina. El español ya se puede leer; el audio hablado se añade cuando su grabación esté lista. La primera reproducción necesita conexión; después ese teléfono puede volver a reproducir la misma grabación sin conexión. No hace falta crear una cuenta. | Ouvre un lieu dans le guide et touche Écouter le guide. Jarrah lit l’anglais et Polina lit le russe. Le français se lit déjà ; l’audio parlé s’ajoute quand son enregistrement est prêt. La première lecture a besoin d’une connexion ; ce téléphone peut ensuite rejouer le même enregistrement hors ligne. Il n’y a pas de compte à créer. | Öffne einen Ort im Guide und tippe auf Guide anhören. Jarrah liest das Englische, Polina das Russische. Deutsch kannst du jetzt lesen; die gesprochene Aufnahme kommt dazu, wenn sie fertig ist. Das erste Abspielen braucht eine Verbindung; dieses Telefon kann dieselbe Aufnahme danach offline wiedergeben. Ein Konto musst du nicht anlegen. | Apri un luogo nella guida e tocca Ascolta la guida. L’inglese lo legge Jarrah e il russo lo legge Polina. L’italiano si può già leggere; l’audio parlato si aggiunge quando la registrazione è pronta. La prima riproduzione ha bisogno di una connessione; quel telefono può poi riascoltare la stessa registrazione offline. Non c’è un account da creare. | פתחו מקום במדריך והקישו על האזנה למדריך. את האנגלית קורא Jarrah, ואת הרוסית קוראת Polina. את העברית כבר אפשר לקרוא. השמע המדובר יתווסף כשההקלטה תהיה מוכנה. ההשמעה הראשונה צריכה חיבור לרשת. אחר כך הטלפון הזה יכול להשמיע את אותה הקלטה גם בלי רשת. אין צורך לפתוח חשבון. |
+| `seo.landing.audioTitle` | How the audio works | Как устроено аудио | 语音怎样工作 | 語音是怎樣運作的 | 音声の仕組み | 음성은 이렇게 동작해요 | Âm thanh hoạt động thế nào | Cara kerja audio | आवाज़ कैसे काम करती है | Cómo funciona el audio | Comment l’audio fonctionne | Wie das Audio funktioniert | Come funziona l’audio | איך השמע עובד |
+| `seo.landing.coversBody` | Every place on the guide’s map has a short history. There are also chapters on the city’s past, and practical notes on trams and everyday prices. The map, photos and stories open in the guide. | У каждого места на карте путеводителя есть короткая история. Есть главы о прошлом города и практические заметки о трамваях и повседневных ценах. Карта, фотографии и рассказы открываются в путеводителе. | 指南地图上的每一处都有一段短历史。也有关于城市过去的章节，以及有轨电车和日常价格的实用说明。地图、照片和故事在指南里打开。 | 指南地圖上的每一處都有一段短的歷史。另外還有城市過去的章節，以及關於電車和日常價格的實用說明。地圖、照片和故事都在指南裡打開。 | ガイドの地図にあるどの場所にも、短い歴史があります。街の過去の章と、トラムや日々の値段についての実用のメモもあります。地図と写真と物語は、ガイドの中で開きます。 | 가이드 지도의 모든 장소에는 짧은 역사가 있어요. 도시의 과거를 다룬 장과, 트램과 하루 물가에 대한 실용 메모도 있어요. 지도와 사진, 이야기는 가이드 안에서 열려요. | Mỗi nơi trên bản đồ của cẩm nang có một đoạn lịch sử ngắn. Còn có các chương về quá khứ của thành phố, và những ghi chú thực tế về xe điện cùng giá cả hằng ngày. Bản đồ, ảnh và câu chuyện mở trong cẩm nang. | Setiap tempat pada peta panduan memiliki sejarah yang pendek. Ada juga bab tentang masa lalu kota, serta catatan praktis tentang trem dan harga sehari-hari. Peta, foto, dan cerita terbuka di dalam panduan. | मार्गदर्शिका के नक्शे के हर स्थान का एक छोटा इतिहास है। शहर के अतीत के अध्याय भी हैं, और ट्राम तथा रोज़ की कीमतों पर व्यावहारिक टिप्पणियाँ भी। नक्शा, तस्वीरें और कहानियाँ मार्गदर्शिका में खुलती हैं। | Cada lugar del mapa de la guía tiene una historia breve. También hay capítulos sobre el pasado de la ciudad y notas prácticas sobre tranvías y precios de cada día. El mapa, las fotos y los relatos se abren en la guía. | Chaque lieu sur la carte du guide a une courte histoire. Il y a aussi des chapitres sur le passé de la ville, et des notes pratiques sur les trams et les prix du quotidien. La carte, les photos et les récits s’ouvrent dans le guide. | Jeder Ort auf der Karte des Guides hat eine kurze Geschichte. Es gibt auch Kapitel zur Vergangenheit der Stadt und praktische Notizen zu Straßenbahnen und Alltagspreisen. Karte, Fotos und Geschichten öffnen sich im Guide. | Ogni luogo sulla mappa della guida ha una storia breve. Ci sono anche capitoli sul passato della città e note pratiche su tram e prezzi di tutti i giorni. Mappa, foto e storie si aprono nella guida. | לכל מקום במפת המדריך יש היסטוריה קצרה. יש גם פרקים על עברה של העיר, והערות מעשיות על טראמים ועל מחירי היומיום. המפה, התצלומים והסיפורים נפתחים בתוך המדריך. |
+| `seo.landing.coversTitle` | What the guide covers | Что входит в путеводитель | 指南涵盖什么 | 指南裡有什麼 | ガイドに入っているもの | 가이드에 들어 있는 것 | Cẩm nang gồm những gì | Apa yang dicakup panduan | मार्गदर्शिका में क्या है | Qué incluye la guía | Ce que couvre le guide | Was der Guide umfasst | Che cosa copre la guida | מה יש במדריך |
+| `seo.landing.description` | A free self-guided map and audio walk through central Melbourne, made for my mum. Read the stops and listen on your phone. This does not book a person to guide you. | Бесплатный самостоятельный аудиогид и карта центра Мельбурна, собранные для мамы. Читайте остановки и слушайте на телефоне. Это не экскурсия с живым гидом. | 一份免费的墨尔本市中心自助地图和语音步行，做给我妈妈。在手机上读这些站点、听讲解。这里不会为你约一位带路的人。 | 一份免費的墨爾本市中心自助地圖和語音散步，做給我媽媽。在手機上讀站點、聽講解。這裡不會替你約一位帶路的人。 | 母のために作った、メルボルン中心部の無料の自走式マップと音声の散歩です。停留所を読み、スマホで音声を聴けます。案内してくれる人を予約するものではありません。 | 엄마를 위해 만든, 멜버른 도심의 무료 셀프 가이드 지도와 오디오 산책이에요. 들르는 곳의 글을 읽고 휴대폰으로 음성을 들을 수 있어요. 안내해 줄 사람을 예약하는 것이 아니에요. | Bản đồ và cuộc đi bộ có âm thanh, tự hướng dẫn, miễn phí qua trung tâm Melbourne, làm cho mẹ tôi. Hãy đọc các điểm dừng và nghe trên điện thoại. Cẩm nang này không đặt một người để dẫn bạn. | Peta dan jalan kaki dengan audio, mandiri dan gratis, melalui pusat kota Melbourne, dibuat untuk ibu saya. Bacalah perhentiannya dan dengarkan di ponsel. Panduan ini tidak memesan seorang pemandu untuk Anda. | मेरी माँ के लिए बनी, मध्य मेलबर्न से होकर अपने आप चलने की मुफ़्त नक्शा-सैर और आवाज़। पड़ाव पढ़िए और फ़ोन पर सुनिए। यह किसी व्यक्ति को आपको घुमाने के लिए नहीं बुलाती। | Un mapa y un paseo en audio gratuitos y autoguiados por el centro de Melbourne, hechos para mi mamá. Lee las paradas y escucha en el teléfono. Esto no reserva a una persona que te guíe. | Une carte et une promenade audio gratuites et autonomes dans le centre de Melbourne, faites pour ma maman. Lis les arrêts et écoute sur ton téléphone. Cela ne réserve personne pour te guider. | Kostenlose, selbstgeführte Karte und Audio-Runde durch die Innenstadt von Melbourne, gemacht für meine Mama. Lies die Stationen und hör auf dem Telefon zu. Hier wird niemand gebucht, der dich führt. | Una mappa e una passeggiata audio gratuite e autonome nel centro di Melbourne, fatte per mia mamma. Leggi le tappe e ascolta sul telefono. Questo non prenota una persona che ti faccia da guida. | מפה והליכה קולית חינמיות, בקצב שלכם, דרך מרכז מלבורן. הכנתי אותן לאמא שלי. קראו את התחנות והאזינו בטלפון. זה לא מזמין אדם שילווה אתכם. |
+| `seo.landing.heading` | An audio guide to Melbourne, in English | Аудиогид по Мельбурну на русском | 墨尔本语音导览，简体中文 | 墨爾本語音導覽，繁體中文 | 日本語で読む、メルボルンの音声ガイド | 한국어로 읽는 멜버른 오디오 가이드 | Cẩm nang âm thanh về Melbourne, bằng tiếng Việt | Panduan audio untuk Melbourne, dalam bahasa Indonesia | मेलबर्न की आवाज़ वाली मार्गदर्शिका, हिंदी में | Una audioguía de Melbourne, en español | Un audioguide de Melbourne, en français | Ein Audioguide für Melbourne, auf Deutsch | Un’audioguida di Melbourne, in italiano | מדריך קולי למלבורן, בעברית |
+| `seo.landing.imageAlt` | Illustrated older mother exploring Melbourne with her phone and audio guide, beside Flinders Street Station and a green tram. | Иллюстрация: пожилая мама гуляет по Мельбурну с телефоном и аудиогидом, рядом вокзал Флиндерс-стрит и зелёный трамвай. | 插图：一位年长的母亲拿着手机和语音导览在墨尔本走走，旁边是 Flinders Street 车站和一辆绿色有轨电车。 | 插圖：一位年長的母親拿著手機和語音導覽在墨爾本走走，旁邊是 Flinders Street 車站和一輛綠色電車。 | 年配の母が、スマホと音声ガイドを手にメルボルンを歩いているイラスト。そばにFlinders Street Stationと緑のトラムがあります。 | 연세 있는 엄마가 휴대폰과 오디오 가이드를 들고 멜버른을 걷는 일러스트. 옆에는 Flinders Street Station과 초록색 트램이 있어요. | Minh họa một người mẹ lớn tuổi khám phá Melbourne với điện thoại và cẩm nang âm thanh, bên Ga Flinders Street và một xe điện màu xanh. | Ilustrasi seorang ibu yang lebih tua menjelajahi Melbourne dengan ponsel dan panduan audionya, di samping Stasiun Flinders Street dan sebuah trem hijau. | चित्र में एक बड़ी उम्र की माँ अपने फ़ोन और आवाज़ वाली मार्गदर्शिका के साथ मेलबर्न घूम रही हैं, Flinders Street स्टेशन और एक हरी ट्राम के पास। | Ilustración de una madre mayor que recorre Melbourne con su teléfono y una audioguía, junto a la estación Flinders Street y un tranvía verde. | Illustration d’une mère plus âgée qui explore Melbourne avec son téléphone et un audioguide, à côté de la gare de Flinders Street et d’un tram vert. | Zeichnung einer älteren Mutter, die Melbourne mit ihrem Telefon und einem Audioguide erkundet, neben dem Bahnhof Flinders Street und einer grünen Straßenbahn. | Illustrazione di una madre anziana che esplora Melbourne con il telefono e un’audioguida, accanto alla stazione di Flinders Street e a un tram verde. | איור של אם מבוגרת שמטיילת במלבורן עם הטלפון והמדריך הקולי שלה, ליד תחנת Flinders Street וטראם ירוק. |
+| `seo.landing.lede` | This guide was made for my mum, so we could walk Melbourne’s city centre together with a map, short stories and audio on her phone. You can use it the same way. It is not a tour you reserve, and nobody will meet you at the station. | Этот путеводитель сделан для мамы, чтобы можно было вместе гулять по центру Мельбурна: карта, короткие рассказы и аудио на её телефоне. Им можно пользоваться так же. Это не экскурсия по записи, и у вокзала вас никто не встречает. | 这份指南是做给我妈妈的，这样我们可以一起走墨尔本市中心：她的手机上有地图、短短的故事和语音。你也可以这样用。它是自助的，不是要预约的游览，也不会有人在车站等你。 | 這份指南是做給我媽媽的，好讓我們可以一起走墨爾本市中心：她的手機上有地圖、短篇故事和語音。你也可以照這樣自己走。它不是一趟要預訂的觀光，車站也不會有人來接你。 | このガイドは母のために作りました。地図と短い話と、母のスマホの音声があれば、一緒にメルボルンの中心部を歩けます。あなたも同じように使えます。予約するツアーではなく、駅で誰かが待っているわけでもありません。 | 이 가이드는 엄마를 위해 만들었어요. 지도와 짧은 이야기, 엄마 휴대폰 속 오디오가 있으면 함께 멜버른 도심을 걸을 수 있어요. 같은 방식으로 쓰시면 돼요. 예약하는 투어가 아니고, 역에서 누군가 기다리고 있지도 않아요. | Cẩm nang này được làm cho mẹ tôi, để chúng tôi cùng đi bộ qua trung tâm Melbourne với một bản đồ, những câu chuyện ngắn và âm thanh trên điện thoại của mẹ. Bạn cũng có thể dùng theo cách ấy. Đây không phải một chuyến tham quan bạn đặt trước, và không có ai đợi bạn ở nhà ga. | Panduan ini dibuat untuk ibu saya, supaya kami dapat berjalan bersama di pusat kota Melbourne dengan peta, cerita pendek, dan audio di ponsel beliau. Anda dapat memakainya dengan cara yang sama. Ini bukan perjalanan yang Anda pesan, dan tidak ada yang akan menemui Anda di stasiun. | यह मार्गदर्शिका मैंने अपनी माँ के लिए बनाई, ताकि हम मेलबर्न के शहर के बीच का हिस्सा साथ चल सकें, नक्शे, छोटी कहानियों और उनके फ़ोन पर आवाज़ के साथ। आप भी इसे इसी तरह इस्तेमाल कर सकते हैं। यह कोई ऐसा दौरा नहीं जिसे आप पहले से ठहराते हैं, और स्टेशन पर कोई आपसे मिलने नहीं आएगा। | Esta guía la hice para mi mamá, para que pudiéramos recorrer juntos el centro de Melbourne con un mapa, relatos cortos y audio en su teléfono. Tú puedes usarla del mismo modo. No es una visita que se reserva, y nadie te esperará en la estación. | J’ai fait ce guide pour ma maman, pour que nous puissions marcher ensemble dans le centre de Melbourne, avec une carte, de courts récits et l’audio sur son téléphone. Tu peux t’en servir de la même façon. Ce n’est pas une visite que l’on réserve, et personne ne viendra te chercher à la gare. | Diesen Guide habe ich für meine Mama gemacht, damit wir die Innenstadt von Melbourne zusammen gehen konnten, mit Karte, kurzen Geschichten und Audio auf ihrem Telefon. Du kannst ihn genauso nutzen. Es ist keine Tour, die du buchst, und niemand trifft dich am Bahnhof. | Questa guida l’ho fatta per mia mamma, così potevamo camminare insieme nel centro di Melbourne, con una mappa, storie brevi e l’audio sul suo telefono. Puoi usarla allo stesso modo. Non è una visita che si prenota, e nessuno ti verrà incontro in stazione. | את המדריך הזה הכנתי לאמא שלי, כדי שנוכל ללכת יחד במרכז מלבורן, עם מפה, סיפורים קצרים ושמע בטלפון שלה. גם אתם יכולים להשתמש בו כך. זו לא סיור שמזמינים מראש, ואף אחד לא יחכה לכם בתחנה. |
+| `seo.landing.open` | Open the guide | Открыть путеводитель | 打开指南 | 打開指南 | ガイドを開く | 가이드 열기 | Mở cẩm nang | Buka panduan | मार्गदर्शिका खोलिए | Abrir la guía | Ouvrir le guide | Guide öffnen | Apri la guida | פתיחת המדריך |
+| `seo.landing.practicalBody` | The guide’s local notes explain the Free Tram Zone and where to check current tickets and fares. Fares and opening hours change, so this page does not quote them. Cross at the lights and leave time to stop. | В заметках путеводителя объясняется бесплатная трамвайная зона и где проверить актуальные билеты и тарифы. Тарифы и часы работы меняются, поэтому здесь они не указаны. Переходите дорогу на светофоре и оставьте время на остановки. | 指南里的本地说明解释 Free Tram Zone，以及到哪里查看现行车票和票价。票价和开放时间会变，所以本页不引用它们。在红绿灯处过马路，并留出停下的时间。 | 指南裡的本地說明解釋 Free Tram Zone，以及到哪裡查看現行的車票和車費。車費和開放時間會變，所以這一頁不引用它們。請在紅綠燈處過馬路，並留出停下來看的時間。 | ガイドの現地メモは、Free Tram Zoneと、今の切符と運賃をどこで確認するかを説明しています。運賃と開館時間は変わるので、このページには書いてありません。信号を渡り、立ち止まる時間を残しておきましょう。 | 가이드의 현지 메모는 Free Tram Zone과, 지금 표와 요금을 어디서 확인하는지를 설명해요. 요금과 개장 시간은 바뀌므로 이 페이지에는 적지 않아요. 신호등에서 건너고, 멈출 시간을 남겨 두세요. | Phần ghi chú tại chỗ của cẩm nang giải thích Free Tram Zone và chỗ để kiểm vé cùng giá vé hiện hành. Giá vé và giờ mở cửa hay đổi, nên trang này không trích chúng. Hãy băng đường ở đèn tín hiệu và dành thời gian để dừng lại. | Catatan setempat dalam panduan menjelaskan Free Tram Zone dan tempat untuk memeriksa tiket serta tarif yang berlaku. Tarif dan jam buka berubah, jadi halaman ini tidak mencantumkannya. Menyeberanglah di lampu lalu lintas dan sisihkan waktu untuk berhenti. | मार्गदर्शिका की स्थानीय टिप्पणियाँ Free Tram Zone समझाती हैं, और बताती हैं कि वर्तमान टिकट तथा किराया कहाँ जाँचें। किराये और खुलने का समय बदलते रहते हैं, इसलिए यह पृष्ठ उन्हें नहीं लिखता। बत्तियों वाले स्थान से सड़क पार कीजिए और रुकने का समय रखिए। | Las notas locales de la guía explican la Free Tram Zone y dónde consultar los billetes y las tarifas actuales. Las tarifas y los horarios de apertura cambian, así que esta página no los cita. Cruza con el semáforo y deja tiempo para detenerte. | Les notes locales du guide expliquent la Free Tram Zone et où vérifier les titres et les tarifs en cours. Les tarifs et les horaires d’ouverture changent, donc cette page ne les cite pas. Traverse au feu et garde du temps pour t’arrêter. | Die Hinweise vor Ort im Guide erklären die Free Tram Zone und wo du aktuelle Tickets und Tarife prüfst. Tarife und Öffnungszeiten ändern sich, deshalb nennt diese Seite sie nicht. Überquere bei der Ampel und lass dir Zeit zum Anhalten. | Le note locali della guida spiegano la Free Tram Zone e dove controllare biglietti e tariffe aggiornati. Tariffe e orari di apertura cambiano, quindi questa pagina non li riporta. Attraversa col semaforo e lascia tempo per fermarti. | ההערות המקומיות במדריך מסבירות את ה-Free Tram Zone, ואיפה בודקים כרטיסים ומחירים עדכניים. מחירים ושעות פתיחה משתנים, ולכן העמוד הזה לא מצטט אותם. חצו ברמזור, והשאירו זמן לעצור. |
+| `seo.landing.practicalLink` | Open local information | Открыть полезную информацию | 打开本地信息 | 打開本地資訊 | 現地の情報を開く | 현지 정보 열기 | Mở thông tin tại chỗ | Buka informasi setempat | स्थानीय जानकारी खोलिए | Abrir la información local | Ouvrir les informations locales | Hinweise vor Ort öffnen | Apri le informazioni locali | פתיחת המידע המקומי |
+| `seo.landing.practicalTitle` | Practical walking information | Практическая информация для прогулки | 步行的实用信息 | 步行時用得上的資訊 | 歩くための実用情報 | 걷기에 필요한 실용 정보 | Thông tin đi bộ thực tế | Informasi berjalan yang praktis | पैदल चलने की व्यावहारिक जानकारी | Información práctica para caminar | Informations pratiques pour marcher | Praktisches zum Gehen | Informazioni pratiche per camminare | מידע מעשי להליכה |
+| `seo.landing.routeBody` | One short loop starts under the clocks at Flinders Street Station, crosses to Federation Square and Hosier Lane, and returns past St Paul’s Cathedral. The route page uses the guide’s own directions. Allow extra time to look. It is one way to walk, not the only way to use the guide. | Короткая петля начинается под часами вокзала Флиндерс-стрит, ведёт к площади Федерации и Хозиер-лейн и возвращается мимо собора Святого Павла. На странице маршрута — те же указания, что и в путеводителе. Оставьте время, чтобы посмотреть вокруг. Это один способ пройтись, а не единственный способ пользоваться путеводителем. | 一条短环线从 Flinders Street 车站的大钟下出发，过到 Federation Square 和 Hosier Lane，再经 St Paul’s 大教堂返回。路线页用的是指南自己的指路。留出额外的时间看一看。这是一种走法，不是使用指南的唯一方式。 | 一條短環線從 Flinders Street 車站的大鐘下出發，走到 Federation Square 和 Hosier Lane，再經 St Paul’s 座堂折返。路線頁用的是指南自己的指路。留出額外的時間張望。這是一種走法，不是使用指南的唯一方式。 | 短い一周の一つは、Flinders Street Stationの時計の下から始まり、Federation SquareとHosier Laneへ渡り、St Paul’s Cathedralの前を戻ります。経路のページは、ガイド自身の道案内を使います。見る時間を余分に見ておきましょう。歩き方の一つであって、ガイドの唯一の使い方ではありません。 | 짧은 한 바퀴 하나는 Flinders Street Station 시계 아래에서 시작해 Federation Square와 Hosier Lane으로 건너고, St Paul’s Cathedral 앞을 지나 돌아와요. 경로 페이지는 가이드 자신의 길 안내를 써요. 둘러볼 시간을 더 두세요. 걷는 방법의 하나일 뿐, 가이드를 쓰는 유일한 방법은 아니에요. | Một vòng ngắn bắt đầu dưới những chiếc đồng hồ ở Ga Flinders Street, băng sang Federation Square và Hosier Lane, rồi quay về qua nhà thờ St Paul. Trang lộ trình dùng chính lời chỉ đường của cẩm nang. Hãy dành thêm thời gian để nhìn. Đó là một cách đi bộ, không phải cách duy nhất để dùng cẩm nang. | Satu putaran pendek dimulai di bawah jam di Stasiun Flinders Street, menyeberang ke Federation Square dan Hosier Lane, lalu kembali melewati Katedral St Paul. Halaman rute memakai petunjuk dari panduan sendiri. Sisihkan waktu lebih untuk melihat-lihat. Itu satu cara berjalan, bukan satu-satunya cara memakai panduan. | एक छोटा चक्कर Flinders Street स्टेशन की घड़ियों के नीचे से शुरू होता है, Federation Square और Hosier Lane तक पार करता है, और St Paul's Cathedral के पास से लौटता है। मार्ग-पृष्ठ मार्गदर्शिका के अपने निर्देश इस्तेमाल करता है। देखने के लिए अतिरिक्त समय रखिए। यह चलने का एक तरीका है। मार्गदर्शिका इस्तेमाल करने का यही एक तरीका नहीं। | Un circuito corto empieza bajo los relojes de la estación Flinders Street, cruza hasta Federation Square y Hosier Lane, y vuelve pasando la catedral de San Pablo. La página del recorrido usa las indicaciones de la propia guía. Deja tiempo de sobra para mirar. Es una forma de caminar, no la única manera de usar la guía. | Une courte boucle part sous les horloges de la gare de Flinders Street, traverse vers Federation Square et Hosier Lane, et revient devant la cathédrale Saint-Paul. La page du parcours reprend les indications du guide lui-même. Garde du temps pour regarder. C’est une façon de marcher, pas la seule façon d’utiliser le guide. | Eine kurze Runde beginnt unter den Uhren am Bahnhof Flinders Street, führt zu Federation Square und Hosier Lane und kommt an der Kathedrale St. Paul vorbei zurück. Die Routenseite nutzt die eigenen Wegangaben des Guides. Lass dir Zeit zum Schauen. Es ist eine Art zu gehen, nicht die einzige Art, den Guide zu nutzen. | Un giro breve parte sotto gli orologi della stazione di Flinders Street, attraversa verso Federation Square e Hosier Lane e torna passando la cattedrale di San Paolo. La pagina del percorso usa le indicazioni della guida stessa. Lascia tempo in più per guardare. È un modo di camminare, non l’unico modo di usare la guida. | לולאה קצרה אחת מתחילה מתחת לשעונים בתחנת Flinders Street, חוצה אל Federation Square ואל Hosier Lane, וחוזרת על פני קתדרלת St Paul’s. עמוד המסלול משתמש בהנחיות של המדריך עצמו. השאירו זמן נוסף להסתכל. זו דרך אחת ללכת, לא הדרך היחידה להשתמש במדריך. |
+| `seo.landing.routeLink` | Read the walking route | Читать пешеходный маршрут | 阅读步行路线 | 閱讀這條步行路線 | 歩く経路を読む | 걷는 경로 읽기 | Đọc lộ trình đi bộ | Baca rute berjalan | पैदल मार्ग पढ़िए | Leer el recorrido a pie | Lire le parcours à pied | Den Fußweg lesen | Leggi il percorso a piedi | לקריאת מסלול ההליכה |
+| `seo.landing.routeTitle` | One walking route | Один пеший маршрут | 一条步行路线 | 其中一條步行路線 | 歩く経路の一つ | 걷는 경로 하나 | Một lộ trình đi bộ | Satu rute berjalan | एक पैदल मार्ग | Un recorrido a pie | Un parcours à pied | Ein Fußweg | Un percorso a piedi | מסלול הליכה אחד |
+| `seo.landing.selfGuided` | Self-guided audio and map. Not a booked tour. | Самостоятельные аудио и карта. Это не заказанная экскурсия. | 自助的语音和地图。不是预约的导游带领。 | 自己走的語音和地圖。不是預先訂下、由人帶路的行程。 | 自分のペースで歩く音声と地図です。予約するツアーではありません。 | 스스로 걷는 오디오와 지도예요. 예약 투어가 아니에요. | Âm thanh và bản đồ để tự đi. Không phải chuyến tham quan đặt trước. | Audio dan peta untuk berjalan mandiri. Bukan perjalanan berpemandu yang dipesan. | अपने आप चलने की आवाज़ और नक्शा। कोई आरक्षित दौरा नहीं। | Audio y mapa autoguiados. No es una visita reservada. | Audio et carte en autonomie. Pas une visite réservée. | Selbstgeführtes Audio und Karte. Keine gebuchte Tour. | Audio e mappa autonomi. Non è una visita prenotata. | שמע ומפה להליכה עצמאית. לא סיור שהוזמן מראש. |
+| `seo.landing.title` | An audio guide to Melbourne, in English | Аудиогид по Мельбурну на русском | 墨尔本语音导览，简体中文 | 墨爾本語音導覽，繁體中文 | 日本語で読む、メルボルンの音声ガイド | 한국어로 읽는 멜버른 오디오 가이드 | Cẩm nang âm thanh về Melbourne, bằng tiếng Việt | Panduan audio untuk Melbourne, dalam bahasa Indonesia | मेलबर्न की आवाज़ वाली मार्गदर्शिका, हिंदी में | Una audioguía de Melbourne, en español | Un audioguide de Melbourne, en français | Ein Audioguide für Melbourne, auf Deutsch | Un’audioguida di Melbourne, in italiano | מדריך קולי למלבורן, בעברית |
 
 ### seo.route
 
-| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `seo.route.back` | About this guide | Об этом путеводителе | 关于这份指南 | 關於這份指南 | このガイドについて | 이 가이드에 대해 | Về cẩm nang này | Tentang panduan ini | इस मार्गदर्शिका के बारे में | Sobre esta guía | À propos de ce guide | Über diesen Guide | Su questa guida |
-| `seo.route.description` | A self-guided loop from Flinders Street Station past Federation Square, Hosier Lane and St Paul’s Cathedral. The directions are the guide’s own words. Walking the streets does not need a ticket. | Самостоятельная прогулка от вокзала Флиндерс-стрит мимо площади Федерации, Хозиер-лейн и собора Святого Павла. Указания совпадают с текстом путеводителя. Чтобы идти по улицам, билет не нужен. | 一条从 Flinders Street 车站出发、经过 Federation Square、Hosier Lane 和 St Paul’s 大教堂的自助环线。指路是指南自己的话。在街上走不需要车票。 | 一條從 Flinders Street 車站出發，經過 Federation Square、Hosier Lane 和 St Paul’s 座堂的自助環線。指路是指南自己的說法。在街上走不需要車票。 | Flinders Street Stationから、Federation Square、Hosier Lane、St Paul’s Cathedralを回る自走の一周です。道案内はガイド自身の言葉です。通りを歩くのに切符は要りません。 | Flinders Street Station에서 Federation Square, Hosier Lane, St Paul’s Cathedral을 도는 셀프 가이드 한 바퀴예요. 길 안내는 가이드 자신의 말이에요. 거리를 걷는 데 표는 필요 없어요. | Một vòng tự hướng dẫn từ Ga Flinders Street qua Federation Square, Hosier Lane và nhà thờ St Paul. Lời chỉ đường là chính chữ của cẩm nang. Đi bộ trên phố không cần vé. | Satu putaran mandiri dari Stasiun Flinders Street melewati Federation Square, Hosier Lane, dan Katedral St Paul. Petunjuknya adalah kata-kata panduan sendiri. Berjalan di jalanan tidak memerlukan tiket. | Flinders Street स्टेशन से Federation Square, Hosier Lane और St Paul's Cathedral तक अपने आप चलने का एक चक्कर। निर्देश मार्गदर्शिका के अपने शब्द हैं। सड़कों पर पैदल चलने के लिए टिकट नहीं चाहिए। | Un circuito autoguiado desde la estación Flinders Street, pasando por Federation Square, Hosier Lane y la catedral de San Pablo. Las indicaciones son las palabras de la propia guía. Caminar por las calles no requiere billete. | Une boucle autonome depuis la gare de Flinders Street, par Federation Square, Hosier Lane et la cathédrale Saint-Paul. Les indications sont les mots du guide lui-même. Marcher dans les rues ne demande pas de billet. | Eine selbstgeführte Runde vom Bahnhof Flinders Street an Federation Square, Hosier Lane und der Kathedrale St. Paul vorbei. Die Wegangaben sind die eigenen Worte des Guides. Durch die Straßen zu gehen braucht kein Ticket. | Un giro autonomo dalla stazione di Flinders Street, oltre Federation Square, Hosier Lane e la cattedrale di San Paolo. Le indicazioni sono le parole della guida stessa. Camminare per le strade non richiede un biglietto. |
-| `seo.route.directionsTitle` | Directions | Как идти | 怎么走 | 怎麼走 | 道案内 | 길 안내 | Chỉ đường | Petunjuk | दिशा | Indicaciones | Indications | Weg | Indicazioni |
-| `seo.route.heading` | A walking route through central Melbourne | Пешеходный маршрут по центру Мельбурна | 一条穿过墨尔本市中心的步行路线 | 一條走過墨爾本市中心的步行路線 | メルボルン中心部を歩く経路 | 멜버른 도심을 걷는 경로 | Một lộ trình đi bộ qua trung tâm Melbourne | Satu rute berjalan melalui pusat kota Melbourne | केंद्रीय मेलबर्न से होकर एक पैदल मार्ग | Un recorrido a pie por el centro de Melbourne | Un parcours à pied dans le centre de Melbourne | Ein Fußweg durch die Innenstadt von Melbourne | Un percorso a piedi nel centro di Melbourne |
-| `seo.route.note` | This page follows the same short loop as the guide. The directions below are the guide’s own wording. It does not give a duration, a fare or opening hours. | Эта страница повторяет короткую петлю из путеводителя. Указания ниже — его же текст. Здесь нет длительности, цены проезда и часов работы. | 本页跟随指南里的同一条短环线。下面的指路是指南自己的措辞。这里不给出时长、票价或开放时间。 | 這一頁跟著指南裡的同一條短環線。下面的指路是指南自己的措辭。這裡不提供時長、車費或開放時間。 | このページは、ガイドと同じ短い一周をたどります。下の道案内は、ガイド自身の文言です。所要時間も、運賃も、開館時間も書いてありません。 | 이 페이지는 가이드와 같은 짧은 한 바퀴를 따라가요. 아래 길 안내는 가이드 자신의 문장이에요. 소요 시간도, 요금도, 개장 시간도 적혀 있지 않아요. | Trang này đi theo cùng vòng ngắn như trong cẩm nang. Lời chỉ đường bên dưới là chính cách diễn đạt của cẩm nang. Trang không đưa thời lượng, giá vé hay giờ mở cửa. | Halaman ini mengikuti putaran pendek yang sama dengan panduan. Petunjuk di bawah adalah rumusan dari panduan sendiri. Halaman ini tidak memberi durasi, tarif, atau jam buka. | यह पृष्ठ मार्गदर्शिका वाले उसी छोटे चक्कर पर चलता है। नीचे के निर्देश मार्गदर्शिका की अपनी भाषा हैं। यह पृष्ठ न अवधि बताता है, न किराया, न खुलने का समय। | Esta página sigue el mismo circuito corto de la guía. Las indicaciones de abajo son el texto de la propia guía. No da una duración, una tarifa ni un horario de apertura. | Cette page suit la même courte boucle que le guide. Les indications ci-dessous sont le texte du guide lui-même. Elle ne donne ni durée, ni tarif, ni horaires d’ouverture. | Diese Seite folgt derselben kurzen Runde wie der Guide. Die Wegangaben unten sind sein eigener Text. Sie nennt keine Dauer, keinen Fahrpreis und keine Öffnungszeiten. | Questa pagina segue lo stesso giro breve della guida. Le indicazioni qui sotto sono il testo della guida stessa. Non dà una durata, una tariffa né orari di apertura. |
-| `seo.route.stopsTitle` | Stops | Остановки | 站点 | 站點 | 停留所 | 들르는 곳 | Các điểm dừng | Perhentian | पड़ाव | Paradas | Arrêts | Stationen | Tappe |
-| `seo.route.title` | A walking route through central Melbourne | Пешеходный маршрут по центру Мельбурна | 一条穿过墨尔本市中心的步行路线 | 一條走過墨爾本市中心的步行路線 | メルボルン中心部を歩く経路 | 멜버른 도심을 걷는 경로 | Một lộ trình đi bộ qua trung tâm Melbourne | Satu rute berjalan melalui pusat kota Melbourne | केंद्रीय मेलबर्न से होकर एक पैदल मार्ग | Un recorrido a pie por el centro de Melbourne | Un parcours à pied dans le centre de Melbourne | Ein Fußweg durch die Innenstadt von Melbourne | Un percorso a piedi nel centro di Melbourne |
+| Key | English | Русский | 简体中文 | 繁體中文 | 日本語 | 한국어 | Tiếng Việt | Bahasa Indonesia | हिन्दी | Español | Français | Deutsch | Italiano | עברית |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `seo.route.back` | About this guide | Об этом путеводителе | 关于这份指南 | 關於這份指南 | このガイドについて | 이 가이드에 대해 | Về cẩm nang này | Tentang panduan ini | इस मार्गदर्शिका के बारे में | Sobre esta guía | À propos de ce guide | Über diesen Guide | Su questa guida | על המדריך הזה |
+| `seo.route.description` | A self-guided loop from Flinders Street Station past Federation Square, Hosier Lane and St Paul’s Cathedral. The directions are the guide’s own words. Walking the streets does not need a ticket. | Самостоятельная прогулка от вокзала Флиндерс-стрит мимо площади Федерации, Хозиер-лейн и собора Святого Павла. Указания совпадают с текстом путеводителя. Чтобы идти по улицам, билет не нужен. | 一条从 Flinders Street 车站出发、经过 Federation Square、Hosier Lane 和 St Paul’s 大教堂的自助环线。指路是指南自己的话。在街上走不需要车票。 | 一條從 Flinders Street 車站出發，經過 Federation Square、Hosier Lane 和 St Paul’s 座堂的自助環線。指路是指南自己的說法。在街上走不需要車票。 | Flinders Street Stationから、Federation Square、Hosier Lane、St Paul’s Cathedralを回る自走の一周です。道案内はガイド自身の言葉です。通りを歩くのに切符は要りません。 | Flinders Street Station에서 Federation Square, Hosier Lane, St Paul’s Cathedral을 도는 셀프 가이드 한 바퀴예요. 길 안내는 가이드 자신의 말이에요. 거리를 걷는 데 표는 필요 없어요. | Một vòng tự hướng dẫn từ Ga Flinders Street qua Federation Square, Hosier Lane và nhà thờ St Paul. Lời chỉ đường là chính chữ của cẩm nang. Đi bộ trên phố không cần vé. | Satu putaran mandiri dari Stasiun Flinders Street melewati Federation Square, Hosier Lane, dan Katedral St Paul. Petunjuknya adalah kata-kata panduan sendiri. Berjalan di jalanan tidak memerlukan tiket. | Flinders Street स्टेशन से Federation Square, Hosier Lane और St Paul's Cathedral तक अपने आप चलने का एक चक्कर। निर्देश मार्गदर्शिका के अपने शब्द हैं। सड़कों पर पैदल चलने के लिए टिकट नहीं चाहिए। | Un circuito autoguiado desde la estación Flinders Street, pasando por Federation Square, Hosier Lane y la catedral de San Pablo. Las indicaciones son las palabras de la propia guía. Caminar por las calles no requiere billete. | Une boucle autonome depuis la gare de Flinders Street, par Federation Square, Hosier Lane et la cathédrale Saint-Paul. Les indications sont les mots du guide lui-même. Marcher dans les rues ne demande pas de billet. | Eine selbstgeführte Runde vom Bahnhof Flinders Street an Federation Square, Hosier Lane und der Kathedrale St. Paul vorbei. Die Wegangaben sind die eigenen Worte des Guides. Durch die Straßen zu gehen braucht kein Ticket. | Un giro autonomo dalla stazione di Flinders Street, oltre Federation Square, Hosier Lane e la cattedrale di San Paolo. Le indicazioni sono le parole della guida stessa. Camminare per le strade non richiede un biglietto. | לולאה עצמאית מתחנת Flinders Street, דרך Federation Square, Hosier Lane וקתדרלת St Paul’s. ההנחיות הן המילים של המדריך עצמו. הליכה ברחובות לא דורשת כרטיס. |
+| `seo.route.directionsTitle` | Directions | Как идти | 怎么走 | 怎麼走 | 道案内 | 길 안내 | Chỉ đường | Petunjuk | दिशा | Indicaciones | Indications | Weg | Indicazioni | איך הולכים |
+| `seo.route.heading` | A walking route through central Melbourne | Пешеходный маршрут по центру Мельбурна | 一条穿过墨尔本市中心的步行路线 | 一條走過墨爾本市中心的步行路線 | メルボルン中心部を歩く経路 | 멜버른 도심을 걷는 경로 | Một lộ trình đi bộ qua trung tâm Melbourne | Satu rute berjalan melalui pusat kota Melbourne | केंद्रीय मेलबर्न से होकर एक पैदल मार्ग | Un recorrido a pie por el centro de Melbourne | Un parcours à pied dans le centre de Melbourne | Ein Fußweg durch die Innenstadt von Melbourne | Un percorso a piedi nel centro di Melbourne | מסלול הליכה דרך מרכז מלבורן |
+| `seo.route.note` | This page follows the same short loop as the guide. The directions below are the guide’s own wording. It does not give a duration, a fare or opening hours. | Эта страница повторяет короткую петлю из путеводителя. Указания ниже — его же текст. Здесь нет длительности, цены проезда и часов работы. | 本页跟随指南里的同一条短环线。下面的指路是指南自己的措辞。这里不给出时长、票价或开放时间。 | 這一頁跟著指南裡的同一條短環線。下面的指路是指南自己的措辭。這裡不提供時長、車費或開放時間。 | このページは、ガイドと同じ短い一周をたどります。下の道案内は、ガイド自身の文言です。所要時間も、運賃も、開館時間も書いてありません。 | 이 페이지는 가이드와 같은 짧은 한 바퀴를 따라가요. 아래 길 안내는 가이드 자신의 문장이에요. 소요 시간도, 요금도, 개장 시간도 적혀 있지 않아요. | Trang này đi theo cùng vòng ngắn như trong cẩm nang. Lời chỉ đường bên dưới là chính cách diễn đạt của cẩm nang. Trang không đưa thời lượng, giá vé hay giờ mở cửa. | Halaman ini mengikuti putaran pendek yang sama dengan panduan. Petunjuk di bawah adalah rumusan dari panduan sendiri. Halaman ini tidak memberi durasi, tarif, atau jam buka. | यह पृष्ठ मार्गदर्शिका वाले उसी छोटे चक्कर पर चलता है। नीचे के निर्देश मार्गदर्शिका की अपनी भाषा हैं। यह पृष्ठ न अवधि बताता है, न किराया, न खुलने का समय। | Esta página sigue el mismo circuito corto de la guía. Las indicaciones de abajo son el texto de la propia guía. No da una duración, una tarifa ni un horario de apertura. | Cette page suit la même courte boucle que le guide. Les indications ci-dessous sont le texte du guide lui-même. Elle ne donne ni durée, ni tarif, ni horaires d’ouverture. | Diese Seite folgt derselben kurzen Runde wie der Guide. Die Wegangaben unten sind sein eigener Text. Sie nennt keine Dauer, keinen Fahrpreis und keine Öffnungszeiten. | Questa pagina segue lo stesso giro breve della guida. Le indicazioni qui sotto sono il testo della guida stessa. Non dà una durata, una tariffa né orari di apertura. | העמוד הזה הולך אחרי אותה לולאה קצרה שבמדריך. ההנחיות למטה הן הניסוח של המדריך עצמו. אין כאן משך, מחיר נסיעה או שעות פתיחה. |
+| `seo.route.stopsTitle` | Stops | Остановки | 站点 | 站點 | 停留所 | 들르는 곳 | Các điểm dừng | Perhentian | पड़ाव | Paradas | Arrêts | Stationen | Tappe | תחנות |
+| `seo.route.title` | A walking route through central Melbourne | Пешеходный маршрут по центру Мельбурна | 一条穿过墨尔本市中心的步行路线 | 一條走過墨爾本市中心的步行路線 | メルボルン中心部を歩く経路 | 멜버른 도심을 걷는 경로 | Một lộ trình đi bộ qua trung tâm Melbourne | Satu rute berjalan melalui pusat kota Melbourne | केंद्रीय मेलबर्न से होकर एक पैदल मार्ग | Un recorrido a pie por el centro de Melbourne | Un parcours à pied dans le centre de Melbourne | Ein Fußweg durch die Innenstadt von Melbourne | Un percorso a piedi nel centro di Melbourne | מסלול הליכה דרך מרכז מלבורן |

@@ -4,7 +4,13 @@
 @font-face{font-family:DM Sans;src:url(./assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:DM Serif Text;src:url(./assets/fonts/dm-serif-text-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:DM Serif Text;src:url(./assets/fonts/dm-serif-text-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-:root{--paper:#f9f8f2;--panel:#fffefa;--ink:#243e33;--muted:#687168;--rust:#af522f;--line:#dcded1;--serif:'DM Serif Text', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;--sans:'DM Sans', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif;color-scheme:light}
+@font-face{font-family:"Noto Sans Hebrew";src:url(./assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Noto Sans Hebrew";src:url(./assets/fonts/noto-sans-hebrew-hebrew-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Noto Sans Hebrew";src:url(./assets/fonts/noto-sans-hebrew-hebrew-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Noto Sans Hebrew";src:url(./assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Noto Serif Hebrew";src:url(./assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Noto Serif Hebrew";src:url(./assets/fonts/noto-serif-hebrew-hebrew-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+:root{--paper:#f9f8f2;--panel:#fffefa;--ink:#243e33;--muted:#687168;--rust:#af522f;--line:#dcded1;--serif:'DM Serif Text', 'Noto Serif Hebrew', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;--sans:'DM Sans', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 body.modal-open{overflow:hidden}a{color:inherit}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{color:inherit;cursor:pointer}button:disabled{cursor:wait;opacity:.7}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #aa5837;outline-offset:3px}
 svg{flex:none;vertical-align:middle}.wrap{width:min(1320px,calc(100% - clamp(48px,10vw,150px)));margin-inline:auto}
@@ -58,3 +64,51 @@ html { --header-clearance: calc(5.5rem + env(safe-area-inset-top, 0px)); scroll-
 .next-stop:hover { background: #e1e9da; }
 .next-stop small { display: block; color: #50664e; }
 .next-stop strong { font: 400 21px/1.25 var(--serif); }
+
+/* Hebrew reads right to left. Physical edges that should follow the text are mirrored here. */
+[dir="rtl"] .skip { left: auto; right: 10px; }
+[dir="rtl"] .wordmark,
+[dir="rtl"] .wordmark small,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] .detail-body h2,
+[dir="rtl"] .directory h2,
+[dir="rtl"] .card-copy strong,
+[dir="rtl"] .place-category,
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .map-tag,
+[dir="rtl"] .geo-tag,
+[dir="rtl"] .note-copy .eyebrow,
+[dir="rtl"] .language button { letter-spacing: 0; }
+[dir="rtl"] .wordmark small { margin: 6px 2px 0 0; }
+[dir="rtl"] .language > svg { margin-right: 0; margin-left: 7px; }
+[dir="rtl"] .hero-picture { margin-right: 0; margin-left: 14px; }
+[dir="rtl"] .map-tag { left: auto; right: 15px; }
+[dir="rtl"] .map-controls { right: auto; left: 13px; }
+[dir="rtl"] .north { left: auto; right: 15px; }
+[dir="rtl"] .loc-btn { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .place-card { text-align: right; }
+[dir="rtl"] .photo-number { left: auto; right: 9px; }
+[dir="rtl"] .card-copy { padding: 12px clamp(12px, 1.3vw, 22px) 12px 4px; }
+[dir="rtl"] .card-arrow { margin: 0 4px 0 14px; }
+[dir="rtl"] .card-arrow,
+[dir="rtl"] .ink-btn svg,
+[dir="rtl"] .link-btn svg,
+[dir="rtl"] .next-stop > svg,
+[dir="rtl"] .detail-links a svg:last-child { transform: scaleX(-1); }
+[dir="rtl"] .modal-close { float: left; margin: 12px 0 -48px 12px; }
+[dir="rtl"] .question summary svg:last-child { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .question[open] summary svg:last-child { transform: rotate(180deg); }
+@media (max-width: 1000px) {
+  [dir="rtl"] .hero-picture { margin-left: 0; }
+  [dir="rtl"] .card-arrow { margin-left: 8px; margin-right: 4px; }
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .language { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .card-arrow { margin-left: 14px; margin-right: 4px; }
+  [dir="rtl"] .field-note .ink-btn { margin-left: 0; margin-right: 54px; }
+}
+@media (max-width: 480px) {
+  [dir="rtl"] .hero-picture { left: 0; right: auto; }
+  [dir="rtl"] .card-arrow { margin-left: 8px; margin-right: 0; }
+}

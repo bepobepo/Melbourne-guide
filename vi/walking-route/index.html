@@ -20,6 +20,7 @@
   <link rel="alternate" hreflang="fr" href="https://melbourne-field-guide.pages.dev/fr/walking-route/">
   <link rel="alternate" hreflang="de" href="https://melbourne-field-guide.pages.dev/de/walking-route/">
   <link rel="alternate" hreflang="it" href="https://melbourne-field-guide.pages.dev/it/walking-route/">
+  <link rel="alternate" hreflang="he" href="https://melbourne-field-guide.pages.dev/he/walking-route/">
   <link rel="alternate" hreflang="x-default" href="https://melbourne-field-guide.pages.dev/en/walking-route/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cẩm nang thực địa Melbourne">
@@ -36,6 +37,7 @@
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="he_IL">
   <meta property="og:title" content="Một lộ trình đi bộ qua trung tâm Melbourne · Cẩm nang thực địa Melbourne">
   <meta property="og:description" content="Một vòng tự hướng dẫn từ Ga Flinders Street qua Federation Square, Hosier Lane và nhà thờ St Paul. Lời chỉ đường là chính chữ của cẩm nang. Đi bộ trên phố không cần vé.">
   <meta property="og:url" content="https://melbourne-field-guide.pages.dev/vi/walking-route/">
@@ -54,20 +56,25 @@
     @font-face{font-family:"DM Sans";src:url("../../assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
     @font-face{font-family:"DM Sans";src:url("../../assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
     @font-face{font-family:"DM Serif Text";src:url("../../assets/fonts/dm-serif-text-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"Noto Sans Hebrew";src:url("../../assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face{font-family:"Noto Sans Hebrew";src:url("../../assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face{font-family:"Noto Serif Hebrew";src:url("../../assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     *{box-sizing:border-box}
-    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif}
+    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif}
     a{color:inherit}
     a:focus-visible{outline:3px solid #aa5837;outline-offset:3px}
-    .skip{position:absolute;left:12px;top:-40px;background:#fff;padding:8px 12px}
+    .skip{position:absolute;inset-inline-start:12px;top:-40px;background:#fff;padding:8px 12px}
+    [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{letter-spacing:0}
+    [dir="rtl"] .address,[dir="rtl"] .stops{text-align:start}
     .skip:focus{top:8px}
     header,footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
     header,main,footer{width:min(44rem,calc(100% - 32px));margin-inline:auto}
     header{padding:18px 0;border-bottom:1px solid #dcded1}
-    .brand{font-family:'DM Serif Text', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-size:1.35rem;text-decoration:none}
+    .brand{font-family:'DM Serif Text', 'Noto Serif Hebrew', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-size:1.35rem;text-decoration:none}
     nav{display:flex;flex-wrap:wrap;gap:8px 14px}
     nav a[aria-current="page"]{font-weight:700}
     main{padding:28px 0 12px}
-    h1,h2,h3{font-family:'DM Serif Text', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-weight:400;line-height:1.15;letter-spacing:-.03em}
+    h1,h2,h3{font-family:'DM Serif Text', 'Noto Serif Hebrew', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-weight:400;line-height:1.15;letter-spacing:-.03em}
     h1{font-size:clamp(2rem,6vw,3.15rem);margin:0 0 12px}
     h2{font-size:1.7rem;margin:1.6rem 0 .4rem}
     h3{font-size:1.25rem;margin:0 0 .3rem}
@@ -88,7 +95,7 @@
   <a class="skip" href="#content">Tới nội dung</a>
   <header>
     <a class="brand" href="../../?lang=vi">Cẩm nang thực địa Melbourne</a>
-    <nav aria-label="Ngôn ngữ"><a href="../../en/walking-route/" hreflang="en" lang="en">English</a><a href="../../ru/walking-route/" hreflang="ru" lang="ru">Русский</a><a href="../../zh-hans/walking-route/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../../zh-hant/walking-route/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../../ja/walking-route/" hreflang="ja" lang="ja">日本語</a><a href="../../ko/walking-route/" hreflang="ko" lang="ko">한국어</a><a href="../../vi/walking-route/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a><a href="../../id/walking-route/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../../hi/walking-route/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../es/walking-route/" hreflang="es" lang="es">Español</a><a href="../../fr/walking-route/" hreflang="fr" lang="fr">Français</a><a href="../../de/walking-route/" hreflang="de" lang="de">Deutsch</a><a href="../../it/walking-route/" hreflang="it" lang="it">Italiano</a></nav>
+    <nav aria-label="Ngôn ngữ"><a href="../../en/walking-route/" hreflang="en" lang="en">English</a><a href="../../ru/walking-route/" hreflang="ru" lang="ru">Русский</a><a href="../../zh-hans/walking-route/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../../zh-hant/walking-route/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../../ja/walking-route/" hreflang="ja" lang="ja">日本語</a><a href="../../ko/walking-route/" hreflang="ko" lang="ko">한국어</a><a href="../../vi/walking-route/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a><a href="../../id/walking-route/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../../hi/walking-route/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../es/walking-route/" hreflang="es" lang="es">Español</a><a href="../../fr/walking-route/" hreflang="fr" lang="fr">Français</a><a href="../../de/walking-route/" hreflang="de" lang="de">Deutsch</a><a href="../../it/walking-route/" hreflang="it" lang="it">Italiano</a><a href="../../he/walking-route/" hreflang="he" lang="he">עברית</a></nav>
   </header>
   <main id="content">
     

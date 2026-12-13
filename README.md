@@ -1,6 +1,6 @@
 # Melbourne Field Guide
 
-A map, illustrated stops, history and local information for walking together in Melbourne’s CBD. Thirteen languages are published. English and Russian have narration today. The others can be read now, and their recordings are added later. The list is `languages.js`. A custom domain and search setup are in [RUNBOOK.md](RUNBOOK.md). This repository does not buy a domain or change DNS.
+A map, illustrated stops, history and local information for walking together in Melbourne’s CBD. Fourteen languages are published. English and Russian have narration today. The others can be read now, and their recordings are added later. The list is `languages.js`. A custom domain and search setup are in [RUNBOOK.md](RUNBOOK.md). This repository does not buy a domain or change DNS.
 
 ## Review or edit the text
 

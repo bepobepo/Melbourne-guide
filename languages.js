@@ -148,6 +148,18 @@ export const languages = Object.freeze([
     nameKey: 'language.italian',
     voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'gfKKsLN1k0oYYN9n2dXX', language: 'it', languageCode: 'it' }),
   }),
+  Object.freeze({
+    code: 'he',
+    htmlLang: 'he',
+    locale: 'he-IL',
+    ogLocale: 'he_IL',
+    guideHeading: '#### עברית',
+    labelHeading: 'עברית',
+    shortKey: 'language.he',
+    nameKey: 'language.hebrew',
+    dir: 'rtl',
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ZiofZHcEBTn5sRySe5h8', language: 'he', languageCode: 'he' }),
+  }),
 ]);
 
 export const languageCodes = languages.map(language => language.code);
