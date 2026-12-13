@@ -75,7 +75,12 @@ test('the app does not choose a language from the browser or a hardcoded pair', 
   assert.equal(routing.includes('navigator.language'), false);
   assert.match(app, /resolveLanguage/);
   assert.match(app, /languages\.map/);
+  assert.match(app, /language-menu/);
+  assert.match(app, /<select/);
+  assert.match(app, /documentElement\.dir/);
+  assert.match(app, /searchParams\.set\('lang'/);
   assert.doesNotMatch(app, /\['en',\s*'ru'\]/);
+  assert.doesNotMatch(app, /<option[^>]*>English</);
 });
 
 test('static pages, canonicals, hreflang, sitemap and robots agree', async () => {
