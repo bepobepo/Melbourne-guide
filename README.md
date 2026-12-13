@@ -6,6 +6,8 @@ A map, illustrated stops, history and local information for walking together in 
 
 [Read the bilingual guide text](GUIDE.md) or [edit it on GitHub](https://github.com/bepobepo/Melbourne-guide/edit/main/GUIDE.md). Each stop has a description, historical background, a question, an answer and an image description in both languages. The same file holds the history chapters, transport advice and interface wording. Coordinates and image files are maintained separately from the prose.
 
+Outbound visitor links live in `partners.js`. Their titles and one-line descriptions are in [GUIDE.md](GUIDE.md). Replace a url there, and set `sponsored` to `true`, when an affiliate address should be used. A “Buy me a flat white” link is published only when `TIP_JAR_URL` is set for the build.
+
 Commit your changes to `main` to rebuild the site. The voice generator uses the edited text to refresh the affected recordings. If you edit locally, run `npm run content:build` to regenerate the display files, or use `npm start`. The same command writes a public introduction and walking-route page for every language in `languages.js`, plus `sitemap.xml` and `robots.txt`. Those pages contain the guide text in the HTML. The app reads `?lang=` before a saved choice, and the language buttons still remember a choice on that phone.
 
 ## Run locally

@@ -21,6 +21,22 @@
 .transport-topic summary { padding: 13px 0; font-weight: 600; }
 .transport-topic p { margin-bottom: 14px; }
 .transport-links { display: flex; flex-wrap: wrap; gap: 10px 20px; border-top: 1px solid var(--guide-line); padding-top: 16px; }
+.local-aside { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.essentials-section { min-width: 0; }
+.essentials-list { list-style: none; margin: 2px 0 0; padding: 0; }
+.essentials-list li { padding: 13px 0; border-top: 1px solid var(--guide-line); }
+.essentials-list li:first-child { border-top: 0; padding-top: 2px; }
+.essentials-list p { font-size: 14px; margin-top: 3px; overflow-wrap: anywhere; }
+.tip-jar { max-width: 62ch; }
+.tip-jar p { font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.tip-banner { position: fixed; z-index: 20; inset-inline-end: 16px; bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: min(340px, calc(100% - 32px)); display: flex; align-items: flex-start; gap: 12px; box-sizing: border-box; padding: 12px 14px; background: #fffef8; color: var(--guide-ink, #203f35); border: 1px solid var(--guide-line, #deded0); border-radius: 14px; box-shadow: 0 10px 28px rgba(32, 63, 52, 0.12); }
+@media (max-width: 790px) {
+  .tip-banner { inset-inline: 16px; width: auto; }
+}
+.tip-banner p { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.tip-banner button { flex: none; margin-inline-start: auto; border: 0; background: transparent; color: var(--guide-muted, #545f53); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
+body.tip-open { padding-bottom: 108px; }
+body.modal-open .tip-banner { display: none; }
 .guide-link { color: #395e49; text-underline-offset: .19em; font-weight: 600; font-size: 14px; }
 .guide-link:hover { color: #8a532b; }
 .currency-section { background: #eef0e5; }

@@ -1,6 +1,13 @@
 import { labels, sections, text } from './guide-copy.js';
 import { languageByCode } from './languages.js';
 import { analytics } from './analytics.js';
+import {
+  partnerLinks,
+  partnerForSite,
+  renderOutboundLink,
+  tipJarContext,
+  normalizeHttpsUrl,
+} from './partners.js';
 
 function localeFor(lang) {
   return languageByCode(lang)?.locale || 'en-AU';
@@ -172,6 +179,68 @@ function externalLink(url, label) {
   return `<a class="guide-link" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
 }
 
+function partnerCopy(id, lang) {
+  return {
+    title: text('guide.partner.' + id + '.title', lang),
+    note: text('guide.partner.' + id + '.note', lang),
+  };
+}
+
+function essentialsSection(lang) {
+  const items = partnerLinks.map(link => {
+    const copy = partnerCopy(link.id, lang);
+    const anchor = renderOutboundLink({
+      href: link.url,
+      context: link.context,
+      label: copy.title,
+      sponsored: link.sponsored,
+    });
+    return `<li>${anchor}<p>${html(copy.note)}</p></li>`;
+  }).join('');
+  return `<section class="guide-section essentials-section" aria-labelledby="essentials-heading">
+    <h2 id="essentials-heading">${html(text('guide.essentialsTitle', lang))}</h2>
+    <ul class="essentials-list">${items}</ul>
+  </section>`;
+}
+
+export function renderSiteOffer(siteId, lang) {
+  const link = partnerForSite(siteId);
+  if (!link) return '';
+  const copy = partnerCopy(link.id, lang);
+  const anchor = renderOutboundLink({
+    href: link.url,
+    context: link.context,
+    label: copy.title,
+    sponsored: link.sponsored,
+  });
+  return `<p class="site-offer">${anchor}<span class="site-offer-note"> · ${html(copy.note)}</span></p>`;
+}
+
+function tipJarLink(lang, url) {
+  const href = normalizeHttpsUrl(url);
+  if (!href) return '';
+  return renderOutboundLink({
+    href,
+    context: tipJarContext,
+    label: text('guide.tipTitle', lang),
+    sponsored: false,
+  });
+}
+
+export function renderTipSupport(lang, url) {
+  const link = tipJarLink(lang, url);
+  if (!link) return '';
+  return `<aside class="tip-jar">${link}<p>${html(text('guide.tipNote', lang))}</p></aside>`;
+}
+
+export function renderTipBanner(lang, url) {
+  const link = tipJarLink(lang, url);
+  if (!link) return '';
+  const title = html(text('guide.tipTitle', lang));
+  const dismiss = html(text('guide.tipDismiss', lang));
+  return `<div class="tip-banner" role="region" aria-label="${title}"><p>${link} ${html(text('guide.tipNote', lang))}</p><button type="button" data-tip-dismiss>${dismiss}</button></div>`;
+}
+
 function fixedCurrencyRow(code, rates, lang) {
   const amount = formatCurrency(rates.aud[code.toLowerCase()] * 100, code, lang);
   return `<div><dt><span class="guide-ccy">${code}</span><span>${currencyName(code, lang)}</span></dt><dd data-currency="${code}">${amount}</dd></div>`;
@@ -217,6 +286,7 @@ export function renderGuide(view, lang = 'en', options = {}) {
           ${rows.join('')}
         </dl><p class="guide-rate-note">${html(rateNote(rates.date, lang))}</p>${externalLink(sourceUrl(rates.date.replaceAll('-', '.')), c.rateLink)}
       </section>
+      <div class="local-aside">
       <details class="guide-section transport-section">
         <summary><h2>${c.transport}</h2></summary>
         ${c.sections.map(([title, text]) => `<details class="transport-topic" name="transport-topics">
@@ -224,6 +294,9 @@ export function renderGuide(view, lang = 'en', options = {}) {
         <div class="transport-links">${externalLink('https://transport.vic.gov.au/journey', c.transportLink)}
           ${externalLink('https://transport.vic.gov.au/tickets-and-myki', c.ticketLink)}</div>
       </details>
+      ${essentialsSection(lang)}
+      ${renderTipSupport(lang, options.tipJarUrl)}
+      </div>
     </div></section>`;
 }
 

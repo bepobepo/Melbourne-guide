@@ -4,6 +4,7 @@ import { getTrack, assetPath } from './voice-tracks.js';
 import { voiceEndpoint } from './voice-config.js';
 import { isAudioReady } from './audio-ready.js';
 import { analytics, trackType } from './analytics.js';
+import { audioSession } from './partners.js';
 
 const cacheName = 'melbourne-field-guide-audio-v1';
 let disposeCurrent;
@@ -182,6 +183,7 @@ export function mountVoice(container, { id, lang }) {
   audio.addEventListener('play', () => {
     if (listening && audio.currentTime >= 0.3) return;
     listening = true;
+    audioSession.note(id);
     analytics.audioStarted({ track_id: id, track_type: type, lang, duration_sec: durationSec() });
   });
   audio.addEventListener('timeupdate', () => {

@@ -45,6 +45,7 @@ jobs:
         env:
           POSTHOG_KEY: ${{ vars.POSTHOG_KEY || secrets.POSTHOG_KEY }}
           POSTHOG_HOST: ${{ vars.POSTHOG_HOST || secrets.POSTHOG_HOST }}
+          TIP_JAR_URL: ${{ vars.TIP_JAR_URL || secrets.TIP_JAR_URL }}
         run: npm run content:build
       - name: Generate recordings that changed
         run: node scripts/generate-audio.mjs "$RUNNER_TEMP/recordings"

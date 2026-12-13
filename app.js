@@ -1,7 +1,8 @@
 import {text} from './guide-copy.js';
 import {sites} from './sites.js';
 import {mountMap} from './map.js';
-import {renderGuide, activateGuide} from './guides.js';
+import {renderGuide, activateGuide, renderSiteOffer, renderTipBanner} from './guides.js';
+import {audioSession, readTipJarFromDocument, shouldShowTipBanner, readTipDismissed, writeTipDismissed} from './partners.js';
 import {icon} from './icons.js';
 import {mountVoice, stopVoice} from './voice-player.js';
 import {languages, languageByCode, resolveLanguage, defaultLanguage} from './languages.js';
@@ -191,11 +192,12 @@ function openSite(id,prompt=false,fromList=false,visited=new Set(),source='list'
     <strong>${next.number}. ${html(next.name[lang])}</strong></span>${icon('right',20)}</button>` : '';
   selected=id;map?.select(id);
   const field=document.querySelector('#field-note');if(field)field.innerHTML=fieldNote();
+  const offer = renderSiteOffer(s.id, lang);
   const image = `<img class="detail-photo" src="${html(s.image)}" alt="${html(s.alt[lang])}">`;
   const caption = s.caption?.[lang];
   const figure = caption ? `<figure class="site-image">${image}<figcaption class="site-image-caption">${html(caption)}</figcaption></figure>` : image;
   const backArrow = document.documentElement.dir === 'rtl' ? '→' : '←';
-  modal(`${figure}<div class="detail-body">${fromList?`<button class="back-list" data-all>${backArrow} ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2><p class="detail-address">${icon('pin',16)} <span dir="ltr">${html(s.address)}</span></p><div class="site-voice"></div>${historyParagraphs(s.history[lang])}
+  modal(`${figure}<div class="detail-body">${fromList?`<button class="back-list" data-all>${backArrow} ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2><p class="detail-address">${icon('pin',16)} <span dir="ltr">${html(s.address)}</span></p>${offer}<div class="site-voice"></div>${historyParagraphs(s.history[lang])}
   <details class="question" ${prompt?'open':''}><summary>${icon('binoculars',20)} ${label('field.title')} ${icon('down',16)}</summary><p>${html(s.question[lang])}</p><button class="reveal" aria-expanded="false">${label('field.reveal')}</button><p class="answer" hidden>${html(s.answer[lang])}</p></details><div class="detail-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${html(s.lat)},${html(s.lon)}&travelmode=walking" target="_blank" rel="noopener noreferrer">${icon('walk',17)} ${label('site.directions')} ${icon('arrowup',13)}</a><a href="${html(s.source)}" target="_blank" rel="noopener noreferrer">${label('site.readMore')} ${icon('arrowup',13)}</a></div>${nextButton}</div>`,s.name[lang]);
   if (next) sheet.querySelector('.next-stop').onclick = () => {
     openSite(next.id, false, fromList, visited);
@@ -230,6 +232,42 @@ sheet.addEventListener('close',()=>{
   if(view==='explore')stopVoice();
 });
 sheet.addEventListener('click',e=>{if(e.target!==sheet)return;const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()});
+let tipDismissed = false;
+function tipJarStorage() {
+  try { return sessionStorage; } catch { return null; }
+}
+function syncTipBanner() {
+  const url = readTipJarFromDocument(document);
+  const show = view !== 'info' && shouldShowTipBanner({
+    url,
+    started: audioSession.size(),
+    dismissed: tipDismissed || readTipDismissed(tipJarStorage()),
+  });
+  const current = document.querySelector('.tip-banner');
+  if (!show) {
+    current?.remove();
+    document.body.classList.remove('tip-open');
+    return;
+  }
+  const markup = renderTipBanner(lang, url);
+  if (!markup) {
+    current?.remove();
+    document.body.classList.remove('tip-open');
+    return;
+  }
+  const holder = document.createElement('div');
+  holder.innerHTML = markup;
+  const next = holder.firstElementChild;
+  next.querySelector('[data-tip-dismiss]').addEventListener('click', () => {
+    tipDismissed = true;
+    writeTipDismissed(tipJarStorage());
+    next.remove();
+    document.body.classList.remove('tip-open');
+  });
+  if (current) current.replaceWith(next);
+  else document.body.append(next);
+  document.body.classList.add('tip-open');
+}
 function render() {
   stopVoice();
   view=currentView();applyDocumentLanguage();
@@ -240,7 +278,7 @@ function render() {
     explore();
     if(locationState==='idle')getLocation();
   } else {
-    main.innerHTML=renderGuide(view,lang);
+    main.innerHTML=renderGuide(view,lang,{tipJarUrl:readTipJarFromDocument(document)});
     activateGuide(main,view,lang);
     const anchor = view==='history' ? '.guide-heading' : '.transport-section > summary';
     const player = document.createElement('div');
@@ -251,7 +289,9 @@ function render() {
     reportedTab = view;
     analytics.tabViewed({ tab: view, lang });
   }
+  syncTipBanner();
 }
+audioSession.subscribe(() => syncTipBanner());
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
 window.addEventListener('resize', syncHeaderClearance);
 document.fonts?.ready.then(syncHeaderClearance);
