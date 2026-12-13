@@ -24,8 +24,24 @@ const mime = {
   '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
   '.avif': 'image/avif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
-  '.txt': 'text/plain; charset=utf-8', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf'
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf'
 };
+
+// Directory URLs such as /ru/ and /ru/walking-route serve their index.html.
+function localFile(pathname) {
+  let path = pathname;
+  if (path.endsWith('/')) path += 'index.html';
+  else if (!extname(path)) path += '/index.html';
+  const parts = path.split('/');
+  if (parts.some((part, index) => index > 0 && (!part || part === '.' || part === '..' || part.startsWith('.')))) {
+    return null;
+  }
+  const file = resolve(root, '.' + path);
+  if (file !== root && !file.startsWith(root + sep)) return null;
+  return { file, path };
+}
+
 const server = createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -33,20 +49,20 @@ const server = createServer(async (request, response) => {
   }
 
   try {
-    const path = decodeURIComponent(new URL(request.url, 'http://local').pathname);
-    const file = resolve(root, '.' + (path === '/' ? '/index.html' : path));
-    if (!file.startsWith(root + sep) || path.split('/').some(part => part.startsWith('.'))
-        || !mime[extname(file)] || /^\/(backend|scripts|node_modules|tests?)\//.test(path)
-        || /^\/package(-lock)?\.json$/.test(path)) {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://local').pathname);
+    const located = localFile(pathname);
+    if (!located || !mime[extname(located.file)]
+        || /^\/(backend|scripts|node_modules|tests?)\//.test(located.path)
+        || /^\/package(-lock)?\.json$/.test(located.path)) {
       response.writeHead(404).end();
       return;
     }
     // Recompute for dev requests. Static hosts use the checked-in inventory.
     let data = null;
-    if (path === '/precache.js') {
+    if (located.path === '/precache.js') {
       data = await makeInventory();
     } else {
-      const resolved = await realpath(file);
+      const resolved = await realpath(located.file);
       if (resolved.startsWith(root + sep) && (await stat(resolved)).isFile()) data = await readFile(resolved);
     }
     if (data === null) {
@@ -54,7 +70,7 @@ const server = createServer(async (request, response) => {
       return;
     }
     response.writeHead(200, {
-      'Content-Type': mime[extname(file)],
+      'Content-Type': mime[extname(located.file)],
       'Content-Length': Buffer.byteLength(data),
       'Cache-Control': 'no-cache',
       'X-Content-Type-Options': 'nosniff'

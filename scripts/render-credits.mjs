@@ -1,5 +1,9 @@
 // Keep the page readable offline without running JavaScript.
+import { languages, defaultLanguage } from '../languages.js';
+import { sansStack, serifStack } from './font-stack.mjs';
+
 export function renderCredits(text, sections, images) {
+  const ordered = [defaultLanguage(), ...languages.filter(language => language !== defaultLanguage())];
   const escape = value => String(value).replace(/[&<>"']/g, char =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   const label = (key, lang) => escape(text('ui.credits.' + key, lang));
@@ -7,35 +11,39 @@ export function renderCredits(text, sections, images) {
   function card(image) {
     const site = sections['site.' + image.id];
     if (!site) throw new Error('No matching guide entry for image ' + image.id);
-    const names = ['en', 'ru'].map(lang => escape(site[lang].name));
-    const title = image.source ? '<a href="' + escape(image.source) + '">' + names[0] + '</a>' : names[0];
-    const details = [];
+    const names = ordered.map(language => ({ language, name: escape(site[language.code].name) }));
+    const title = image.source ? '<a href="' + escape(image.source) + '">' + names[0].name + '</a>' : names[0].name;
+    const details = names.slice(1).map(item => '<p lang="' + item.language.htmlLang + '">' + item.name + '</p>');
     if (image.type === 'illustration' || image.type === 'engraving') {
       const key = image.type === 'engraving' ? 'historicalArt' : 'fieldArt';
       const year = image.year ? ' (' + escape(image.year) + ')' : '';
-      details.push('<p>' + label(key, 'en') + year + ' · <span lang="ru">' + label(key, 'ru') + year + '</span></p>');
+      const arts = ordered.map((language, index) => {
+        const body = label(key, language.code) + year;
+        return index === 0 ? body : '<span lang="' + language.htmlLang + '">' + body + '</span>';
+      }).join(' · ');
+      details.push('<p>' + arts + '</p>');
     }
     if (image.author && image.license_url) {
       details.push('<p>' + escape(image.author) + ' · <a href="' + escape(image.license_url) + '">' + escape(image.license) + '</a></p>');
     }
-    return '    <li><img src="./assets/' + escape(image.id) + '.jpg" loading="lazy" alt=""><div><h2>' + title + '</h2><p lang="ru">' + names[1] + '</p>' + details.join('') + '</div></li>';
+    return '    <li><img src="./assets/' + escape(image.id) + '.jpg" loading="lazy" alt=""><div><h2>' + title + '</h2>' + details.join('') + '</div></li>';
   }
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${defaultLanguage().htmlLang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#203f34">
-  <title>${label('title','en')} · ${escape(text('ui.brand.name','en'))}</title>
+  <title>${label('title', defaultLanguage().code)} · ${escape(text('ui.brand.name', defaultLanguage().code))}</title>
   <link rel="icon" href="./icons/apple-touch-icon.png">
   <style>
     @font-face {font-family:"DM Sans";src:url("./assets/fonts/dm-sans-latin-400-normal.woff2");font-display:swap}
     @font-face {font-family:"DM Serif Text";src:url("./assets/fonts/dm-serif-text-latin-400-normal.woff2");font-display:swap}
     * {box-sizing:border-box}
-    body {margin:0;background:#f7f5ed;color:#203f34;font:1rem/1.5 "DM Sans",Arial,sans-serif}
+    body {margin:0;background:#f7f5ed;color:#203f34;font:1rem/1.5 ${sansStack}}
     main {max-width:54rem;margin:auto;padding:clamp(20px,5vw,64px)}
-    h1,h2 {font-family:"DM Serif Text",Georgia,serif;font-weight:400;line-height:1.15}
+    h1,h2 {font-family:${serifStack};font-weight:400;line-height:1.15}
     h1 {font-size:clamp(2.2rem,5vw,3.5rem);margin:2rem 0 1rem}
     h1 small {font:normal 1.25rem/1.5 Georgia,serif;display:block;margin-top:.25rem}
     a {color:inherit;text-underline-offset:.2em}
@@ -48,10 +56,9 @@ export function renderCredits(text, sections, images) {
   </style>
 </head>
 <body><main>
-  <a href="./">← ${label('back','en')} · <span lang="ru">${label('back','ru')}</span></a>
-  <h1>${label('title','en')}<small lang="ru">${label('title','ru')}</small></h1>
-  <p>${label('note','en')}</p>
-  <p lang="ru">${label('note','ru')}</p>
+  <a href="./">← ${ordered.map((language, index) => index === 0 ? label('back', language.code) : '<span lang="' + language.htmlLang + '">' + label('back', language.code) + '</span>').join(' · ')}</a>
+  <h1>${label('title', ordered[0].code)}${ordered.slice(1).map(language => '<small lang="' + language.htmlLang + '">' + label('title', language.code) + '</small>').join('')}</h1>
+  ${ordered.map((language, index) => '<p' + (index ? ' lang="' + language.htmlLang + '"' : '') + '>' + label('note', language.code) + '</p>').join('\n  ')}
   <ul>
 ${images.map(card).join('\n')}
   </ul>

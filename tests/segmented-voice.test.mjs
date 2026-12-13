@@ -7,6 +7,7 @@ import { synthesize } from '../backend/inworld.js';
 import { completeMp3, joinMp3 } from '../mp3.js';
 import { generateAudio } from '../scripts/generate-audio.mjs';
 import { getTrack } from '../voice-tracks.js';
+import { languages } from '../languages.js';
 
 function frame() {
   const bytes = Buffer.alloc(417); // 128 kb/s at 44.1 kHz, MPEG-1 stereo
@@ -27,9 +28,15 @@ function packet(bytes) {
   return new Response(JSON.stringify({ result: { audioContent: bytes.toString('base64') } }) + '\n');
 }
 
-for (const lang of ['en', 'ru']) {
+const samples = {
+  en: 'Walk together through the gardens. ',
+  ru: 'Мы вместе гуляем по саду. ',
+};
+
+for (const language of languages.filter(item => item.voice.provider === 'inworld')) {
+  const lang = language.code;
   test('long ' + lang + ' guide retains every sentence and MP3 frame in one indexed recording', async () => {
-    const sentence = lang === 'en' ? 'Walk together through the gardens. ' : 'Мы вместе гуляем по саду. ';
+    const sentence = samples[lang] || 'Walk together through the gardens. ';
     const text = [1, 2, 3].map(n => (n + '. ' + sentence.repeat(50)).trim()).join('\n\n');
     const track = { ...getTrack('history', lang), text };
     const requests = [];
@@ -37,8 +44,8 @@ for (const lang of ['en', 'ru']) {
       fetch: async (url, options) => {
         const body = JSON.parse(options.body);
         requests.push(body.text);
-        assert.equal(body.voice_id, lang === 'ru' ? 'Polina' : 'Jarrah');
-        assert.equal(body.language, lang === 'ru' ? 'ru-RU' : 'en-AU');
+        assert.equal(body.voice_id, language.voice.voiceId);
+        assert.equal(body.language, language.voice.language);
         assert.equal(body.model_id, 'inworld-tts-2');
         assert.equal(body.delivery_mode, 'CREATIVE');
         assert.deepEqual(body.audio_config, { audio_encoding: 'MP3', speaking_rate: 1 });
