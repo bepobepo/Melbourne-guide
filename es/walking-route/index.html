@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="de" href="https://melbourne-field-guide.pages.dev/de/walking-route/">
   <link rel="alternate" hreflang="it" href="https://melbourne-field-guide.pages.dev/it/walking-route/">
   <link rel="alternate" hreflang="he" href="https://melbourne-field-guide.pages.dev/he/walking-route/">
+  <link rel="alternate" hreflang="ar" href="https://melbourne-field-guide.pages.dev/ar/walking-route/">
   <link rel="alternate" hreflang="x-default" href="https://melbourne-field-guide.pages.dev/en/walking-route/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Melbourne Field Guide">
@@ -38,6 +39,7 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="he_IL">
+  <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:title" content="Un recorrido a pie por el centro de Melbourne · Melbourne Field Guide">
   <meta property="og:description" content="Un circuito autoguiado desde la estación Flinders Street, pasando por Federation Square, Hosier Lane y la catedral de San Pablo. Las indicaciones son las palabras de la propia guía. Caminar por las calles no requiere billete.">
   <meta property="og:url" content="https://melbourne-field-guide.pages.dev/es/walking-route/">
@@ -59,8 +61,11 @@
     @font-face{font-family:"Noto Sans Hebrew";src:url("../../assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     @font-face{font-family:"Noto Sans Hebrew";src:url("../../assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     @font-face{font-family:"Noto Serif Hebrew";src:url("../../assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face{font-family:"Noto Sans Arabic";src:url("../../assets/fonts/noto-sans-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+    @font-face{font-family:"Noto Sans Arabic";src:url("../../assets/fonts/noto-sans-arabic-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+    @font-face{font-family:"Noto Naskh Arabic";src:url("../../assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
     *{box-sizing:border-box}
-    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif}
+    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 'DM Sans', 'Noto Sans Hebrew', 'Noto Sans Arabic', 'Arial Hebrew', 'Geeza Pro', Arial, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif}
     a{color:inherit}
     a:focus-visible{outline:3px solid #aa5837;outline-offset:3px}
     .skip{position:absolute;inset-inline-start:12px;top:-40px;background:#fff;padding:8px 12px}
@@ -70,11 +75,11 @@
     header,footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
     header,main,footer{width:min(44rem,calc(100% - 32px));margin-inline:auto}
     header{padding:18px 0;border-bottom:1px solid #dcded1}
-    .brand{font-family:'DM Serif Text', 'Noto Serif Hebrew', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-size:1.35rem;text-decoration:none}
+    .brand{font-family:'DM Serif Text', 'Noto Serif Hebrew', 'Noto Naskh Arabic', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-size:1.35rem;text-decoration:none}
     nav{display:flex;flex-wrap:wrap;gap:8px 14px}
     nav a[aria-current="page"]{font-weight:700}
     main{padding:28px 0 12px}
-    h1,h2,h3{font-family:'DM Serif Text', 'Noto Serif Hebrew', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-weight:400;line-height:1.15;letter-spacing:-.03em}
+    h1,h2,h3{font-family:'DM Serif Text', 'Noto Serif Hebrew', 'Noto Naskh Arabic', David, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'Songti TC', 'Hiragino Mincho ProN', 'Yu Mincho', Batang, serif;font-weight:400;line-height:1.15;letter-spacing:-.03em}
     h1{font-size:clamp(2rem,6vw,3.15rem);margin:0 0 12px}
     h2{font-size:1.7rem;margin:1.6rem 0 .4rem}
     h3{font-size:1.25rem;margin:0 0 .3rem}
@@ -95,7 +100,7 @@
   <a class="skip" href="#content">Saltar al contenido</a>
   <header>
     <a class="brand" href="../../?lang=es">Melbourne Field Guide</a>
-    <nav aria-label="Idioma"><a href="../../en/walking-route/" hreflang="en" lang="en">English</a><a href="../../ru/walking-route/" hreflang="ru" lang="ru">Русский</a><a href="../../zh-hans/walking-route/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../../zh-hant/walking-route/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../../ja/walking-route/" hreflang="ja" lang="ja">日本語</a><a href="../../ko/walking-route/" hreflang="ko" lang="ko">한국어</a><a href="../../vi/walking-route/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../../id/walking-route/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../../hi/walking-route/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../es/walking-route/" hreflang="es" lang="es" aria-current="page">Español</a><a href="../../fr/walking-route/" hreflang="fr" lang="fr">Français</a><a href="../../de/walking-route/" hreflang="de" lang="de">Deutsch</a><a href="../../it/walking-route/" hreflang="it" lang="it">Italiano</a><a href="../../he/walking-route/" hreflang="he" lang="he">עברית</a></nav>
+    <nav aria-label="Idioma"><a href="../../en/walking-route/" hreflang="en" lang="en">English</a><a href="../../ru/walking-route/" hreflang="ru" lang="ru">Русский</a><a href="../../zh-hans/walking-route/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../../zh-hant/walking-route/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../../ja/walking-route/" hreflang="ja" lang="ja">日本語</a><a href="../../ko/walking-route/" hreflang="ko" lang="ko">한국어</a><a href="../../vi/walking-route/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../../id/walking-route/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../../hi/walking-route/" hreflang="hi" lang="hi">हिन्दी</a><a href="../../es/walking-route/" hreflang="es" lang="es" aria-current="page">Español</a><a href="../../fr/walking-route/" hreflang="fr" lang="fr">Français</a><a href="../../de/walking-route/" hreflang="de" lang="de">Deutsch</a><a href="../../it/walking-route/" hreflang="it" lang="it">Italiano</a><a href="../../he/walking-route/" hreflang="he" lang="he">עברית</a><a href="../../ar/walking-route/" hreflang="ar" lang="ar">العربية</a></nav>
   </header>
   <main id="content">
     
@@ -114,28 +119,28 @@
         <li><article>
       <img src="../../assets/flinders.jpg" alt="La fachada dorada de la estación y la cúpula verde sobre la entrada de la esquina">
       <h3><a href="../../?lang=es&amp;stop=flinders">Estación Flinders Street</a></h3>
-      <p class="address">Southwest corner, Flinders St &amp; Swanston St</p>
+      <p class="address" dir="ltr">Southwest corner, Flinders St &amp; Swanston St</p>
       <p>Reúnete bajo los relojes. Dentro de la estación, sigue los carteles de Town Hall para el enlace con el Metro Tunnel.</p>
       <p><a href="https://vhd.heritagecouncil.vic.gov.au/places/752" target="_blank" rel="noopener noreferrer">Leer más</a></p>
     </article></li>
 <li><article>
       <img src="../../assets/federation.jpg" alt="La plaza pavimentada de Federation Square, con sus edificios modernos de ángulos marcados">
       <h3><a href="../../?lang=es&amp;stop=federation">Federation Square</a></h3>
-      <p class="address">Southeast corner, Flinders St &amp; Swanston St</p>
+      <p class="address" dir="ltr">Southeast corner, Flinders St &amp; Swanston St</p>
       <p>Recorre un lugar de encuentro junto al río, levantado sobre vías de tren que siguen en uso.</p>
       <p><a href="https://vhd.heritagecouncil.vic.gov.au/places/201519" target="_blank" rel="noopener noreferrer">Leer más</a></p>
     </article></li>
 <li><article>
       <img src="../../assets/hosier.jpg" alt="Arte urbano de colores en los muros de Hosier Lane">
       <h3><a href="../../?lang=es&amp;stop=hosier">Hosier Lane</a></h3>
-      <p class="address">Hosier Lane at Flinders St</p>
+      <p class="address" dir="ltr">Hosier Lane at Flinders St</p>
       <p>Sigue las capas de arte urbano en un callejón de bluestone frente a Federation Square.</p>
       <p><a href="https://whatson.melbourne.vic.gov.au/things-to-do/walks/street-art" target="_blank" rel="noopener noreferrer">Leer más</a></p>
     </article></li>
 <li><article>
       <img src="../../assets/cathedral.jpg" alt="Una torre de arenisca de la catedral de San Pablo, vista desde la calle">
       <h3><a href="../../?lang=es&amp;stop=cathedral">Catedral de San Pablo</a></h3>
-      <p class="address">Northeast corner, Flinders St &amp; Swanston St</p>
+      <p class="address" dir="ltr">Northeast corner, Flinders St &amp; Swanston St</p>
       <p>Distingue tres agujas góticas sobre un cruce muy transitado.</p>
       <p><a href="https://vhd.heritagecouncil.vic.gov.au/places/815" target="_blank" rel="noopener noreferrer">Leer más</a></p>
     </article></li>

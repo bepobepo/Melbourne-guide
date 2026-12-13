@@ -160,6 +160,18 @@ export const languages = Object.freeze([
     dir: 'rtl',
     voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'ZiofZHcEBTn5sRySe5h8', language: 'he', languageCode: 'he' }),
   }),
+  Object.freeze({
+    code: 'ar',
+    htmlLang: 'ar',
+    locale: 'ar',
+    ogLocale: 'ar_AR',
+    guideHeading: '#### العربية',
+    labelHeading: 'العربية',
+    shortKey: 'language.ar',
+    nameKey: 'language.arabic',
+    dir: 'rtl',
+    voice: Object.freeze({ provider: 'elevenlabs', voiceId: 'R6nda3uM038xEEKi7GFl', language: 'ar', languageCode: 'ar' }),
+  }),
 ]);
 
 export const languageCodes = languages.map(language => language.code);

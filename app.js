@@ -20,7 +20,7 @@ if (languageByCode(params.get('lang'))) {
 const htmlLang = code => languageByCode(code)?.htmlLang || code;
 function applyDocumentLanguage() {
   document.documentElement.lang = htmlLang(lang);
-  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.documentElement.dir = languageByCode(lang)?.dir === 'rtl' ? 'rtl' : 'ltr';
 }
 applyDocumentLanguage();
 const locale = () => languageByCode(lang)?.locale || lang;
@@ -69,7 +69,7 @@ function header() {
 function card(site) {
   return `<button class="place-card" data-site="${html(site.id)}">
     <span class="card-photo"><img src="${html(site.image)}" alt=""><span class="photo-number">${String(site.number).padStart(2,'0')}</span></span>
-    <span class="card-copy"><span class="place-category ${html(site.category)}"><i></i>${html(category(site.category))}</span><strong>${html(site.name[lang])}</strong><span class="card-description">${html(site.summary[lang])}</span><span class="card-distance">${icon('pin',14)}${userLocation ? label('distance.away',{distance:formatDistance(site)}) : html(site.address)}</span></span>
+    <span class="card-copy"><span class="place-category ${html(site.category)}"><i></i>${html(category(site.category))}</span><strong>${html(site.name[lang])}</strong><span class="card-description">${html(site.summary[lang])}</span><span class="card-distance"${userLocation ? '' : ' dir="ltr"'}>${icon('pin',14)}${userLocation ? label('distance.away',{distance:formatDistance(site)}) : html(site.address)}</span></span>
     <span class="card-arrow">${icon('chevron',16)}</span></button>`;
 }
 function nearby() {
@@ -117,7 +117,7 @@ function walkingLoopSection() {
 }
 function explore() {
  main.innerHTML=`<div class="wrap explore-page">
- <section class="hero"><div class="hero-copy"><div class="eyebrow geo-tag"><span></span>${label('hero.region')}</div><h1>${label('hero.lead')} <em>${label('hero.city')}</em><b>${label('hero.period')}</b></h1><p>${label('hero.description')}</p></div><div class="hero-picture"><img alt="" src="./assets/station-engraving.webp"><span>${label('hero.coordinates')}</span></div></section>
+ <section class="hero"><div class="hero-copy"><div class="eyebrow geo-tag"><span></span>${label('hero.region')}</div><h1>${label('hero.lead')} <em>${label('hero.city')}</em><b>${label('hero.period')}</b></h1><p>${label('hero.description')}</p></div><div class="hero-picture"><img alt="" src="./assets/station-engraving.webp"><span dir="ltr">${label('hero.coordinates')}</span></div></section>
  <div class="discover-grid"><section class="map-section"><div class="heading-row"><h2>${icon('map',22)}${label('map.title')}</h2><span class="map-count"><i></i>${label('counts.' + new Intl.PluralRules(locale()).select(sites.length), {count:sites.length})}</span></div>
  <div class="map-shell"><div class="map-view"><div id="map"></div><span class="map-tag">${icon('pin',13)} ${label('map.tag')}</span><div class="map-controls"><button id="zoom-in" aria-label="${label('map.zoomIn')}">${icon('plus',17)}</button><button id="zoom-out" aria-label="${label('map.zoomOut')}">${icon('minus',17)}</button></div><span class="north" aria-hidden="true">${label('map.north')}<i></i></span></div><div id="location-bar" aria-live="polite"></div></div></section>
  <section class="near-section"><div class="heading-row"><h2>${icon('pin',22)}<span id="near-title"></span></h2><button class="link-btn" data-all>${label('nearby.all')} ${icon('right',16)}</button></div><div id="near-cards"></div></section></div>
@@ -149,7 +149,7 @@ function openSite(id,prompt=false,fromList=false,visited=new Set()) {
   const caption = s.caption?.[lang];
   const figure = caption ? `<figure class="site-image">${image}<figcaption class="site-image-caption">${html(caption)}</figcaption></figure>` : image;
   const backArrow = document.documentElement.dir === 'rtl' ? '→' : '←';
-  modal(`${figure}<div class="detail-body">${fromList?`<button class="back-list" data-all>${backArrow} ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2><p class="detail-address">${icon('pin',16)} ${html(s.address)}</p><div class="site-voice"></div>${historyParagraphs(s.history[lang])}
+  modal(`${figure}<div class="detail-body">${fromList?`<button class="back-list" data-all>${backArrow} ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2><p class="detail-address">${icon('pin',16)} <span dir="ltr">${html(s.address)}</span></p><div class="site-voice"></div>${historyParagraphs(s.history[lang])}
   <details class="question" ${prompt?'open':''}><summary>${icon('binoculars',20)} ${label('field.title')} ${icon('down',16)}</summary><p>${html(s.question[lang])}</p><button class="reveal" aria-expanded="false">${label('field.reveal')}</button><p class="answer" hidden>${html(s.answer[lang])}</p></details><div class="detail-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${html(s.lat)},${html(s.lon)}&travelmode=walking" target="_blank" rel="noopener noreferrer">${icon('walk',17)} ${label('site.directions')} ${icon('arrowup',13)}</a><a href="${html(s.source)}" target="_blank" rel="noopener noreferrer">${label('site.readMore')} ${icon('arrowup',13)}</a></div>${nextButton}</div>`,s.name[lang]);
   if (next) sheet.querySelector('.next-stop').onclick = () => {
     openSite(next.id, false, fromList, visited);

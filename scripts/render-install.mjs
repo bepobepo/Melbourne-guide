@@ -47,6 +47,8 @@ export function renderInstall(text) {
     @font-face { font-family: "DM Serif Text"; src: url("./assets/fonts/dm-serif-text-latin-400-normal.woff2"); font-display: swap }
     @font-face { font-family: "Noto Sans Hebrew"; src: url("./assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2"); font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F }
     @font-face { font-family: "Noto Serif Hebrew"; src: url("./assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2"); font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F }
+    @font-face { font-family: "Noto Sans Arabic"; src: url("./assets/fonts/noto-sans-arabic-arabic-400-normal.woff2"); font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E }
+    @font-face { font-family: "Noto Naskh Arabic"; src: url("./assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2"); font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E }
     * { box-sizing: border-box }
     body { margin: 0; background: #f7f5ed; color: #203f34; font: 1rem/1.55 ${sansStack} }
     main { margin: auto; padding: 1.25rem clamp(1.1rem, 5vw, 3.4rem) 3rem; max-width: 46rem }

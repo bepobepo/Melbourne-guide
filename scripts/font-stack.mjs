@@ -1,5 +1,5 @@
 // DM Sans and DM Serif Text ship as Latin-only files. The browser uses the next
-// listed face that has a glyph, so Hebrew, Cyrillic and CJK families must come
+// listed face that has a glyph, so Hebrew, Arabic, Cyrillic and CJK families must come
 // before the generic family. A generic family always matches and would hide later names.
 
 function quoteFamily(family) {
@@ -9,7 +9,9 @@ function quoteFamily(family) {
 export const sansFamilies = [
   'DM Sans',
   'Noto Sans Hebrew',
+  'Noto Sans Arabic',
   'Arial Hebrew',
+  'Geeza Pro',
   'Arial',
   'Segoe UI',
   'Noto Sans',
@@ -39,6 +41,7 @@ export const sansFamilies = [
 export const serifFamilies = [
   'DM Serif Text',
   'Noto Serif Hebrew',
+  'Noto Naskh Arabic',
   'David',
   'Georgia',
   'Iowan Old Style',

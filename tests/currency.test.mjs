@@ -28,6 +28,7 @@ const languageDefaults = {
   hi: 'INR',
   ru: 'RUB',
   he: 'ILS',
+  ar: 'AED',
   en: 'GBP',
   es: 'MXN',
   fr: 'CAD',
