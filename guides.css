@@ -35,6 +35,12 @@
 .guide-rates dt { display: flex; gap: 12px; align-items: center; font-size: 14px; }
 .guide-rates dd { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; overflow-wrap: anywhere; }
 .guide-page .guide-rate-note { font-size: 13px; margin-bottom: 6px; }
+[dir="rtl"] .history-timeline { padding-left: 0; padding-right: 18px; border-left: 0; border-right: 1px solid #b5bdb1; }
+[dir="rtl"] .history-chapter::before { left: auto; right: -23px; }
+[dir="rtl"] .guide-page h1,
+[dir="rtl"] .guide-page h2,
+[dir="rtl"] .chapter-date { letter-spacing: 0; }
+
 @media(max-width: 790px) {
   .history-layout, .local-layout { grid-template-columns: 1fr; }
   .history-picture { position: static; grid-row: 1; }

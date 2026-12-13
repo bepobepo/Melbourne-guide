@@ -93,7 +93,9 @@ test('static pages, canonicals, hreflang, sitemap and robots agree', async () =>
   for (const language of languages) {
     const landing = pages.files[language.code + '/index.html'];
     const route = pages.files[language.code + '/walking-route/index.html'];
-    assert.match(landing, new RegExp('<html lang="' + language.htmlLang + '">'));
+    const htmlOpen = '<html lang="' + language.htmlLang + '"' + (language.dir === 'rtl' ? ' dir="rtl"' : '') + '>';
+    assert.ok(landing.includes(htmlOpen), language.code);
+    assert.ok(route.includes(htmlOpen), language.code);
     const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[char]);

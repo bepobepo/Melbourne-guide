@@ -93,7 +93,10 @@ export function renderGuide(view, lang = 'en') {
     return `<section class="guide-page" aria-labelledby="guide-heading">
       <header class="guide-heading"><h1 id="guide-heading">${c.historyTitle}</h1><p>${c.historyIntro}</p></header>
       <div class="history-layout"><div class="history-timeline">
-      ${c.chapters.map(([year, title, text]) => `<article class="history-chapter"><span class="chapter-date">${year}</span><h2>${title}</h2>${paragraphs(text)}</article>`).join('')}
+      ${c.chapters.map(([year, title, text]) => {
+        const numeric = /^[\d\s.\u2013\u2014-]+$/.test(year);
+        return `<article class="history-chapter"><span class="chapter-date"${numeric ? ' dir="ltr"' : ''}>${year}</span><h2>${title}</h2>${paragraphs(text)}</article>`;
+      }).join('')}
       ${externalLink('https://collections.museumsvictoria.com.au/', c.moreHistory)}
       </div><figure class="history-picture"><img src="./assets/flinders.jpg" alt="${c.historyPhoto}"><figcaption>${c.photoCaption}</figcaption></figure></div>
     </section>`;

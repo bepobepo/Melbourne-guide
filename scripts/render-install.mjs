@@ -17,10 +17,12 @@ export function renderInstall(text) {
     const lang = language.code;
     const title = primary ? 'h1' : 'h2';
     const heading = primary ? 'h2' : 'h3';
-    return `    <section id="${lang}" lang="${language.htmlLang}" aria-labelledby="${lang}-title">
+    const dir = language.dir === 'rtl' ? ' dir="rtl"' : '';
+    const forward = language.dir === 'rtl' ? '←' : '→';
+    return `    <section id="${lang}" lang="${language.htmlLang}"${dir} aria-labelledby="${lang}-title">
       <${title} class="lang-title" id="${lang}-title">${label('install.title', lang)}</${title}>
       <p>${label('install.note', lang)}</p>
-      <a class="open" href="./?lang=${lang}">${label('install.open', lang)} →</a>
+      <a class="open" href="./?lang=${lang}">${label('install.open', lang)} ${forward}</a>
       <${heading} class="platform">${label('install.ios', lang)}</${heading}>
       <ol>
         ${['iosShare', 'iosHome', 'iosAdd'].map(key => '<li>' + step(key, lang) + '</li>').join('\n        ')}
@@ -43,6 +45,8 @@ export function renderInstall(text) {
   <style>
     @font-face { font-family: "DM Sans"; src: url("./assets/fonts/dm-sans-latin-400-normal.woff2"); font-display: swap }
     @font-face { font-family: "DM Serif Text"; src: url("./assets/fonts/dm-serif-text-latin-400-normal.woff2"); font-display: swap }
+    @font-face { font-family: "Noto Sans Hebrew"; src: url("./assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2"); font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F }
+    @font-face { font-family: "Noto Serif Hebrew"; src: url("./assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2"); font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F }
     * { box-sizing: border-box }
     body { margin: 0; background: #f7f5ed; color: #203f34; font: 1rem/1.55 ${sansStack} }
     main { margin: auto; padding: 1.25rem clamp(1.1rem, 5vw, 3.4rem) 3rem; max-width: 46rem }
@@ -60,8 +64,9 @@ export function renderInstall(text) {
     h1, .lang-title { margin: 0 0 .5rem; font-size: clamp(2rem, 6.5vw, 3.2rem) }
     .platform { font-size: 1.45rem; margin: 1.5rem 0 .55rem }
     p { margin: 0 0 1rem }
-    ol { margin: 0; padding-left: 1.6rem }
-    li { padding-left: .2rem; margin-bottom: .4rem }
+    ol { margin: 0; padding-inline-start: 1.6rem }
+    li { padding-inline-start: .2rem; margin-bottom: .4rem }
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { letter-spacing: 0 }
     .open { display: inline-block; background: #203f34; color: #fffdf4; border-radius: .35rem; padding: .65rem 1.15rem; text-decoration: none }
   </style>
 </head>

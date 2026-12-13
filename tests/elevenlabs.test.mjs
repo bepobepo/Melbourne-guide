@@ -17,6 +17,7 @@ const chosenVoices = {
   fr: ['aQROLel5sQbj1vuIVi6B', 'fr'],
   de: ['FTNCalFNG5bRnkkaP5Ug', 'de'],
   it: ['gfKKsLN1k0oYYN9n2dXX', 'it'],
+  he: ['ZiofZHcEBTn5sRySe5h8', 'he'],
 };
 
 function frame() {

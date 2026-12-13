@@ -31,3 +31,5 @@
 .voice-player button:disabled { opacity: .7; cursor: progress; }
 .voice-player audio { width: min(100%, 27rem); min-width: 0; }
 .voice-player p[role=status] { margin: 0; color: var(--muted, #59665b); font: .83rem/1.45 var(--sans, sans-serif); }
+/* The scrubber and its times stay left-to-right so playback still moves forward. */
+[dir="rtl"] .voice-player audio { direction: ltr; }

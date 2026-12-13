@@ -1,5 +1,5 @@
 self.PRECACHE = {
-  "revision": "fb6fe9fd7c70fe0f5192",
+  "revision": "4d5484ba26636511791b",
   "files": [
     "./app.js",
     "./assets/alexandra.jpg",
@@ -20,6 +20,14 @@ self.PRECACHE = {
     "./assets/fonts/dm-serif-text-LICENSE.txt",
     "./assets/fonts/dm-serif-text-latin-400-italic.woff2",
     "./assets/fonts/dm-serif-text-latin-400-normal.woff2",
+    "./assets/fonts/noto-sans-hebrew-LICENSE.txt",
+    "./assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2",
+    "./assets/fonts/noto-sans-hebrew-hebrew-500-normal.woff2",
+    "./assets/fonts/noto-sans-hebrew-hebrew-600-normal.woff2",
+    "./assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2",
+    "./assets/fonts/noto-serif-hebrew-LICENSE.txt",
+    "./assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2",
+    "./assets/fonts/noto-serif-hebrew-hebrew-700-normal.woff2",
     "./assets/hosier.jpg",
     "./assets/immigration.jpg",
     "./assets/library.jpg",

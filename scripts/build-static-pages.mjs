@@ -94,11 +94,16 @@ function head({ language, kind, title, description, config, depth }) {
     @font-face{font-family:"DM Sans";src:url("${prefix}assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
     @font-face{font-family:"DM Sans";src:url("${prefix}assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
     @font-face{font-family:"DM Serif Text";src:url("${prefix}assets/fonts/dm-serif-text-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"Noto Sans Hebrew";src:url("${prefix}assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face{font-family:"Noto Sans Hebrew";src:url("${prefix}assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+    @font-face{font-family:"Noto Serif Hebrew";src:url("${prefix}assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
     *{box-sizing:border-box}
     body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 ${sansStack}}
     a{color:inherit}
     a:focus-visible{outline:3px solid #aa5837;outline-offset:3px}
-    .skip{position:absolute;left:12px;top:-40px;background:#fff;padding:8px 12px}
+    .skip{position:absolute;inset-inline-start:12px;top:-40px;background:#fff;padding:8px 12px}
+    [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{letter-spacing:0}
+    [dir="rtl"] .address,[dir="rtl"] .stops{text-align:start}
     .skip:focus{top:8px}
     header,footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
     header,main,footer{width:min(44rem,calc(100% - 32px));margin-inline:auto}
@@ -276,7 +281,7 @@ function documentOf(language, kind, title, description, config, depth, body) {
   const htmlHead = head({ language, kind, title, description, config, depth })
     .replace('</head>', structuredData(language, kind, title, description, config) + '\n</head>');
   return `<!doctype html>
-<html lang="${language.htmlLang}">
+<html lang="${language.htmlLang}"${language.dir === 'rtl' ? ' dir="rtl"' : ''}>
 ${htmlHead}
 ${chrome(language, kind, depth, body)}
 </html>
