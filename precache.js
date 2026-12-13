@@ -1,6 +1,7 @@
 self.PRECACHE = {
-  "revision": "d967752ce0065772152d",
+  "revision": "e834c445f9da5d11a5dc",
   "files": [
+    "./analytics.js",
     "./app.js",
     "./assets/alexandra.jpg",
     "./assets/birrarung.jpg",
@@ -56,6 +57,7 @@ self.PRECACHE = {
     "./icons/maskable-512.png",
     "./index.html",
     "./install.html",
+    "./landing-analytics.js",
     "./languages.js",
     "./manifest.webmanifest",
     "./map.css",

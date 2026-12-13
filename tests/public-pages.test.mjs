@@ -108,8 +108,16 @@ test('static pages, canonicals, hreflang, sitemap and robots agree', async () =>
     assert.doesNotMatch(landing + route, /noindex/i);
     for (const html of [landing, route]) {
       const scripts = [...html.matchAll(/<script\b([^>]*)>/g)];
-      assert.equal(scripts.length, 1);
-      assert.match(scripts[0][1], /application\/ld\+json/);
+      const jsonLd = scripts.filter(script => /application\/ld\+json/.test(script[1]));
+      const modules = scripts.filter(script => /type="module"/.test(script[1]));
+      assert.equal(jsonLd.length, 1);
+      if (html.includes('name="posthog-key"')) {
+        assert.equal(modules.length, 1);
+        assert.match(modules[0][1], /landing-analytics\.js/);
+      } else {
+        assert.equal(modules.length, 0);
+        assert.equal(scripts.length, 1);
+      }
       assert.doesNotMatch(html, /href="\//);
     }
     const landingLinks = hreflang(landing);

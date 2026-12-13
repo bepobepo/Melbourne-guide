@@ -176,6 +176,10 @@ test('a redirected index.html is cached clean and served for /?lang=en', async t
   assert.equal(await worker.dispatch('fetch', { request: new Request(host.scope + '?lang=en', { method: 'POST' }) }), undefined);
   assert.equal(await worker.dispatch('fetch', { request: navigation('https://example.com/?lang=en') }), undefined);
   assert.equal(await worker.dispatch('fetch', { request: navigation(host.scope + 'audio/missing.mp3') }), undefined);
+  assert.equal(await worker.dispatch('fetch', { request: new Request('https://eu.i.posthog.com/i/v0/e/') }), undefined);
+  assert.equal(await worker.dispatch('fetch', { request: new Request('https://eu-assets.i.posthog.com/static/array.js') }), undefined);
+  assert.equal(await worker.dispatch('fetch', { request: new Request('https://us.i.posthog.com/i/v0/e/') }), undefined);
+  assert.equal(await worker.dispatch('fetch', { request: new Request('https://us-assets.i.posthog.com/static/array.js') }), undefined);
 });
 
 test('install stops when a precached asset is not available', async t => {

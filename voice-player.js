@@ -3,6 +3,7 @@ import { completeMp3 } from './mp3.js';
 import { getTrack, assetPath } from './voice-tracks.js';
 import { voiceEndpoint } from './voice-config.js';
 import { isAudioReady } from './audio-ready.js';
+import { analytics, trackType } from './analytics.js';
 
 const cacheName = 'melbourne-field-guide-audio-v1';
 let disposeCurrent;
@@ -170,6 +171,35 @@ export function mountVoice(container, { id, lang }) {
     status.textContent = word('missing');
     return;
   }
+
+  const type = trackType(id);
+  let listening = false;
+  const durationSec = () => Number.isFinite(audio.duration) ? Math.round(audio.duration) : null;
+  const percentListened = () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return 0;
+    return Math.max(0, Math.min(100, Math.round(audio.currentTime / audio.duration * 100)));
+  };
+  audio.addEventListener('play', () => {
+    if (listening && audio.currentTime >= 0.3) return;
+    listening = true;
+    analytics.audioStarted({ track_id: id, track_type: type, lang, duration_sec: durationSec() });
+  });
+  audio.addEventListener('timeupdate', () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    analytics.audioProgress({
+      track_id: id, track_type: type, lang,
+      percent: audio.currentTime / audio.duration * 100,
+    });
+  });
+  audio.addEventListener('ended', () => {
+    analytics.audioProgress({ track_id: id, track_type: type, lang, percent: 100 });
+  });
+  audio.addEventListener('pause', () => {
+    if (!listening || audio.ended) return;
+    analytics.audioPaused({
+      track_id: id, track_type: type, lang, percent_listened: percentListened(),
+    });
+  });
 
   const setSource = source => {
     resetSource();
