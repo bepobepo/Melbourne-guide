@@ -15,6 +15,7 @@ import { languages, resolveLanguage, defaultLanguage } from '../languages.js';
 import { isAudioReady } from '../audio-ready.js';
 import { tracksForRun } from '../scripts/generate-audio.mjs';
 import { readSiteConfig, siteUrl } from '../site.config.mjs';
+import { routes, places, page, routePage } from '../walks.js';
 import { renderPublicSite } from '../scripts/build-static-pages.mjs';
 import { sansStack, serifStack } from '../scripts/font-stack.mjs';
 
@@ -94,7 +95,7 @@ test('static pages, canonicals, hreflang, sitemap and robots agree', async () =>
   assert.match(ru, /Аудиогид по Мельбурну на русском/);
   assert.match(ruRoute, /Пешеходный маршрут по центру Мельбурна/);
   assert.match(ru, /не заказанная экскурсия/);
-  const expectedLocs = [];
+  const expectedLocs = [origin];
   for (const language of languages) {
     const landing = pages.files[language.code + '/index.html'];
     const route = pages.files[language.code + '/walking-route/index.html'];
@@ -111,13 +112,10 @@ test('static pages, canonicals, hreflang, sitemap and robots agree', async () =>
       const jsonLd = scripts.filter(script => /application\/ld\+json/.test(script[1]));
       const modules = scripts.filter(script => /type="module"/.test(script[1]));
       assert.equal(jsonLd.length, 1);
-      if (html.includes('name="posthog-key"')) {
-        assert.equal(modules.length, 1);
-        assert.match(modules[0][1], /landing-analytics\.js/);
-      } else {
-        assert.equal(modules.length, 0);
-        assert.equal(scripts.length, 1);
-      }
+      assert.match(modules[0][1], /articles\.js/);
+      assert.equal(modules.length, html.includes('name="posthog-key"') ? 2 : 1);
+      if (modules.length === 2) assert.match(modules[1][1], /landing-analytics\.js/);
+      assert.equal(scripts.length, modules.length+1);
       assert.doesNotMatch(html, /href="\//);
     }
     const landingLinks = hreflang(landing);
@@ -128,15 +126,23 @@ test('static pages, canonicals, hreflang, sitemap and robots agree', async () =>
       assert.equal(landingLinks[other.htmlLang], origin + other.code + '/');
       assert.equal(routeLinks[other.htmlLang], origin + other.code + '/walking-route/');
     }
-    expectedLocs.push(origin + language.code + '/', origin + language.code + '/walking-route/');
+    const l = language.code;
+    for (const path of ['/'+l+'/', '/'+l+'/about/', ...routes.map(r=>routePage(r,l)), ...Object.keys(places).map(id=>page(l,id))]) {
+      const file = pages.files[path.slice(1)+'index.html'];
+      assert.equal(canonical(file), origin+path.slice(1));
+      assert.equal(Object.keys(hreflang(file)).length, languages.length+1);
+      assert.doesNotMatch(file, /noindex|undefined|chatgpt\.site|\/support\//i);
+      JSON.parse(file.match(/ld\+json">([\s\S]+?)<\/script>/)[1]);
+      expectedLocs.push(origin+path.slice(1));
+    }
   }
   const locs = [...pages.files['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.deepEqual(locs.sort(), expectedLocs.sort());
-  assert.equal([...pages.files['sitemap.xml'].matchAll(/hreflang="x-default"/g)].length, languages.length * 2);
+  assert.equal([...pages.files['sitemap.xml'].matchAll(/hreflang="x-default"/g)].length, expectedLocs.length - 1);
   assert.match(pages.files['robots.txt'], new RegExp('Sitemap: ' + origin.replace(/[.]/g, '\\.') + 'sitemap\\.xml'));
   assert.doesNotMatch(pages.files['robots.txt'], /github\.io/);
   assert.equal([...pages.files['robots.txt'].matchAll(/^Disallow:/gm)].length, 0);
-  assert.match(ruRoute, /href="\.\.\/\.\.\/\?lang=ru&amp;stop=flinders"/);
+  assert.match(ruRoute, /href="\.\.\/\.\.\/\?lang=ru&amp;stop=flinders&amp;walk=walking-route"/);
   assert.match(ru, /href="\.\.\/\?lang=ru"/);
   assert.match(ru, /href="\.\.\/en\/"/);
   assert.match(enRoute, /href="\.\.\/\.\.\/ru\/walking-route\/"/);
@@ -188,7 +194,7 @@ test('the deployment artifact keeps the app and adds the public pages', async t 
     }
   }
   for (const file of ['sitemap.xml', 'robots.txt', 'index.html', 'app.js', 'sw.js', 'manifest.webmanifest', 'languages.js',
-    'walking-route.js', 'audio-ready.js', 'icons/icon-192.png', 'assets/fonts/dm-sans-latin-400-normal.woff2', 'style.css']) {
+    'hosts/index.html', 'welcome.svg', 'articles.js', 'walks.css', 'en/flinders-street-station/index.html', 'walking-route.js', 'audio-ready.js', 'icons/icon-192.png', 'assets/fonts/dm-sans-latin-400-normal.woff2', 'style.css']) {
     assert.equal((await stat(join(dest, file))).isFile(), true, file);
   }
   assert.match(await readFile(join(dest, 'audio-ready.js'), 'utf8'), /export const readyAudio = \[]/);

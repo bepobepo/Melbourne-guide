@@ -277,3 +277,15 @@ export function mountVoice(container, { id, lang }) {
     }
   });
 }
+
+export async function saveTrack(id, lang) {
+  const track = getTrack(id, lang);
+  if (!track || !isAudioReady(track)) throw new Error('Recording unavailable');
+  const cache = await caches.open(cacheName);
+  const key = new URL('./.voice-cache/' + encodeURIComponent(assetPath(track)), import.meta.url).href;
+  if (await cache.match(key)) return;
+  const response = await fetch(recordingURL(track), { credentials: 'omit', signal: AbortSignal.timeout(25000) });
+  if (!response.ok) throw new Error('Recording unavailable');
+  const blob = await validatedBlob(await response.blob());
+  await cache.put(key, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } }));
+}

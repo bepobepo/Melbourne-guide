@@ -1,3 +1,5 @@
+import {routes,title,routePage,page,words,choices,story,faq,heroTitle} from './walks.js'
+import {setStop,routeFor,journey,finish,share,progress,addressLink,addressText} from './journey.js'
 import {text} from './guide-copy.js';
 import {sites} from './sites.js';
 import {mountMap} from './map.js';
@@ -6,7 +8,7 @@ import {audioSession, readTipJarFromDocument, shouldShowTipBanner, readTipDismis
 import {icon} from './icons.js';
 import {mountVoice, stopVoice} from './voice-player.js';
 import {languages, languageByCode, resolveLanguage, defaultLanguage} from './languages.js';
-import {walkingLoop} from './walking-route.js';
+
 import {analytics} from './analytics.js';
 
 const main = document.querySelector('#main');
@@ -107,10 +109,10 @@ function syncHeaderClearance() {
   document.documentElement.style.setProperty('--header-clearance', Math.ceil(headerEl.getBoundingClientRect().height) + 'px');
 }
 function card(site) {
-  return `<button class="place-card" data-site="${html(site.id)}">
+  return `<a href="${page(lang,site.id)}" class="place-card" data-site="${html(site.id)}">
     <span class="card-photo"><img src="${html(site.image)}" alt=""><span class="photo-number">${String(site.number).padStart(2,'0')}</span></span>
-    <span class="card-copy"><span class="place-category ${html(site.category)}"><i></i>${html(category(site.category))}</span><strong>${html(site.name[lang])}</strong><span class="card-description">${html(site.summary[lang])}</span><span class="card-distance"${userLocation ? '' : ' dir="ltr"'}>${icon('pin',14)}${userLocation ? label('distance.away',{distance:formatDistance(site)}) : html(site.address)}</span></span>
-    <span class="card-arrow">${icon('chevron',16)}</span></button>`;
+    <span class="card-copy"><span class="place-category ${html(site.category)}"><i></i>${html(category(site.category))}</span><strong>${html(site.name[lang])}</strong><span class="card-description">${html(site.summary[lang])}</span><span class="card-distance" dir="auto">${icon('pin',14)}${userLocation ? label('distance.away',{distance:formatDistance(site)}) : html(addressText(site,lang))}</span></span>
+    </a>`;
 }
 function nearby() {
   document.querySelector('#near-title').textContent=userLocation?u('nearby.title'):u('nearby.discover');
@@ -151,27 +153,28 @@ function fieldNote(){
   const site=byId(selected);
   return `<div class="note-art" aria-hidden="true">${icon('binoculars',46)}</div><div class="note-copy"><span class="eyebrow">${label('field.label')}</span><h3>${label('field.title')}</h3><p>${html(site.question[lang])}</p></div><button data-prompt="${html(site.id)}" class="ink-btn">${label('field.open')} ${icon('right',16)}</button>`;
 }
-function walkingLoopSection() {
-  const stops = [...walkingLoop.stops, walkingLoop.returnsTo];
-  const items = stops.map((id, index) => {
-    const place = byId(id).name[lang];
-    const name = index === stops.length - 1 ? label('loop.return') : html(place);
-    return `<li><button data-site="${id}">${name}</button></li>`;
-  });
-  return `<details class="walking-loop"><summary>${label('loop.title')}</summary>
-    <p>${label('loop.intro')}</p><ol>${items.join('')}</ol></details>`;
-}
 function explore() {
  main.innerHTML=`<div class="wrap explore-page">
- <section class="hero"><div class="hero-copy"><div class="eyebrow geo-tag"><span></span>${label('hero.region')}</div><h1>${label('hero.lead')} <em>${label('hero.city')}</em><b>${label('hero.period')}</b></h1><p>${label('hero.description')}</p></div><div class="hero-picture"><img alt="" src="./assets/station-engraving.webp"><span dir="ltr">${label('hero.coordinates')}</span></div></section>
- <div class="discover-grid"><section class="map-section"><div class="heading-row"><h2>${icon('map',22)}${label('map.title')}</h2><span class="map-count"><i></i>${label('counts.' + new Intl.PluralRules(locale()).select(sites.length), {count:sites.length})}</span></div>
+ <section class="hero"><div class="hero-copy"><div class="eyebrow geo-tag"><span></span>${label('hero.region')}</div><h1>${heroTitle(lang)}</h1><p>${words(lang)[1]}</p><div class="tools"><a class="primary" href="/?lang=${lang}&amp;walk=walking-route&amp;stop=flinders">${icon('walk',19)} ${words(lang)[7]} · ${new Intl.NumberFormat(lang,{style:"unit",unit:"minute",unitDisplay:"short"}).format(30)}</a><button class="quiet" id="show-map">${icon('map',18)} ${words(lang)[23]}</button></div></div><div class="hero-picture"><img alt="" src="./assets/station-engraving.webp"><span dir="ltr">${label('hero.coordinates')}</span></div></section>
+ ${choices(lang)}<div class="discover-grid" id="city"><section class="map-section"><div class="heading-row"><h2>${icon('map',22)}${label('map.title')}</h2><span class="map-count"><i></i>${label('counts.' + new Intl.PluralRules(locale()).select(sites.length), {count:sites.length})}</span></div>
  <div class="map-shell"><div class="map-view"><div id="map"></div><span class="map-tag">${icon('pin',13)} ${label('map.tag')}</span><div class="map-controls"><button id="zoom-in" aria-label="${label('map.zoomIn')}">${icon('plus',17)}</button><button id="zoom-out" aria-label="${label('map.zoomOut')}">${icon('minus',17)}</button></div><span class="north" aria-hidden="true">${label('map.north')}<i></i></span></div><div id="location-bar" aria-live="polite"></div></div></section>
  <section class="near-section"><div class="heading-row"><h2>${icon('pin',22)}<span id="near-title"></span></h2><button class="link-btn" data-all>${label('nearby.all')} ${icon('right',16)}</button></div><div id="near-cards"></div></section></div>
  <section class="field-note" id="field-note">${fieldNote()}</section>
- ${walkingLoopSection()}</div>`;
+ ${story(lang)}${faq(lang)}<nav class="extra"><a href="/${lang}/about/">${text("seo.route.back",lang)}</a><a href="/${lang}/">${label("directory.title")}</a><a href="/hosts/">${text("guide.hostCard",lang)}</a></nav></div>`;
   nearby();locationBar();updateMap();
+  document.querySelector('#show-map').onclick=()=>document.querySelector('#city').scrollIntoView()
+  document.querySelector('.jump').remove()
+  if(location.hash==='#city')requestAnimationFrame(()=>document.querySelector('#city').scrollIntoView())
+  exploreResume()
+  document.title=words(lang)[0]
   document.querySelector('#zoom-in').onclick=()=>map.zoom(1);
   document.querySelector('#zoom-out').onclick=()=>map.zoom(-1);
+}
+function exploreResume(){
+  document.querySelector(".hero .resume")?.remove()
+  const recent=routes.find(r=>progress(r)>0)
+  if(recent)document.querySelector('.hero .tools')?.insertAdjacentHTML('afterend',`<a class="resume" href="/?lang=${lang}&walk=${recent.key}&stop=${recent.stops[progress(recent)]}">${words(lang)[8]} · ${title(recent,lang)}</a>`)
+
 }
 function modal(content,accessibleName) {
   stopVoice();
@@ -186,19 +189,24 @@ function openSite(id,prompt=false,fromList=false,visited=new Set(),source='list'
   analytics.landmarkOpened({ site_id: s.id, site_name: s.name[lang], lang, source });
   visited.add(id);
   if (visited.size === sites.length) visited = new Set([id]);
-  const next = sites.filter(site => !visited.has(site.id))
+  const route=routeFor(id), index=route?.stops.indexOf(id)
+  setStop(id,lang,route)
+  const next = route ? byId(route.stops[index+1]) : sites.filter(site => !visited.has(site.id))
     .sort((a, b) => distance(s, a) - distance(s, b))[0];
   const nextButton = next ? `<button type="button" class="next-stop"><span><small>${label('site.next')}</small>
-    <strong>${next.number}. ${html(next.name[lang])}</strong></span>${icon('right',20)}</button>` : '';
+    <strong>${html(next.name[lang])}</strong></span></button>` : route ? `<button class="next-stop" data-finish><strong>${words(lang)[9]}</strong></button>` : '';
   selected=id;map?.select(id);
+  if(route)exploreResume();
   const field=document.querySelector('#field-note');if(field)field.innerHTML=fieldNote();
   const offer = renderSiteOffer(s.id, lang);
   const image = `<img class="detail-photo" src="${html(s.image)}" alt="${html(s.alt[lang])}">`;
   const caption = s.caption?.[lang];
   const figure = caption ? `<figure class="site-image">${image}<figcaption class="site-image-caption">${html(caption)}</figcaption></figure>` : image;
   const backArrow = document.documentElement.dir === 'rtl' ? '→' : '←';
-  modal(`${figure}<div class="detail-body">${fromList?`<button class="back-list" data-all>${backArrow} ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2><p class="detail-address">${icon('pin',16)} <span dir="ltr">${html(s.address)}</span></p>${offer}<div class="site-voice"></div>${historyParagraphs(s.history[lang])}
-  <details class="question" ${prompt?'open':''}><summary>${icon('binoculars',20)} ${label('field.title')} ${icon('down',16)}</summary><p>${html(s.question[lang])}</p><button class="reveal" aria-expanded="false">${label('field.reveal')}</button><p class="answer" hidden>${html(s.answer[lang])}</p></details><div class="detail-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${html(s.lat)},${html(s.lon)}&travelmode=walking" target="_blank" rel="noopener noreferrer">${icon('walk',17)} ${label('site.directions')} ${icon('arrowup',13)}</a><a href="${html(s.source)}" target="_blank" rel="noopener noreferrer">${label('site.readMore')} ${icon('arrowup',13)}</a></div>${nextButton}</div>`,s.name[lang]);
+  modal(`${figure}<div class="detail-body">${route?journey(route,index,lang):""}${fromList?`<button class="back-list" data-all>${backArrow} ${label('directory.title')}</button>`:''}<span class="place-category ${html(s.category)}"><i></i>${html(category(s.category))}</span><h2 tabindex="-1">${html(s.name[lang])}</h2>${addressLink(s,html,lang)}${offer}<div class="site-voice"></div>${historyParagraphs(s.history[lang])}
+  <details class="question" ${prompt?'open':''}><summary>${icon('binoculars',20)} ${label('field.title')} ${icon('down',16)}</summary><p>${html(s.question[lang])}</p><button class="reveal" aria-expanded="false">${label('field.reveal')}</button><p class="answer" hidden>${html(s.answer[lang])}</p></details><div class="detail-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${html(s.lat)},${html(s.lon)}&travelmode=walking" target="_blank" rel="noopener noreferrer">${icon('walk',17)} ${label('site.directions')} ${icon('arrowup',13)}</a><a href="${html(s.source)}" target="_blank" rel="noopener noreferrer">${label('site.readMore')} ${icon('arrowup',13)}</a></div><div class="tools">${share(lang)}<a class="quiet" href="${page(lang,id)}">${label('nav.history')}</a>${index>0?`<button class="quiet" data-prev>${html(byId(route.stops[index-1]).name[lang])}</button>`:''}</div>${nextButton}</div>`,s.name[lang]);
+  sheet.querySelector('[data-prev]')?.addEventListener('click',()=>openSite(route.stops[index-1]))
+  sheet.querySelector('[data-finish]')?.addEventListener('click',()=>modal(finish(route,lang),words(lang)[10]))
   if (next) sheet.querySelector('.next-stop').onclick = () => {
     openSite(next.id, false, fromList, visited);
     sheet.querySelector('.detail-body h2').focus({preventScroll:true});
@@ -208,19 +216,20 @@ function openSite(id,prompt=false,fromList=false,visited=new Set(),source='list'
   if(prompt) sheet.querySelector('.question').scrollIntoView({block:'nearest'});
 }
 function allPlaces() {
- const title=u('directory.title');
+ setStop(null,lang);const title=u('directory.title');
  modal(`<div class="directory"><div class="eyebrow">${label('directory.region')}</div><h2>${html(title)}</h2><label class="search">${icon('search')}<input type="search" id="site-search" placeholder="${label('directory.search')}" aria-label="${label('directory.search')}"></label><div class="filters">${['all','architecture','culture','history','parks'].map(k=>`<button data-filter="${k}" aria-pressed="${k==='all'}">${html(k==='all'?u('directory.all'):category(k))}</button>`).join('')}</div><div class="directory-results"></div></div>`,title);
  let filter='all';
  function refresh(){
  const q=sheet.querySelector('input').value.trim().toLocaleLowerCase(locale());
- const found=ranked().filter(s=>(filter==='all'||s.category===filter)&&[...Object.values(s.name),s.address].some(v=>String(v).toLocaleLowerCase(locale()).includes(q)));
+ const found=ranked().filter(s=>(filter==='all'||s.category===filter)&&[...Object.values(s.name),s.address,addressText(s,lang)].some(v=>String(v).toLocaleLowerCase(locale()).includes(q)));
  sheet.querySelector('.directory-results').innerHTML=found.map(card).join('') || `<p>${label('directory.empty')}</p>`;
  }
  sheet.querySelector('input').oninput=refresh;
  sheet.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter; sheet.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh()});refresh();
 }
 document.addEventListener('click',e=>{
- const el=e.target.closest('button');if(!el)return;
+ const el=e.target.closest('button,a[data-site]');if(!el)return;
+ if(el.matches('a[data-site]')){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault()}
  if(el.hasAttribute('data-close'))sheet.close();
  else if(el.hasAttribute('data-all'))allPlaces();
  else if(el.dataset.site)openSite(el.dataset.site,false,!!el.closest('.directory'));
@@ -228,6 +237,8 @@ document.addEventListener('click',e=>{
 });
 sheet.addEventListener('close',()=>{
   if(sheet.open)return;
+  setStop(null,lang);
+  if(view==='explore')exploreResume()
   document.body.classList.remove('modal-open');
   if(view==='explore')stopVoice();
 });
@@ -276,7 +287,7 @@ function render() {
   header();
   if(view==='explore') {
     explore();
-    if(locationState==='idle')getLocation();
+
   } else {
     main.innerHTML=renderGuide(view,lang,{tipJarUrl:readTipJarFromDocument(document)});
     activateGuide(main,view,lang);
@@ -292,7 +303,7 @@ function render() {
   syncTipBanner();
 }
 audioSession.subscribe(() => syncTipBanner());
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
+window.addEventListener('hashchange',()=>{render();if(location.hash!=='#city')window.scrollTo(0,0);});
 window.addEventListener('resize', syncHeaderClearance);
 document.fonts?.ready.then(syncHeaderClearance);
 analytics.useContext(() => ({ lang, dir: languageDirection(lang) }));

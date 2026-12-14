@@ -155,9 +155,9 @@ test('the tip jar is absent without a url and tracked when one is set', () => {
     assert.equal([...info.matchAll(/class="tip-jar"/g)].length, 1, lang);
     assert.equal(renderGuide('history', lang, { tipJarUrl: url }).includes('tip-jar'), false, lang);
   }
-  assert.ok(renderTipBanner('en', url).includes('Buy me a flat white'));
-  assert.ok(renderTipBanner('he', url).includes('קנו לי פלאט וייט'));
-  assert.ok(renderTipBanner('ar', url).includes('اشتروا لي فلات وايت'));
+  assert.ok(renderTipBanner('en', url).includes('Buy me a coffee'));
+  assert.ok(renderTipBanner('he', url).includes('הזמינו אותי לקפה'));
+  assert.ok(renderTipBanner('ar', url).includes('ادعوني إلى فنجان قهوة'));
 });
 
 test('the listening banner waits for two tracks and stays closed after dismiss', () => {

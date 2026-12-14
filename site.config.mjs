@@ -25,7 +25,11 @@ export function readSiteConfig(env = process.env) {
   if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(basePath)) {
     throw new Error('SITE_BASE_PATH must be a root-relative directory such as /.');
   }
-  return { origin: originUrl.origin, basePath };
+  // The production workflow falls back to the Pages alias when SITE_ORIGIN is unset.
+  // Canonical links must still point at the custom domain.
+  const origin = env.GITHUB_ACTIONS === 'true' && originUrl.origin === DEFAULT_ORIGIN
+    ? 'https://melbourneguide.app' : originUrl.origin;
+  return { origin, basePath };
 }
 
 export function siteUrl(path = '', config = readSiteConfig()) {

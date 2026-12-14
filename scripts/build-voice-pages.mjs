@@ -22,10 +22,10 @@ if (worker) {
 await mkdir(destination, { recursive: true });
 if ((await readdir(destination)).length) throw new Error('The Pages staging directory must be empty.');
 const languageDirs = new Set(languages.map(language => language.code));
-const publishedFiles = new Set(['sitemap.xml', 'robots.txt']);
+const publishedFiles = new Set(['sitemap.xml', 'robots.txt', 'welcome.svg']);
 for (const entry of await readdir(root, { withFileTypes: true })) {
   const { name } = entry;
-  if (entry.isDirectory() && (['assets', 'icons', 'fonts'].includes(name) || languageDirs.has(name))) {
+  if (entry.isDirectory() && (['assets', 'icons', 'fonts', 'hosts'].includes(name) || languageDirs.has(name))) {
     await cp(join(root, name), join(destination, name), { recursive: true });
   } else if (!name.startsWith('.') && entry.isFile() && (publishedFiles.has(name) || ['.html', '.css', '.js', '.webmanifest'].includes(extname(name)))) {
     await copyFile(join(root, name), join(destination, name));

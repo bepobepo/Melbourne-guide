@@ -84,7 +84,7 @@ export function selectThirdCurrency(code, storage) {
   return writeThirdCurrencyChoice(code, storage) ? code : null;
 }
 
-function pageCopy(lang, format = value => value) {
+function pageCopy(lang, format = value => value, spoken = false) {
   const copy = {};
   for (const [key, pair] of Object.entries(labels)) {
     if (/^guide\.\w+$/.test(key)) copy[key.slice(6)] = format(pair[lang]);
@@ -92,7 +92,7 @@ function pageCopy(lang, format = value => value) {
   const records = prefix => Object.entries(sections)
     .filter(([id]) => id.startsWith(prefix + '.')).map(([, section]) => section[lang]);
   copy.chapters = records('chapter').map(s => [s.period, s.title, s.story].map(format));
-  copy.sections = records('transport').map(s => [s.title, s.story].map(format));
+  copy.sections = records('transport').map(s => [s.title, spoken ? s.story : (s.display ?? s.story)].map(format));
   return copy;
 }
 
@@ -102,7 +102,7 @@ function currencyName(code, lang) {
 
 // Shared by the guide pages and the audio track catalogue.
 export function guideNarration(id, lang) {
-  const c = pageCopy(lang);
+  const c = pageCopy(lang, undefined, true);
   if (id === 'history') {
     const chapters = c.chapters.map(([, title, story]) => title + '. ' + story);
     return [c.historyTitle + '.', ...chapters].join('\n\n');

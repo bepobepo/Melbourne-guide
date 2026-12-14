@@ -74,7 +74,10 @@ try {
         await verify(() => assertHtml(language.code + '/' + page, title));
       }
     }
-    await verify(() => assertHtml('sitemap.xml', '/' + languages[0].code + '/'));
+    await verify(() => assertHtml('en/flinders-street-station/', 'www.google.com/maps/search/'));
+    await verify(() => assertHtml('he/laneways-and-arcades/', 'data-walk="laneways-and-arcades"'));
+    await verify(() => assertHtml('hosts/', 'welcome.svg'));
+    await verify(() => assertHtml('sitemap.xml', '/en/flinders-street-station/'));
     await verify(() => assertHtml('robots.txt', 'Sitemap:'));
   }
   const tracks = workerOnly ? stop : worker ? [] : allTracks();

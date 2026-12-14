@@ -53,7 +53,21 @@ self.addEventListener('fetch', event => {
     (url.pathname === new URL(scope).pathname || url.pathname === new URL(entry).pathname);
   url.search = '';
   const key = isHome ? entry : url.href;
-  if (!assets.has(key)) return;
+  if (!assets.has(key)) {
+    // Keep previously visited walk and stop pages available on the street.
+    if (request.mode !== 'navigate' || !url.pathname.endsWith('/')) return;
+    event.respondWith((async () => {
+      const cache = await caches.open(version);
+      try {
+        const response = await fetch(request);
+        if (response.ok && !response.redirected) await cache.put(key, response.clone()).catch(() => {});
+        return response;
+      } catch {
+        return (await cache.match(key)) || Response.redirect(scope);
+      }
+    })());
+    return;
+  }
   event.respondWith((async () => {
     const cached = await (await caches.open(version)).match(key);
     if (cached) return request.mode === 'navigate' && cached.redirected ? cleanResponse(cached) : cached;

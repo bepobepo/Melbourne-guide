@@ -1,313 +1,92 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { languages, defaultLanguage } from '../languages.js';
+import { languages } from '../languages.js';
 import { readSiteConfig, siteUrl } from '../site.config.mjs';
 import { readPosthogConfig, applyPosthogToHtml } from './posthog-config.mjs';
-import { walkingLoop } from '../walking-route.js';
 import { sansStack, serifStack } from './font-stack.mjs';
-import { sections, text } from '../guide-copy.js';
+import { text } from '../guide-copy.js';
 import { sites } from '../sites.js';
 
-const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+import { readTipJarUrl } from './tip-jar-config.mjs';
+import {icon} from '../icons.js'
+import {places,page,choices,routes,stats,title,words,routePage,story,faq} from '../walks.js'
+import {share,directions,addressLink} from '../journey.js'
+const esc = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
-
-function jsonLd(value) {
-  return JSON.stringify(value).replace(/</g, '\\u003c');
+const cards=(ids,l,number=false)=>ids.map((id,i)=>{let s=places[id];return `<a class="step" href="${page(l,id)}"><img loading="lazy" src="${s.image.slice(1)}" alt="${esc(s.alt[l])}"><div><strong>${number?(i+1)+'. ':''}${esc(s.name[l])}</strong><small>${esc(s.summary[l])}</small></div></a>`}).join('')
+const directory=l=>`<h2>${text('ui.directory.title',l)}</h2><div class="all-stops">${cards(sites.map(s=>s.id),l)}</div>`
+export function homeContent(tipJarUrl) {
+  return `<div class="wrap explore-page"><section class="hero"><div class="hero-copy"><div class="eyebrow geo-tag">Victoria, Australia</div><h1>Explore <em>Melbourne</em><b>.</b></h1><p>${words('en')[1]}</p><div class="tools"><a href="/en/walking-route/" class="primary">Start this walk · 30 min</a><a class="quiet" href="/en/">All places</a></div></div><div class="hero-picture"><img alt="" src="/assets/station-engraving.webp"></div></section>${choices('en')}${directory('en')}${story('en',tipJarUrl)}${faq('en')}</div>`;
 }
 
-function asset(depth, path) {
-  return '../'.repeat(depth) + String(path).replace(/^\.\//, '');
+export function renderPublicSite(config = readSiteConfig(), posthog = readPosthogConfig(), tipJarUrl = readTipJarUrl()) {
+const origin = siteUrl('', config).slice(0,-1)
+const files = {}
+const urls = [`  <url><loc>${origin}/</loc></url>`]
+const img='/assets/melbourne-field-guide-social-v3.jpg'
+const meta=(path,name,description,photo,entity,lang='en')=>`<title>${esc(name)}</title>
+<link rel="canonical" href="${origin+path}"><meta name="description" content="${esc(description)}">
+<meta property="og:site_name" content="Melbourne Field Guide"><meta property="og:title" content="${esc(name)}"><meta property="og:type" content="website"><meta property="og:image" content="${origin+photo}"><meta property="og:url" content="${origin+path}"><meta property="og:description" content="${esc(description)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(name)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${origin+photo}">
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name,description,inLanguage:lang,url:origin+path,isAccessibleForFree:true,mainEntity:entity}).replaceAll('<','\\u003c')}</script>`
+const list=(ids,l)=>({'@type':'ItemList',itemListElement:ids.map((id,i)=>({'@type':'ListItem',position:i+1,name:places[id].name[l],url:origin+page(l,id)}))})
+const href=(id,l,r)=>'/?lang='+l+'&amp;stop='+id+(r?'&amp;walk='+r.key:'')
+const ids=sites.map(s=>s.id)
+for(const lang of languages){
+ const l=lang.code,w=words(l),t=k=>text('ui.'+k,l),go='/?lang='+l,home='/'+l+'/'
+ const dir=lang.dir==='rtl'?' dir="rtl"':''
+ function emit(path,name,desc,body,entity,photo=img,id='',key=''){
+ const variants=languages.map(x=>({...x,path:path.replace(home,'/'+x.code+'/'),name:text('ui.'+x.nameKey,x.code)}))
+ const alternate=variants.map(x=>`<link rel="alternate" hreflang="${x.htmlLang}" href="${origin+x.path}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${origin+variants[0].path}">`
+ const nav=variants.map(x=>`<a lang="${x.htmlLang}" hreflang="${x.htmlLang}" href="${x.path}">${x.name}</a>`).join('')
+ const depth = '../'.repeat(path.split('/').length - 2)
+ const alternates = alternate.replaceAll('<link ', '<xhtml:link ').replaceAll('">','"/>')
+ urls.push(`  <url><loc>${origin+path}</loc>${alternates}</url>`)
+ const html = `<!DOCTYPE html><html lang="${lang.htmlLang}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#203f34">
+ ${meta(path,name,desc,photo,entity,lang.htmlLang)}${alternate}<link rel="icon" href="/icons/apple-touch-icon.png">
+ <style>body{font-family:${sansStack}}h1,h2{font-family:${serifStack}}</style>
+ ${['style','map','voice','walks'].map(x=>'<link rel="stylesheet" href="/'+x+'.css">').join('')}</head>
+ <body data-language="${l}" data-place="${id}" data-walk="${key}"><div class="article">
+ <header class="top"><a class="brand" href="${go}"><span class="brand-mark">${icon('tram',27)}</span><span class="wordmark">${t('brand.city')}<small>${t('brand.subtitle')}</small></span></a><details><summary>${icon('globe',18)} ${text('ui.'+lang.nameKey,l)}</summary><nav class="locales">${nav}</nav></details></header>
+ <main>${body}</main>
+ <footer><a href="${home}about/">${text('seo.route.back',l)}</a><a href="${go}#info">${t('nav.info')}</a><a href="/install.html#${l}">${t('footer.install')}</a><a href="/photo-credits.html">${t('footer.credits')}</a></footer>
+ </div><script type="module" src="/articles.js"></script></body></html>`
+ const relative = html.replace(/(href|src)="\//g, (_,attr)=>attr+'="'+depth)
+ files[path.slice(1)+'index.html']=applyPosthogToHtml(relative, posthog, {scriptSrc:depth+'landing-analytics.js'})
+ }
+ const cover=(url,alt)=>`<img class="cover" src="${url}" alt="${esc(alt)}">`
+ const map=`<div class="atlas-box"><div class="atlas"></div><div class="map-controls"><button id="plus" aria-label="${t('map.zoomIn')}">${icon('plus')}</button><button id="minus" aria-label="${t('map.zoomOut')}">${icon('minus')}</button></div></div>`
+ emit(home,text('seo.landing.title',l)+' · '+w[0],w[1],`<section class="intro"><div><span class="eyebrow">${t('hero.region')}</span><h1>${w[0]}</h1><p class="description">${esc(w[1])} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
+ emit(home+'about/',text('seo.route.back',l)+' · Melbourne Field Guide',w[18],`${story(l,tipJarUrl)}<div class="tools"><a class="primary" href="${go}">${text('seo.landing.open',l)}</a><a class="quiet" href="${home}">${t('directory.title')}</a></div>${faq(l)}`,{'@type':'Person',name:'Benny'})
+ for(const r of routes){
+ const desc=r.stops.map(id=>places[id].name[l]).join(' · ')
+ const start=places[r.stops[0]],routeTitle=title(r,l)
+ const directionsLink='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+start.lat+','+start.lon+'&destination='+[places[r.loop?start.id:r.stops.at(-1)].lat,places[r.loop?start.id:r.stops.at(-1)].lon].join(',')+'&waypoints='+r.stops.slice(1,r.loop?undefined:-1).map(id=>[places[id].lat,places[id].lon].join(',')).join('%7C')
+ emit(routePage(r,l),routeTitle+' · '+text('seo.route.heading',l),desc,`<a class="back" href="${go}">${w[2]}</a>
+ <section class="intro"><div><span class="eyebrow">${t('map.tag')}</span><h1>${esc(routeTitle)}</h1><div class="time">${stats(r,l)}</div><p class="estimate">${w[20]}</p>
+ <p>${r.loop?esc(t('loop.intro')):esc(desc)}</p>
+ <div class="actions"><a class="primary" href="${href(start.id,l,r)}">${icon('walk')} ${w[7]}</a><button class="quiet" id="download">${w[11]}</button>${share(l)}</div><div id="feedback" role="status"></div></div>${cover('/assets/'+r.photo+'.jpg',places[r.photo].alt[l])}</section>
+ <div class="split"><div><h2>${text('seo.route.stopsTitle',l)}</h2>${cards(r.stops,l,true)}${r.loop?'<p>'+t('loop.return')+'</p>':''}</div><div><h2>${t('map.title')}</h2>${map}<div class="tools"><a target="_blank" rel="noopener" class="quiet" href="${esc(directionsLink)}">${t('site.directions')}</a></div></div></div>`,list(r.stops,l),'/assets/'+r.photo+'.jpg','',r.key)
+ }
+ for(const s of sites){
+ const nearby=sites.filter(x=>x!==s).sort((a,b)=>Math.hypot(a.lat-s.lat,.79*(a.lon-s.lon))-Math.hypot(b.lat-s.lat,.79*(b.lon-s.lon))).slice(0,3)
+ const related=routes.filter(r=>r.stops.includes(s.id))
+ const p=page(l,s.id),image=s.image.slice(1)
+ emit(p,s.name[l]+' · '+w[0],s.summary[l],`<a class="back" href="${home}">${t('directory.title')}</a><section class="intro"><div><span class="eyebrow">${t('category.'+s.category)} · ${t('map.tag')}</span><h1>${esc(s.name[l])}</h1>${!s.name[l].includes(s.name.en)?'<bdi>'+esc(s.name.en)+'</bdi>':''}<p class="description">${esc(s.summary[l])}</p>${addressLink(s,esc,l)}<div id="listen"></div><div class="tools"><a class="primary" href="${href(s.id,l)}">${text('seo.landing.open',l)}</a>${share(l)}</div></div><div>${cover(image,s.alt[l])}${s.caption?.[l]?'<small>'+esc(s.caption[l])+'</small>':''}</div></section>
+ <div class="split"><div><h2>${t('nav.history')}</h2>${s.history[l].split(/\n\s*\n/).map(a=>'<p>'+esc(a)+'</p>').join('')}<h2>${t('field.title')}</h2><details><summary>${esc(s.question[l])}</summary><p>${esc(s.answer[l])}</p></details><p><a href="${esc(s.source)}" rel="noopener" target="_blank">${t('site.readMore')}</a></p></div><div>${map}<div class="tools"><a href="${esc(directions(s))}" class="quiet" target="_blank" rel="noopener">${t('site.directions')}</a></div></div></div>
+ <h2>${t('nearby.places')}</h2><div class="all-stops">${cards(nearby.map(x=>x.id),l)}</div>${related.length?'<h2>'+w[2]+'</h2><div class="tools">'+related.map(r=>'<a class="quiet" href="'+routePage(r,l)+'">'+title(r,l)+'</a>').join('')+'</div>':''}`,
+ {'@type':'TouristAttraction',name:s.name[l],alternateName:s.name.en,image:origin+image,description:s.summary[l],url:origin+p,geo:{'@type':'GeoCoordinates',latitude:s.lat,longitude:s.lon}},image,s.id)
+ }
 }
-
-function appHref(depth, lang, { hash = '', stop = '' } = {}) {
-  const params = new URLSearchParams();
-  params.set('lang', lang);
-  if (stop) params.set('stop', stop);
-  return '../'.repeat(depth) + '?' + params.toString() + (hash ? '#' + hash : '');
-}
-
-function languageHref(depth, kind, language) {
-  const target = kind === 'landing' ? language.code + '/' : language.code + '/walking-route/';
-  return '../'.repeat(depth) + target;
-}
-
-function pagePath(language, kind) {
-  return kind === 'landing' ? language.code + '/' : language.code + '/walking-route/';
-}
-
-function alternates(kind, config) {
-  const links = languages.map(language => ({
-    hreflang: language.htmlLang,
-    href: siteUrl(pagePath(language, kind), config),
-  }));
-  links.push({
-    hreflang: 'x-default',
-    href: siteUrl(pagePath(defaultLanguage(), kind), config),
-  });
-  return links;
-}
-
-function stopById(id) {
-  const site = sites.find(item => item.id === id);
-  if (!site) throw new Error('Walking route is missing ' + id);
-  return site;
-}
-
-function head({ language, kind, title, description, config, depth }) {
-  const canonical = siteUrl(pagePath(language, kind), config);
-  const image = siteUrl('assets/melbourne-field-guide-social-v3.jpg', config);
-  const imageAlt = text('seo.landing.imageAlt', language.code);
-  const brand = text('ui.brand.name', language.code);
-  const prefix = asset(depth, '');
-  const alternateLocales = languages
-    .filter(item => item.code !== language.code)
-    .map(item => `<meta property="og:locale:alternate" content="${item.ogLocale}">`)
-    .join('\n  ');
-  return `<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#203f34">
-  <title>${escapeHtml(title)}</title>
-  <meta name="description" content="${escapeHtml(description)}">
-  <link rel="canonical" href="${escapeHtml(canonical)}">
-  ${alternates(kind, config).map(link => `<link rel="alternate" hreflang="${link.hreflang}" href="${escapeHtml(link.href)}">`).join('\n  ')}
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="${escapeHtml(brand)}">
-  <meta property="og:locale" content="${language.ogLocale}">
-  ${alternateLocales}
-  <meta property="og:title" content="${escapeHtml(title)}">
-  <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:url" content="${escapeHtml(canonical)}">
-  <meta property="og:image" content="${escapeHtml(image)}">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeHtml(imageAlt)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(title)}">
-  <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${escapeHtml(image)}">
-  <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
-  <link rel="icon" href="${prefix}icons/apple-touch-icon.png">
-  <style>
-    @font-face{font-family:"DM Sans";src:url("${prefix}assets/fonts/dm-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
-    @font-face{font-family:"DM Sans";src:url("${prefix}assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
-    @font-face{font-family:"DM Serif Text";src:url("${prefix}assets/fonts/dm-serif-text-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
-    @font-face{font-family:"Noto Sans Hebrew";src:url("${prefix}assets/fonts/noto-sans-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
-    @font-face{font-family:"Noto Sans Hebrew";src:url("${prefix}assets/fonts/noto-sans-hebrew-hebrew-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
-    @font-face{font-family:"Noto Serif Hebrew";src:url("${prefix}assets/fonts/noto-serif-hebrew-hebrew-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
-    @font-face{font-family:"Noto Sans Arabic";src:url("${prefix}assets/fonts/noto-sans-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
-    @font-face{font-family:"Noto Sans Arabic";src:url("${prefix}assets/fonts/noto-sans-arabic-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
-    @font-face{font-family:"Noto Naskh Arabic";src:url("${prefix}assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
-    *{box-sizing:border-box}
-    body{margin:0;background:#f7f5ed;color:#243e33;font:1rem/1.6 ${sansStack}}
-    a{color:inherit}
-    a:focus-visible{outline:3px solid #aa5837;outline-offset:3px}
-    .skip{position:absolute;inset-inline-start:12px;top:-40px;background:#fff;padding:8px 12px}
-    [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{letter-spacing:0}
-    [dir="rtl"] .address,[dir="rtl"] .stops{text-align:start}
-    .skip:focus{top:8px}
-    header,footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-    header,main,footer{width:min(44rem,calc(100% - 32px));margin-inline:auto}
-    header{padding:18px 0;border-bottom:1px solid #dcded1}
-    .brand{font-family:${serifStack};font-size:1.35rem;text-decoration:none}
-    nav{display:flex;flex-wrap:wrap;gap:8px 14px}
-    nav a[aria-current="page"]{font-weight:700}
-    main{padding:28px 0 12px}
-    h1,h2,h3{font-family:${serifStack};font-weight:400;line-height:1.15;letter-spacing:-.03em}
-    h1{font-size:clamp(2rem,6vw,3.15rem);margin:0 0 12px}
-    h2{font-size:1.7rem;margin:1.6rem 0 .4rem}
-    h3{font-size:1.25rem;margin:0 0 .3rem}
-    p{margin:0 0 .9rem}
-    .notice{background:#f3eee0;border:1px solid #dfd5be;border-radius:10px;padding:12px 14px;font-weight:700}
-    .actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:16px 0 8px}
-    .open{display:inline-block;background:#203f34;color:#fffdf4;text-decoration:none;border-radius:6px;padding:12px 16px;font-weight:700}
-    .hero-img,.stops img{display:block;width:100%;height:auto;border-radius:10px;margin:8px 0 16px}
-    .stops{list-style:none;padding:0;margin:0}
-    .stops li{border-top:1px solid #dcded1;padding:16px 0}
-    .stops img{max-height:240px;object-fit:cover}
-    .address{color:#687168;font-size:.95rem}
-    footer{border-top:1px solid #dcded1;padding:16px 0 32px;color:#5c675c;font-size:.95rem}
-  </style>
-</head>`;
-}
-
-function structuredData(language, kind, title, description, config) {
-  const canonical = siteUrl(pagePath(language, kind), config);
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: title,
-    description,
-    url: canonical,
-    inLanguage: language.htmlLang,
-    isAccessibleForFree: true,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: text('ui.brand.name', language.code),
-      url: siteUrl('', config),
-    },
-    about: {
-      '@type': 'Place',
-      name: 'Melbourne CBD',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Melbourne',
-        addressRegion: 'VIC',
-        addressCountry: 'AU',
-      },
-    },
-  };
-  if (kind === 'landing') {
-    data.primaryImageOfPage = siteUrl('assets/melbourne-field-guide-social-v3.jpg', config);
-  } else {
-    data.mainEntity = {
-      '@type': 'ItemList',
-      itemListElement: walkingLoop.stops.map((id, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: stopById(id).name[language.code],
-        url: siteUrl('?lang=' + language.code + '&stop=' + id, config),
-      })),
-    };
-  }
-  return `<script type="application/ld+json">${jsonLd(data)}</script>`;
-}
-
-function chrome(language, kind, depth, body) {
-  const code = language.code;
-  const brand = escapeHtml(text('ui.brand.name', code));
-  const navLabel = escapeHtml(text('ui.language.label', code));
-  const links = languages.map(item => {
-    const current = item.code === code ? ' aria-current="page"' : '';
-    const name = escapeHtml(text('ui.' + item.nameKey, item.code));
-    return `<a href="${languageHref(depth, kind, item)}" hreflang="${item.htmlLang}" lang="${item.htmlLang}"${current}>${name}</a>`;
-  }).join('');
-  const install = escapeHtml(text('ui.footer.install', code));
-  const credits = escapeHtml(text('ui.footer.credits', code));
-  return `<body>
-  <a class="skip" href="#content">${escapeHtml(text('ui.nav.skip', code))}</a>
-  <header>
-    <a class="brand" href="${escapeHtml(appHref(depth, code))}">${brand}</a>
-    <nav aria-label="${navLabel}">${links}</nav>
-  </header>
-  <main id="content">
-    ${body}
-  </main>
-  <footer>
-    <a href="${asset(depth, 'install.html')}#${code}">${install}</a>
-    <a href="${asset(depth, 'photo-credits.html')}">${credits}</a>
-  </footer>
-</body>`;
-}
-
-function landingPage(language, config, posthog) {
-  const code = language.code;
-  const title = text('seo.landing.title', code);
-  const description = text('seo.landing.description', code);
-  const documentTitle = title + ' · ' + text('ui.brand.name', code);
-  const depth = 1;
-  const copy = key => escapeHtml(text(key, code));
-  const body = `
-    <h1>${copy('seo.landing.heading')}</h1>
-    <p class="notice">${copy('seo.landing.selfGuided')}</p>
-    <p>${copy('seo.landing.lede')}</p>
-    <p class="actions"><a class="open" href="${escapeHtml(appHref(depth, code))}">${copy('seo.landing.open')}</a>
-      <a href="./walking-route/">${copy('seo.landing.routeLink')}</a></p>
-    <img class="hero-img" src="${asset(depth, 'assets/melbourne-field-guide-social-v3.jpg')}" width="1200" height="630" alt="${copy('seo.landing.imageAlt')}">
-    <section>
-      <h2>${copy('seo.landing.coversTitle')}</h2>
-      <p>${copy('seo.landing.coversBody')}</p>
-    </section>
-    <section>
-      <h2>${copy('seo.landing.routeTitle')}</h2>
-      <p>${copy('seo.landing.routeBody')}</p>
-      <p><a href="./walking-route/">${copy('seo.landing.routeLink')}</a></p>
-    </section>
-    <section>
-      <h2>${copy('seo.landing.audioTitle')}</h2>
-      <p>${copy('seo.landing.audioBody')}</p>
-    </section>
-    <section>
-      <h2>${copy('seo.landing.practicalTitle')}</h2>
-      <p>${copy('seo.landing.practicalBody')}</p>
-      <p><a href="${escapeHtml(appHref(depth, code, { hash: 'info' }))}">${copy('seo.landing.practicalLink')}</a></p>
-    </section>`;
-  return documentOf(language, 'landing', documentTitle, description, config, depth, body, posthog);
-}
-
-function routePage(language, config, posthog) {
-  const code = language.code;
-  const title = text('seo.route.title', code);
-  const description = text('seo.route.description', code);
-  const documentTitle = title + ' · ' + text('ui.brand.name', code);
-  const depth = 2;
-  const copy = key => escapeHtml(text(key, code));
-  const items = walkingLoop.stops.map(id => {
-    const site = stopById(id);
-    const href = escapeHtml(appHref(depth, code, { stop: id }));
-    return `<li><article>
-      <img src="${asset(depth, site.image)}" alt="${escapeHtml(site.alt[code])}">
-      <h3><a href="${href}">${escapeHtml(site.name[code])}</a></h3>
-      <p class="address" dir="ltr">${escapeHtml(site.address)}</p>
-      <p>${escapeHtml(site.summary[code])}</p>
-      <p><a href="${escapeHtml(site.source)}" target="_blank" rel="noopener noreferrer">${copy('ui.site.readMore')}</a></p>
-    </article></li>`;
-  }).join('\n');
-  const returning = stopById(walkingLoop.returnsTo);
-  const body = `
-    <h1>${copy('seo.route.heading')}</h1>
-    <p class="notice">${copy('seo.landing.selfGuided')}</p>
-    <p>${copy('seo.route.note')}</p>
-    <p class="actions"><a class="open" href="${escapeHtml(appHref(depth, code))}">${copy('seo.landing.open')}</a>
-      <a href="../">${copy('seo.route.back')}</a></p>
-    <section>
-      <h2>${copy('seo.route.directionsTitle')}</h2>
-      <p>${copy('ui.loop.intro')}</p>
-    </section>
-    <section>
-      <h2>${copy('seo.route.stopsTitle')}</h2>
-      <ol class="stops">
-        ${items}
-        <li><a href="${escapeHtml(appHref(depth, code, { stop: returning.id }))}">${copy('ui.loop.return')}</a></li>
-      </ol>
-    </section>
-    <p><a href="${escapeHtml(appHref(depth, code, { hash: 'info' }))}">${copy('seo.landing.practicalLink')}</a></p>`;
-  return documentOf(language, 'route', documentTitle, description, config, depth, body, posthog);
-}
-
-function documentOf(language, kind, title, description, config, depth, body, posthog = null) {
-  // These documents are readable without JavaScript. They do not register the
-  // service worker or link the web app manifest, so installation stays on the
-  // guide itself and the manifest scope stays the site root. Analytics, when
-  // configured, is a deferred module and is omitted entirely otherwise.
-  const htmlHead = head({ language, kind, title, description, config, depth })
-    .replace('</head>', structuredData(language, kind, title, description, config) + '\n</head>');
-  const html = `<!doctype html>
-<html lang="${language.htmlLang}"${language.dir === 'rtl' ? ' dir="rtl"' : ''}>
-${htmlHead}
-${chrome(language, kind, depth, body)}
-</html>
-`;
-  return applyPosthogToHtml(html, posthog, {
-    scriptSrc: posthog ? asset(depth, 'landing-analytics.js') : '',
-  });
-}
-
-function sitemap(config) {
-  const urls = languages.flatMap(language => ['landing', 'route'].map(kind => {
-    const loc = siteUrl(pagePath(language, kind), config);
-    const links = alternates(kind, config).map(link =>
-      `    <xhtml:link rel="alternate" hreflang="${link.hreflang}" href="${escapeHtml(link.href)}"/>`).join('\n');
-    return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n${links}\n  </url>`;
-  }));
-  return `<?xml version="1.0" encoding="UTF-8"?>
+files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join('\n')}
 </urlset>
-`;
+`
+files['robots.txt'] = robots(config)
+return { files }
 }
 
 function robots(config) {
@@ -316,19 +95,6 @@ Allow: /
 
 Sitemap: ${siteUrl('sitemap.xml', config)}
 `;
-}
-
-export function renderPublicSite(config = readSiteConfig(), posthog = readPosthogConfig()) {
-  const files = {};
-  for (const language of languages) {
-    files[language.code + '/index.html'] = landingPage(language, config, posthog);
-    files[language.code + '/walking-route/index.html'] = routePage(language, config, posthog);
-  }
-  files['sitemap.xml'] = sitemap(config);
-  files['robots.txt'] = robots(config);
-  // Touch the parsed guide so a missing section fails here rather than as an empty page.
-  if (!sections['site.flinders']) throw new Error('GUIDE.md did not produce landmark text.');
-  return { files };
 }
 
 async function writeStable(url, contents) {

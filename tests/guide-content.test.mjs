@@ -58,7 +58,7 @@ test('a reviewed history edit reaches the site and revises only its edited narra
   await mkdir(join(dir, 'assets'));
   for (const file of ['scripts/build-content.mjs', 'scripts/build-static-pages.mjs', 'scripts/guide-markdown.mjs',
     'scripts/render-install.mjs', 'scripts/render-credits.mjs', 'scripts/font-stack.mjs', 'scripts/audio-ready.mjs', 'scripts/posthog-config.mjs', 'scripts/tip-jar-config.mjs', 'site.config.mjs',
-    'languages.js', 'walking-route.js', 'assets/photos.json', 'package.json', 'index.html', 'manifest.webmanifest',
+    'languages.js', 'walking-route.js', 'icons.js', 'journey.js', 'walks.js', 'assets/photos.json', 'package.json', 'index.html', 'manifest.webmanifest',
     'sites.js', 'guides.js', 'partners.js', 'analytics.js', 'voice-tracks.js']) {
     await copyFile(new URL(file, root), join(dir, file));
   }

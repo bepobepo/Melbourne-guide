@@ -8,3 +8,8 @@ audio/
 
 # Generated from the editable GUIDE.md source by npm scripts.
 /guide-copy.js
+
+# The public build generates routes, landmark pages and about pages per locale.
+/??/*/index.html
+/zh-hans/*/index.html
+/zh-hant/*/index.html

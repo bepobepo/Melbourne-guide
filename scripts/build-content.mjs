@@ -38,8 +38,8 @@ const posthog = readPosthogConfig();
 const tipJarUrl = readTipJarUrl();
 const home = siteUrl('', config);
 const social = siteUrl('assets/melbourne-field-guide-social-v3.jpg', config);
-const title = text('ui.document.title', 'en')
-  .replace('%section%', text('ui.nav.explore', 'en')).replace('%brand%', text('ui.brand.name', 'en'));
+const title = 'Free Melbourne CBD walking tour & audio guide · Melbourne Field Guide';
+const { generateStaticPages, homeContent } = await import('./build-static-pages.mjs');
 const primary = defaultLanguage();
 const notes = languages.map(language => {
   const note = escapeHtml(text('seo.landing.selfGuided', language.code));
@@ -66,6 +66,19 @@ index = replaceOnce(index, /<meta property="og:url" content="[^"]*">/, '<meta pr
 index = replaceOnce(index, /<meta property="og:image" content="[^"]*">/, '<meta property="og:image" content="' + escapeHtml(social) + '">');
 index = replaceOnce(index, /<meta name="twitter:image" content="[^"]*">/, '<meta name="twitter:image" content="' + escapeHtml(social) + '">');
 index = replaceOnce(index, /<noscript id="static-fallback">[\s\S]*?<\/noscript>/, noscript);
+const description = text('ui.document.description', 'en');
+for (const property of ['property="og:', 'name="twitter:']) {
+  for (const [key, value] of Object.entries({title, description})) {
+    const start = '<meta ' + property + key + '" content="';
+    index = replaceOnce(index, new RegExp(start + '[^"]*">'), start + escapeHtml(value) + '">');
+  }
+}
+const schema = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Melbourne Field Guide',
+  url: home, description, isAccessibleForFree: true, inLanguage: languages.map(l => l.htmlLang)
+}).replaceAll('<', '\\u003c');
+index = replaceOnce(index, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + schema + '</script>');
+index = replaceOnce(index, /<!-- guide:start -->[\s\S]*?<!-- guide:end -->/, '<!-- guide:start -->' + homeContent(tipJarUrl) + '<!-- guide:end -->');
 index = applyPosthogToHtml(index, posthog);
 index = applyTipJarToHtml(index, tipJarUrl);
 await write('index.html', index);
@@ -81,7 +94,7 @@ if (Object.keys(metadata).some(key => metadata[key] !== manifest[key])) {
 
 await write('photo-credits.html', renderCredits(text, sections, JSON.parse(await read('assets/photos.json'))));
 
-const { generateStaticPages } = await import('./build-static-pages.mjs');
+
 await generateStaticPages(root, config, posthog);
 
 const { allTracks } = await import('../voice-tracks.js');
