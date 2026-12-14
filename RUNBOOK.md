@@ -92,3 +92,20 @@ Product analytics is optional PostHog. The browser loads it asynchronously, keep
 The guide has no checkout. The four visitor links in `partners.js` are plain destination URLs. To measure an affiliate offer later, replace that partner’s `url` and set `sponsored` to `true`, then rebuild. A support link is published only when `TIP_JAR_URL` is an https page (a repository variable or secret of that name, passed into the pages build). Leave it unset and neither the Local info line nor the listening banner is rendered. The banner appears after two different audio tracks start in the same visit, and it can be closed for that browser session.
 
 After the domain is verified, use Search Console (and Yandex, if you added it) for impressions and clicks, especially queries in Russian and the URLs `/ru/` and `/ru/walking-route/`. Look again after several weeks; useful data can take longer, and a listing is not guaranteed. Count completed support payments separately from search clicks and from `outbound_link_clicked`. Add a page per landmark only if these pages, or people using the guide, show that it is worth it.
+
+### Walk and offline audio reports
+
+All four events include the route slug in `walk_id`, the active language in `lang` and the route length in `stop_count`. The event payloads use built-in routes and languages. They never include a visitor identifier, GPS coordinates, an error message or a raw URL.
+
+| Event | Trigger | Additional properties |
+| --- | --- | --- |
+| `walk_started` | The interactive guide opens the first stop on a new walk. A route description, a reload and a link to a later stop do not count. | None |
+| `walk_progress` | The visitor reaches a later stop for the first time in this page view. Going back and forward to a previously reached stop does not count again. | `entry_stop` and `stop_number`, both starting at 1 |
+| `walk_completed` | The visitor presses Finish at the final stop. This records use of the guide and cannot establish physical attendance. | `entry_stop`, the first stop opened in this page view |
+| `audio_download_result` | The download button finishes processing the entire route. Each completed request counts once, including a retry. | `saved_count` includes existing cached recordings. `result` is `success` for all stops, `partial` for some and `failure` for none. |
+
+In PostHog, create an ordered funnel from `walk_started` to `walk_progress` with `stop_number = 2`, then `walk_completed`. Keep `walk_id` constant and filter the last two steps to `entry_stop = 1`. Break down the first step by language or route. Use a separate trend for `audio_download_result` grouped by `result`. A visitor who closes the page during a download may leave no result.
+
+PostHog identity and duplicate suppression stay in memory. A new page, reload or later visit can separate events from the same walk, and an offline browser may miss events. Treat the funnel as an estimate of uninterrupted use. Check resumed activity separately with `entry_stop > 1`.
+
+For a smoke test with PostHog configured, open the English 30-minute walk, advance to stop 2, go back and forward, and finish the walk. Expect one start, progress at 2, 3 and 4, and one completion. On the route description, download all four recordings and confirm one result with `saved_count = 4` when all four are available.

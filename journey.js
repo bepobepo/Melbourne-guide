@@ -1,3 +1,4 @@
+import {analytics} from './analytics.js'
 import {words, title,routes,routePage,places,tip} from './walks.js'
 import {icon} from './icons.js'
 import {text,labels} from './guide-copy.js'
@@ -24,6 +25,7 @@ export function setStop(id,l,r){
  document.title=places[id].name[l]+' · Melbourne Field Guide'
  if(r){
  progress(r,r.stops.indexOf(id))
+ analytics.walkStop(r,l,id)
  }
  }else if(!url.hash||url.hash==='#explore')document.title=words(l)[0]
 }
@@ -33,6 +35,7 @@ export function journey(r,n,l){
 }
 export function finish(r,l){
  const support=tip(l);progress(r,-1);setStop(null,l)
+ analytics.walkCompleted(r,l)
  const end=r.loop?`<p>${text('ui.loop.return',l)}</p><a class="quiet" href="${directions(places.flinders)}" target="_blank" rel="noopener">${text('ui.site.directions',l)}</a>`:''
  return `<div class="end"><img class="detail-photo" src="/assets/${r.photo}.jpg" alt=""><div class="detail-body"><span class="eyebrow">${title(r,l)}</span><h2>${words(l)[10]}</h2>${end}${support ? '<p>'+text('guide.tipNote',l)+'</p>'+support : ''}<p><a class="primary" href="/?lang=${l}">${words(l)[2]}</a></p></div></div>`
 }

@@ -1,4 +1,5 @@
 import { languageByCode } from './languages.js';
+import { routes } from './walks.js';
 
 // Cookieless product analytics. With no injected key and host, every call
 // returns before a script, a request or a console message.
@@ -142,9 +143,17 @@ function playKey(props) {
   return String(props.track_id) + '\0' + String(props.lang);
 }
 
+// Only predefined route and language values may reach PostHog. Never attach
+// coordinates, raw query values, storage keys or download errors to an event.
+function walkProperties(route, lang) {
+  if (!routes.includes(route) || !languageByCode(lang)) return null;
+  return { walk_id: route.key, lang, stop_count: route.stops.length };
+}
+
 export function createAnalytics({ config = null, win, doc, getContext } = {}) {
   const enabled = Boolean(config?.key && config?.host);
   const plays = new Map();
+  const walks = new Map();
   const queue = [];
   let booted = false;
   let clicks = false;
@@ -237,6 +246,44 @@ export function createAnalytics({ config = null, win, doc, getContext } = {}) {
         lang: props.lang,
         source: props.source,
       });
+    },
+    walkStop(route, lang, stopId) {
+      if (!enabled) return;
+      const props = walkProperties(route, lang);
+      if (!props) return;
+      const number = route.stops.indexOf(stopId) + 1;
+      if (!number) return;
+      const state = walks.get(route.key);
+      if (!state) {
+        // A link to a later stop or a page reload seeds the current position.
+        // Count real forward motion from there without inventing a new start.
+        const navigation = win?.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+        walks.set(route.key, { entry_stop: number, current: number, furthest: number });
+        if (number === 1 && navigation !== 'reload' && navigation !== 'back_forward') {
+          capture('walk_started', props);
+        }
+        return;
+      }
+      state.current = number;
+      if (number <= state.furthest) return;
+      state.furthest = number;
+      capture('walk_progress', { ...props, entry_stop: state.entry_stop, stop_number: number });
+    },
+    walkCompleted(route, lang) {
+      if (!enabled) return;
+      const props = walkProperties(route, lang);
+      if (!props) return;
+      const state = walks.get(route.key);
+      if (state?.current !== props.stop_count) return;
+      walks.delete(route.key);
+      capture('walk_completed', { ...props, entry_stop: state.entry_stop });
+    },
+    audioDownloadResult(route, lang, saved) {
+      if (!enabled) return;
+      const props = walkProperties(route, lang);
+      if (!props || !Number.isInteger(saved) || saved < 0 || saved > props.stop_count) return;
+      const result = saved === props.stop_count ? 'success' : saved ? 'partial' : 'failure';
+      capture('audio_download_result', { ...props, saved_count: saved, result });
     },
     audioStarted(props) {
       if (!enabled) return;

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
+import { routes } from '../walks.js';
 import { readSiteConfig } from '../site.config.mjs';
 import { readPosthogConfig, applyPosthogToHtml } from '../scripts/posthog-config.mjs';
 import { renderPublicSite } from '../scripts/build-static-pages.mjs';
@@ -81,6 +82,9 @@ test('analytics is a no-op when the key or host is missing', () => {
   quiet.audioProgress({ track_id: 'history', track_type: 'history', lang: 'en', percent: 100 });
   quiet.audioPaused({ track_id: 'history', track_type: 'history', lang: 'en', percent_listened: 10 });
   quiet.nearYouRefreshed({ lang: 'en', result: 'granted', in_cbd: true });
+  quiet.walkStop(routes[0], 'en', routes[0].stops[0]);
+  quiet.walkCompleted(routes[0], 'en');
+  quiet.audioDownloadResult(routes[0], 'en', 1);
   quiet.currencyChanged({ currency: 'JPY', lang: 'ja' });
   assert.equal(scripts.length, 0);
   assert.equal(win.posthog, undefined);
@@ -257,4 +261,92 @@ test('the build injects POSTHOG_KEY and POSTHOG_HOST only when both are set', as
   assert.doesNotMatch(helper + build + workflow, /phc_[A-Za-z0-9]/);
   assert.match(workflow, /POSTHOG_KEY: \$\{\{ vars\.POSTHOG_KEY \|\| secrets\.POSTHOG_KEY \}\}/);
   assert.match(workflow, /POSTHOG_HOST: \$\{\{ vars\.POSTHOG_HOST \|\| secrets\.POSTHOG_HOST \}\}/);
+});
+
+function walkClient(navigationType = 'navigate') {
+  const { doc } = fakeDocument();
+  const win = { performance: { getEntriesByType: () => [{ type: navigationType }] } };
+  const client = createAnalytics({ config: configured, win, doc });
+  client.start();
+  return { client, events: () => captures(win.posthog) };
+}
+
+test('a walk emits one start, new forward positions, and one explicit finish per attempt', () => {
+  for (const route of routes) {
+    const { client, events } = walkClient();
+    const props = { walk_id: route.key, lang: 'ru', stop_count: route.stops.length };
+    const stop = index => client.walkStop(route, 'ru', route.stops[index]);
+    stop(0);
+    stop(0);
+    stop(1);
+    stop(0);
+    client.walkCompleted(route, 'ru');
+    for (let i = 1; i < route.stops.length; i++) stop(i);
+    stop(route.stops.length - 2);
+    client.walkCompleted(route, 'ru');
+    stop(route.stops.length - 1);
+    assert.deepEqual(events(), [
+      { event: 'walk_started', properties: props },
+      ...route.stops.slice(1).map((_, i) => ({
+        event: 'walk_progress', properties: { ...props, entry_stop: 1, stop_number: i + 2 },
+      })),
+    ]);
+    client.walkCompleted(route, 'ru');
+    client.walkCompleted(route, 'ru');
+    assert.equal(events().length, route.stops.length + 1);
+    assert.deepEqual(events().at(-1), {
+      event: 'walk_completed', properties: { ...props, entry_stop: 1 },
+    });
+    stop(0);
+    assert.equal(events().at(-1).event, 'walk_started');
+  }
+});
+
+test('reloading or resuming an existing stop does not add a start or count that stop twice', () => {
+  const route = routes[0];
+  for (const navigationType of ['reload', 'back_forward']) {
+    const { client, events } = walkClient(navigationType);
+    client.walkStop(route, 'ja', route.stops[0]);
+    assert.deepEqual(events(), []);
+    client.walkStop(route, 'ja', route.stops[1]);
+    assert.equal(events()[0].properties.stop_number, 2);
+  }
+  const { client, events } = walkClient();
+  client.walkStop(route, 'he', route.stops[1]);
+  client.walkStop(route, 'he', route.stops[0]);
+  client.walkStop(route, 'ar', route.stops[1]);
+  assert.deepEqual(events(), []);
+  client.walkStop(route, 'ar', route.stops[2]);
+  assert.deepEqual(events(), [{
+    event: 'walk_progress',
+    properties: { walk_id: route.key, lang: 'ar', stop_count: 4, entry_stop: 2, stop_number: 3 },
+  }]);
+});
+
+test('download outcomes count saved recordings, including previously cached tracks', () => {
+  const { client, events } = walkClient();
+  const route = routes[0];
+  const props = { walk_id: route.key, lang: 'zh-hans', stop_count: 4 };
+  for (const saved of [4, 2, 0]) client.audioDownloadResult(route, 'zh-hans', saved);
+  assert.deepEqual(events(), [
+    { event: 'audio_download_result', properties: { ...props, saved_count: 4, result: 'success' } },
+    { event: 'audio_download_result', properties: { ...props, saved_count: 2, result: 'partial' } },
+    { event: 'audio_download_result', properties: { ...props, saved_count: 0, result: 'failure' } },
+  ]);
+});
+
+test('walk analytics ignores unknown URLs, invalid stop and language values and impossible counts', () => {
+  const { client, events } = walkClient();
+  const route = routes[0];
+  const unknown = { ...route, key: 'private' };
+  client.walkStop(unknown, 'en', route.stops[0]);
+  client.walkStop(route, 'en', 'private');
+  client.walkStop(route, 'private', route.stops[0]);
+  client.walkCompleted(unknown, 'en');
+  client.audioDownloadResult(unknown, 'en', 1);
+  client.audioDownloadResult(route, 'private', 1);
+  for (const invalid of [NaN, -1, 1.5, route.stops.length + 1, 'error']) {
+    client.audioDownloadResult(route, 'en', invalid);
+  }
+  assert.deepEqual(events(), []);
 });

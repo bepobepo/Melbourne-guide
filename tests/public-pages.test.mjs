@@ -275,3 +275,19 @@ test('the dev server serves language directories, the sitemap and robots.txt', a
   assert.match(await app.text(), /app\.js/);
   assert.equal(languages.length >= 2, true);
 });
+
+test('every locale has a standalone About heading and route-specific search summaries', () => {
+  for (const {code} of languages) {
+    assert.equal(pages.files[code+'/about/index.html'].match(/<h1>/g)?.length, 1);
+    for (const route of routes) {
+      const html = pages.files[routePage(route,code).slice(1)+'index.html'];
+      const duration = new Intl.NumberFormat(code, {style:'unit',unit:'minute',unitDisplay:'long'}).format(route.min);
+      assert.ok(html.match(/<title>(.*?)<\/title>/)[1].includes(duration));
+      const description = html.match(/name="description" content="(.*?)"/)[1];
+      const entity = JSON.parse(html.match(/ld\+json">([\s\S]+?)<\/script>/)[1]);
+      assert.ok(description.includes('→') || description.includes('←'));
+      assert.ok(entity.description.includes(places[route.stops[0]].name[code]));
+      assert.ok(entity.description.includes(places[route.stops[route.loop?1:route.stops.length-1]].name[code]));
+    }
+  }
+});

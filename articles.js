@@ -1,3 +1,4 @@
+import {analytics} from './analytics.js'
 import {places,words,routes,title} from './walks.js'
 import {progress} from './journey.js'
 import {mountVoice,saveTrack} from './voice-player.js'
@@ -19,11 +20,13 @@ if(r){
  if(step>0&&r.stops[step])document.querySelector('.actions').insertAdjacentHTML('afterbegin',`<a class="primary" href="${link(r.stops[step])}">${words(l)[8]} · ${step+1}/${r.stops.length}</a>`)
  const b=document.querySelector('#download'),msg=document.querySelector('#feedback')
  b.onclick=async()=>{
+ if(b.disabled)return
  b.disabled=true;let count=0
  for(const [i,id] of r.stops.entries()){
  msg.textContent=text('ui.voice.loading',l)+' '+(i+1)+' / '+r.stops.length
  try{await saveTrack('site/'+id,l);count++}catch{}
  }
+ analytics.audioDownloadResult(r,l,count)
  b.disabled=false;msg.textContent=count+'/'+r.stops.length+' · '+text(count===r.stops.length?'ui.voice.saved':'ui.voice.error',l)
  }
 }
