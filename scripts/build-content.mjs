@@ -5,6 +5,7 @@ import { renderCredits } from './render-credits.mjs';
 import { languages, defaultLanguage } from '../languages.js';
 import { readSiteConfig, siteUrl } from '../site.config.mjs';
 import { readPosthogConfig, applyPosthogToHtml } from './posthog-config.mjs';
+import { readTipJarUrl, applyTipJarToHtml } from './tip-jar-config.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
@@ -34,6 +35,7 @@ const escapeHtml = value => value.replace(/[&<>"']/g, char => ({
 // Canonical URLs are fixed here, before the Pages artifact is assembled.
 const config = readSiteConfig();
 const posthog = readPosthogConfig();
+const tipJarUrl = readTipJarUrl();
 const home = siteUrl('', config);
 const social = siteUrl('assets/melbourne-field-guide-social-v3.jpg', config);
 const title = text('ui.document.title', 'en')
@@ -65,6 +67,7 @@ index = replaceOnce(index, /<meta property="og:image" content="[^"]*">/, '<meta 
 index = replaceOnce(index, /<meta name="twitter:image" content="[^"]*">/, '<meta name="twitter:image" content="' + escapeHtml(social) + '">');
 index = replaceOnce(index, /<noscript id="static-fallback">[\s\S]*?<\/noscript>/, noscript);
 index = applyPosthogToHtml(index, posthog);
+index = applyTipJarToHtml(index, tipJarUrl);
 await write('index.html', index);
 const manifest = JSON.parse(await read('manifest.webmanifest'));
 const metadata = {

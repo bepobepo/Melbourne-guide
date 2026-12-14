@@ -1,5 +1,5 @@
 self.PRECACHE = {
-  "revision": "e834c445f9da5d11a5dc",
+  "revision": "cd9806c85d5eb34e7ff5",
   "files": [
     "./analytics.js",
     "./app.js",
@@ -63,6 +63,7 @@ self.PRECACHE = {
     "./map.css",
     "./map.js",
     "./mp3.js",
+    "./partners.js",
     "./photo-credits.html",
     "./sites.js",
     "./style.css",
