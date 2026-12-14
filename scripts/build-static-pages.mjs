@@ -15,6 +15,27 @@ import {share,directions,addressLink} from '../journey.js'
 const esc = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
+// Keep each walk summary in the visitor’s language. Place names come
+// from the route data so the endpoints follow any change in stop order.
+function routeSummary(route, l) {
+  const first = places[route.stops[0]].name[l]
+  const last = places[route.stops.at(-1)].name[l]
+  const duration = new Intl.NumberFormat(l, {style:'unit', unit:'minute', unitDisplay:'long'}).format(route.min)
+  const endpoints = route.loop ? [...route.stops.map(id=>places[id].name[l]), first] : [first, last]
+  const path = endpoints.join(['he','ar'].includes(l) ? ' ← ' : ' → ')
+  const topic = {
+    en:'Free Melbourne audio walk', ru:'Бесплатный аудиогид по Мельбурну',
+    'zh-hans':'墨尔本免费语音漫步', 'zh-hant':'墨爾本免費語音漫步',
+    ja:'メルボルンの無料音声ガイド付き散策', ko:'멜버른 무료 오디오 도보 투어',
+    vi:'Đi bộ khám phá Melbourne với thuyết minh miễn phí', id:'Jelajah Melbourne dengan panduan audio gratis',
+    hi:'मेलबर्न में मुफ़्त ऑडियो गाइड के साथ पैदल सैर', es:'Paseo por Melbourne con audioguía gratuita',
+    fr:'Balade à Melbourne avec audioguide gratuit', de:'Melbourne zu Fuß mit kostenlosem Audioguide',
+    it:'Passeggiata a Melbourne con audioguida gratuita', he:'סיור רגלי במלבורן עם מדריך קולי חינם',
+    ar:'جولة سيرًا على الأقدام في ملبورن مع دليل صوتي مجاني'
+  }[l]
+  return { duration, path, topic, description: [topic, stats(route,l), path].join(' · ') }
+}
+
 const cards=(ids,l,number=false)=>ids.map((id,i)=>{let s=places[id];return `<a class="step" href="${page(l,id)}"><img loading="lazy" src="${s.image.slice(1)}" alt="${esc(s.alt[l])}"><div><strong>${number?(i+1)+'. ':''}${esc(s.name[l])}</strong><small>${esc(s.summary[l])}</small></div></a>`}).join('')
 const directory=l=>`<h2>${text('ui.directory.title',l)}</h2><div class="all-stops">${cards(sites.map(s=>s.id),l)}</div>`
 export function homeContent(tipJarUrl) {
@@ -59,14 +80,14 @@ for(const lang of languages){
  const cover=(url,alt)=>`<img class="cover" src="${url}" alt="${esc(alt)}">`
  const map=`<div class="atlas-box"><div class="atlas"></div><div class="map-controls"><button id="plus" aria-label="${t('map.zoomIn')}">${icon('plus')}</button><button id="minus" aria-label="${t('map.zoomOut')}">${icon('minus')}</button></div></div>`
  emit(home,text('seo.landing.title',l)+' · '+w[0],w[1],`<section class="intro"><div><span class="eyebrow">${t('hero.region')}</span><h1>${w[0]}</h1><p class="description">${esc(w[1])} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
- emit(home+'about/',text('seo.route.back',l)+' · Melbourne Field Guide',w[18],`${story(l,tipJarUrl)}<div class="tools"><a class="primary" href="${go}">${text('seo.landing.open',l)}</a><a class="quiet" href="${home}">${t('directory.title')}</a></div>${faq(l)}`,{'@type':'Person',name:'Benny'})
+ emit(home+'about/',text('seo.route.back',l)+' · Melbourne Field Guide',w[18],`${story(l,tipJarUrl,true)}<div class="tools"><a class="primary" href="${go}">${text('seo.landing.open',l)}</a><a class="quiet" href="${home}">${t('directory.title')}</a></div>${faq(l)}`,{'@type':'Person',name:'Benny'})
  for(const r of routes){
- const desc=r.stops.map(id=>places[id].name[l]).join(' · ')
+ const {duration,path,topic,description}=routeSummary(r,l)
  const start=places[r.stops[0]],routeTitle=title(r,l)
  const directionsLink='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+start.lat+','+start.lon+'&destination='+[places[r.loop?start.id:r.stops.at(-1)].lat,places[r.loop?start.id:r.stops.at(-1)].lon].join(',')+'&waypoints='+r.stops.slice(1,r.loop?undefined:-1).map(id=>[places[id].lat,places[id].lon].join(',')).join('%7C')
- emit(routePage(r,l),routeTitle+' · '+text('seo.route.heading',l),desc,`<a class="back" href="${go}">${w[2]}</a>
- <section class="intro"><div><span class="eyebrow">${t('map.tag')}</span><h1>${esc(routeTitle)}</h1><div class="time">${stats(r,l)}</div><p class="estimate">${w[20]}</p>
- <p>${r.loop?esc(t('loop.intro')):esc(desc)}</p>
+ emit(routePage(r,l),routeTitle+' · '+duration+' · '+topic,description,`<a class="back" href="${go}">${w[2]}</a>
+ <section class="intro"><div><span class="eyebrow">${esc(text('seo.route.heading',l))}</span><h1>${esc(routeTitle)}</h1><div class="time">${stats(r,l)}</div><p class="estimate">${w[20]}</p>
+ <p>${r.loop?esc(t('loop.intro')):esc(path)}</p>
  <div class="actions"><a class="primary" href="${href(start.id,l,r)}">${icon('walk')} ${w[7]}</a><button class="quiet" id="download">${w[11]}</button>${share(l)}</div><div id="feedback" role="status"></div></div>${cover('/assets/'+r.photo+'.jpg',places[r.photo].alt[l])}</section>
  <div class="split"><div><h2>${text('seo.route.stopsTitle',l)}</h2>${cards(r.stops,l,true)}${r.loop?'<p>'+t('loop.return')+'</p>':''}</div><div><h2>${t('map.title')}</h2>${map}<div class="tools"><a target="_blank" rel="noopener" class="quiet" href="${esc(directionsLink)}">${t('site.directions')}</a></div></div></div>`,list(r.stops,l),'/assets/'+r.photo+'.jpg','',r.key)
  }

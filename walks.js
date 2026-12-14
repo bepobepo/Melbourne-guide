@@ -54,9 +54,10 @@ export function choices(l){
  let w=words(l)
  return `<section class="walks" id="walks"><div class="heading-row"><h2>${w[2]}</h2><a class="jump" href="/?lang=${l}#city">${w[23]}</a></div><div class="tiles">${routes.map(r=>`<a class="tile" href="${routePage(r,l)}"><img alt="" src="/assets/${r.photo}.jpg"><div><strong>${title(r,l)}</strong><span>${stats(r,l)}</span></div></a>`).join('')}</div><p class="estimate">${w[20]}</p></section>`
 }
-export function story(l,url) {
+export function story(l,url,standalone=false) {
+ const heading=standalone?'h1':'h2'
  const w=words(l)
- return `<section class="story"><img loading="lazy" src="/assets/melbourne-field-guide-social-v3.jpg" alt="${text('seo.landing.imageAlt',l)}"><div><h2>${w[17]}</h2><p>${w[18]}</p><p>— Benny</p>${tip(l,url)}</div></section>`
+ return `<section class="story"><img loading="lazy" src="/assets/melbourne-field-guide-social-v3.jpg" alt="${text('seo.landing.imageAlt',l)}"><div><${heading}>${w[17]}</${heading}><p>${w[18]}</p><p>— Benny</p>${tip(l,url)}</div></section>`
 }
 export function faq(l){
  let w=words(l),questions=[[w[19],w[21]+' '+w[14]],[text('seo.landing.coversTitle',l),w[1]],[text('seo.landing.audioTitle',l),text('seo.landing.audioBody',l)],[w[15],w[16]],[text('ui.loop.title',l),text('ui.loop.intro',l)],[text('ui.language.label',l),languageCodes.map(code=>`<a href="/${code}/" lang="${code}">${new Intl.DisplayNames([code],{type:'language'}).of(code)}</a>`).join(' · ')]]
