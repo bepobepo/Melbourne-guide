@@ -12,6 +12,8 @@ concurrency:
 
 jobs:
   deploy:
+    outputs:
+      published: ${{ steps.current.outputs.publish }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -98,7 +100,37 @@ jobs:
         env:
           PAGES_URL: ${{ steps.deploy.outputs.page_url }}
         run: node scripts/check-voice-pages.mjs
-      - name: Notify IndexNow of changed guide pages
-        if: success() && steps.current.outputs.publish == 'true' && github.repository == 'bepobepo/Melbourne-guide'
-        continue-on-error: true
-        run: node scripts/indexnow.mjs "$RUNNER_TEMP/site"
+
+  indexnow:
+    name: Notify IndexNow
+    needs: deploy
+    if: needs.deploy.outputs.published == 'true' && github.repository == 'bepobepo/Melbourne-guide'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild public pages without audio
+        env:
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://melbourne-field-guide.pages.dev' }}
+          SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH || '/' }}
+          TIP_JAR_URL: ${{ vars.TIP_JAR_URL || secrets.TIP_JAR_URL }}
+        run: npm run content:build
+      - name: Submit changed pages only for the current production commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded build for $GITHUB_SHA."
+            exit 0
+          fi
+          node scripts/indexnow.mjs .
