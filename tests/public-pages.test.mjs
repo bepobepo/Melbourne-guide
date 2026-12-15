@@ -326,3 +326,14 @@ test('each language has a localised guide, short walk and return path from every
   }
   assert.equal(titles.size, languages.length);
 });
+
+test('translated landing pages identify their language in English alongside the local heading', () => {
+  const english = new Intl.DisplayNames(['en'], { type: 'language' });
+  for (const { code, htmlLang } of languages) {
+    const html = pages.files[code + '/index.html'];
+    const label = code === 'en' ? labels['ui.hero.region'].en :
+      `<bdi lang="en" dir="ltr">Melbourne guide in ${english.of(htmlLang)}</bdi>`;
+    assert.ok(html.includes(`<span class="eyebrow">${label}</span><h1>${labels['seo.landing.heading'][code]}</h1>`), code);
+  }
+  assert.ok(pages.files['id/index.html'].includes('Melbourne guide in Indonesian</bdi>'));
+});
