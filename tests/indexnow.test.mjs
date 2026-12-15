@@ -69,7 +69,8 @@ test('verify live ownership before sending, keep failed pages pending, then send
     assert.equal(init.method,'POST');
     const batch = JSON.parse(init.body);
     assert.equal(batch.host,'melbourneguide.app');
-    assert.equal(batch.keyLocation,origin+'/'+key+'.txt');
+    assert.equal(batch.key, key);
+    assert.equal('keyLocation' in batch, false);
     posts.push(batch.urlList);
     return new Response(null,{status:result});
   };
@@ -94,4 +95,46 @@ test('verify live ownership before sending, keep failed pages pending, then send
   assert.deepEqual(posts[2],[origin+'/he/']);
   await writeFile(page,site['he/index.html'].replace('</head>','<meta name="robots" content="noindex"></head>'));
   await assert.rejects(snapshot(dir,xml),/indexing directive/);
+});
+
+test('403 triggers one delayed independent verification, without losing unaccepted batches', async t => {
+  const dir = await fixture(t);
+  const posts = [];
+  let writes = 0, waits = 0, checks = 0, badProof = false, secondary = 403;
+  const client = {accountId:'0'.repeat(32), bucket:'test', apiToken:'private',
+    async fetch(url, init) {
+      if (init.method === 'PUT') {
+        writes++;
+        return new Response(null, {status:200});
+      }
+      return new Response(null, {status:404});
+    }
+  };
+  const pause = async ms => { assert.equal(ms, 60000); waits++; };
+  async function request(url, init) {
+    if (url === origin+'/'+key+'.txt') {
+      checks++;
+      return new Response(badProof && checks === 2 ? 'missing' : key);
+    }
+    if (url === origin+'/sitemap.xml') return new Response(xml);
+    assert.equal(init.method, 'POST');
+    assert.equal(init.redirect, 'error');
+    assert.deepEqual(JSON.parse(init.body),{host:'melbourneguide.app',key,urlList:locations(xml)});
+    assert.equal(JSON.stringify(init).includes('private'),false);
+    posts.push(url);
+    return new Response(null,{status:url === 'https://api.indexnow.org/indexnow' ? 403 : secondary});
+  }
+  badProof = true;
+  await assert.rejects(notify(dir,client,request,pause), /out of date/);
+  assert.equal(posts.length,1);
+  assert.equal(writes,0);
+  badProof = false;
+  await assert.rejects(notify(dir,client,request,pause), /403 from yandex.com/);
+  assert.equal(writes,0);
+  secondary = 200;
+  assert.match(await notify(dir,client,request,pause), /yandex.com HTTP 200/);
+  assert.deepEqual(posts.slice(-2),['https://api.indexnow.org/indexnow','https://yandex.com/indexnow']);
+  assert.equal(writes,1);
+  assert.equal(checks,6);
+  assert.equal(waits,3);
 });

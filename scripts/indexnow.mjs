@@ -1,3 +1,4 @@
+import { setTimeout as wait } from 'node:timers/promises';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -6,6 +7,7 @@ import { r2Credentials, readObject, writeObject } from './sync-r2-audio.mjs';
 
 const origin = 'https://melbourneguide.app';
 const endpoint = 'https://api.indexnow.org/indexnow';
+const yandex = 'https://yandex.com/indexnow';
 // Public ownership proof. The protocol requires serving this exact content.
 export const key = 'b44905d3c56c55def3d9cf482eae84ed';
 const proof = origin + '/' + key + '.txt';
@@ -51,27 +53,49 @@ export function changes(previous, current) {
   return urls.filter(url => previous[url] !== current[url]);
 }
 
-export async function notify(directory, client, request = fetch) {
-  const xml = await readFile(join(directory, 'sitemap.xml'), 'utf8');
-  const current = await snapshot(directory, xml);
-  const last = await readObject(client, receipt);
-  const urlList = changes(last === null ? {} : JSON.parse(last.toString('utf8')), current);
-  if (!urlList.length) return 'No changes to submit.';
+async function verifyProduction(xml, request) {
   for (const [url, expected] of [[proof, key], [origin + '/sitemap.xml', xml]]) {
     const response = await request(url, { redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(20000) });
     if (response.status !== 200 || (await response.text()).trim() !== expected.trim()) {
       throw new Error('Production file missing or out of date at ' + url);
     }
   }
-  const response = await request(endpoint, {
-    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: new URL(origin).hostname, key, keyLocation: proof, urlList }),
-  });
-  if (![200, 202].includes(response.status)) throw new Error('IndexNow returned HTTP ' + response.status);
+}
+
+async function submit(urlList, xml, request, pause) {
+  // Root proof is already at /{key}.txt. Use standard key discovery.
+  const body = JSON.stringify({ host: new URL(origin).hostname, key, urlList });
+  for (const target of [endpoint, yandex]) {
+    await verifyProduction(xml, request);
+    const response = await request(target, {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }, body,
+    });
+    const status = response.status;
+    const engine = new URL(target).hostname;
+    if (status === 200 || status === 202) return { engine, status };
+    // A 403 rejects the entire batch. Give the proof time to propagate
+    // before asking another participating engine to verify the same file.
+    if (target === endpoint && status === 403) {
+      console.warn('IndexNow HTTP 403. Rechecking the live proof in 60s before one Yandex submission.');
+      await pause(60000);
+      continue;
+    }
+    const hint = status === 403 ? ' Check crawler access to the root proof file.' : '';
+    throw new Error('IndexNow returned HTTP ' + status + ' from ' + engine + '.' + hint);
+  }
+}
+
+export async function notify(directory, client, request = fetch, pause = wait) {
+  const xml = await readFile(join(directory, 'sitemap.xml'), 'utf8');
+  const current = await snapshot(directory, xml);
+  const last = await readObject(client, receipt);
+  const urlList = changes(last === null ? {} : JSON.parse(last.toString('utf8')), current);
+  if (!urlList.length) return 'No changes to submit.';
+  const result = await submit(urlList, xml, request, pause);
   await writeObject(client, receipt, Buffer.from(JSON.stringify(current)), 'application/json');
-  const status = response.status === 202 ? 'received, key verification pending' : 'received';
-  return `HTTP ${response.status}, ${urlList.length} URL${urlList.length === 1 ? "" : "s"} ${status}. Indexing is not guaranteed.`;
+  const status = result.status === 202 ? 'received, key verification pending' : 'received';
+  return `${result.engine} HTTP ${result.status}, ${urlList.length} URL${urlList.length === 1 ? "" : "s"} ${status}. Indexing is not guaranteed.`;
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
@@ -79,7 +103,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     const client = { ...r2Credentials(), fetch: (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(20000) }) };
     console.log('::notice::IndexNow ' + await notify(process.argv[2], client));
   } catch (error) {
-    console.error('::warning::IndexNow notification incomplete. ' + error.message.replace(/[\r\n]/g, ' '));
+    console.error('::error::IndexNow notification incomplete. ' + error.message.replace(/[\r\n]/g, ' '));
     process.exitCode = 1;
   }
 }
