@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { completeMp3 } from '../mp3.js';
 import {
-  R2_BUCKET, objectUrl, pullRecordings, pushRecordings, r2Credentials,
+  R2_BUCKET, objectUrl, pullRecordings, pushRecordings, r2Credentials, readObject,
 } from '../scripts/sync-r2-audio.mjs';
 import { readSiteConfig, siteUrl } from '../site.config.mjs';
 
@@ -142,4 +142,20 @@ test('a rejected R2 list does not reveal the token', async () => {
       fetch: async () => new Response('token ' + token, { status: 403, headers: { 'content-type': 'text/plain' } }),
     },
   }), error => error.message.includes('HTTP 403') && !error.message.includes(token));
+});
+
+test('R2 reads retry temporary server failures twice, never missing objects or client errors', async () => {
+  const delays = [];
+  const statuses = [500, 503, 200, 404, 403, 429, 502, 504, 500];
+  const client = { accountId, apiToken: token, bucket: R2_BUCKET,
+    fetch: async () => new Response('data', { status: statuses.shift() }),
+  };
+  const read = () => readObject(client, 'audio/test.mp3', async ms => delays.push(ms));
+  assert.equal((await read()).toString(), 'data');
+  assert.equal(await read(), null);
+  await assert.rejects(read(), /HTTP 403/);
+  await assert.rejects(read(), /HTTP 429/);
+  await assert.rejects(read(), /HTTP 500/);
+  assert.deepEqual(delays, [1000, 2000, 1000, 2000]);
+  assert.equal(statuses.length, 0);
 });

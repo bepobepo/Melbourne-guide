@@ -1,3 +1,4 @@
+import { setTimeout as wait } from 'node:timers/promises';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile, rm } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
@@ -65,17 +66,21 @@ export async function listObjectKeys(client) {
   return keys;
 }
 
-export async function readObject(client, key) {
-  const response = await client.fetch(objectUrl(client.accountId, client.bucket, key), {
-    headers: { Authorization: 'Bearer ' + client.apiToken },
-    redirect: 'error',
-  });
-  if (response.status === 404) {
+export async function readObject(client, key, pause = wait) {
+  const url = objectUrl(client.accountId, client.bucket, key);
+  for (let attempt = 0; ; attempt++) {
+    const response = await client.fetch(url, {
+      headers: { Authorization: 'Bearer ' + client.apiToken },
+      redirect: 'error',
+    });
+    if (response.ok) return Buffer.from(await response.arrayBuffer());
     await response.body?.cancel?.().catch(() => {});
-    return null;
+    if (response.status === 404) return null;
+    if (attempt >= 2 || ![500, 502, 503, 504].includes(response.status)) {
+      throw new Error('R2 read failed with HTTP ' + response.status + '.');
+    }
+    await pause(1000 * 2 ** attempt);
   }
-  if (!response.ok) throw new Error('R2 read failed with HTTP ' + response.status + '.');
-  return Buffer.from(await response.arrayBuffer());
 }
 
 export async function writeObject(client, key, bytes, contentType) {
