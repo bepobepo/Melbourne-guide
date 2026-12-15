@@ -55,6 +55,7 @@ const meta=(path,name,description,photo,entity,lang='en')=>`<title>${esc(name)}<
 const list=(ids,l)=>({'@type':'ItemList',itemListElement:ids.map((id,i)=>({'@type':'ListItem',position:i+1,name:places[id].name[l],url:origin+page(l,id)}))})
 const href=(id,l,r)=>'/?lang='+l+'&amp;stop='+id+(r?'&amp;walk='+r.key:'')
 const ids=sites.map(s=>s.id)
+const englishNames = new Intl.DisplayNames(['en'], { type: 'language' })
 for(const lang of languages){
  const l=lang.code,w=words(l),t=k=>text('ui.'+k,l),go='/?lang='+l,home='/'+l+'/'
  const dir=lang.dir==='rtl'?' dir="rtl"':''
@@ -81,7 +82,10 @@ for(const lang of languages){
  const cover=(url,alt)=>`<img class="cover" src="${url}" alt="${esc(alt)}">`
  const map=`<div class="atlas-box"><div class="atlas"></div><div class="map-controls"><button id="plus" aria-label="${t('map.zoomIn')}">${icon('plus')}</button><button id="minus" aria-label="${t('map.zoomOut')}">${icon('minus')}</button></div></div>`
  const summary=text('seo.landing.description',l)
- emit(home,text('seo.landing.title',l),summary,`<section class="intro"><div><span class="eyebrow">${t('hero.region')}</span><h1>${esc(text('seo.landing.heading',l))}</h1><p class="description">${esc(summary)} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
+ // Help English-speaking visitors identify the guide they are sharing.
+ const guideLabel = l === 'en' ? esc(t('hero.region'))
+   : `<bdi lang="en" dir="ltr">Melbourne guide in ${esc(englishNames.of(lang.htmlLang))}</bdi>`
+ emit(home,text('seo.landing.title',l),summary,`<section class="intro"><div><span class="eyebrow">${guideLabel}</span><h1>${esc(text('seo.landing.heading',l))}</h1><p class="description">${esc(summary)} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
  emit(home+'about/',text('seo.route.back',l)+' · Melbourne Field Guide',w[18],`${story(l,tipJarUrl,true)}<div class="tools"><a class="primary" href="${go}">${text('seo.landing.open',l)}</a><a class="quiet" href="${home}">${t('directory.title')}</a></div>${faq(l)}`,{'@type':'Person',name:'Benny'})
  for(const r of routes){
  const {duration,path,topic,description}=routeSummary(r,l)
