@@ -28,3 +28,31 @@ a.map-address {
 a.map-address:hover, a.map-address:focus-visible { color: #974628; }
 .map-address:hover span, .map-address:focus-visible span { text-decoration-color: currentColor; }
 a.map-address:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.guide-languages { margin-block: 32px; }
+.guide-languages h2 { font: 400 clamp(28px, 3vw, 32px)/1.18 var(--serif); }
+.guide-languages p { margin-block: 8px 18px; color: #455849; }
+.guide-languages > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 20px;
+}
+.guide-languages a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.guide-languages bdi { font-weight: 600; font-size: 17px; }
+.guide-languages span { font-size: 14px; color: #455849; }
+.guide-languages a:is(:hover,:focus-visible) bdi { color: var(--rust); text-decoration: underline; }
+@media(max-width:1000px) {
+  .guide-languages > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media(max-width:600px) {
+  .guide-languages > div { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+}

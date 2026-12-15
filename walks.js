@@ -2,7 +2,7 @@ import {readTipJarFromDocument,normalizeHttpsUrl,renderOutboundLink,tipJarContex
 import {sites} from './sites.js'
 import {walkingLoop} from './walking-route.js'
 import {text} from './guide-copy.js'
-import {languageCodes} from './languages.js'
+import {languageCodes,languages} from './languages.js'
 export const places=Object.fromEntries(sites.map(s=>[s.id,s]))
 const slugs='flinders-street-station state-library-victoria block-arcade federation-square st-pauls-cathedral immigration-museum royal-arcade queen-victoria-market flagstaff-gardens carlton-gardens treasury-gardens fitzroy-gardens birrarung-marr alexandra-gardens hosier-lane chinatown'.split(' ')
 export const page=(l,id)=>'/'+l+'/'+slugs[places[id].number-1]+'/'
@@ -59,7 +59,36 @@ export function story(l,url,standalone=false) {
  const w=words(l)
  return `<section class="story"><img loading="lazy" src="/assets/melbourne-field-guide-social-v3.jpg" alt="${text('seo.landing.imageAlt',l)}"><div><${heading}>${w[17]}</${heading}><p>${w[18]}</p><p>— Benny</p>${tip(l,url)}</div></section>`
 }
+// Keep the language names readable for visitors searching in English and
+// those who recognise only the native script. Link to the indexable guides.
+function guideDirectory() {
+ const english = new Intl.DisplayNames(['en'], {type:'language'})
+ const links = languages.map(({code,htmlLang,nameKey}) => {
+  const native = text('ui.'+nameKey,code)
+  return `<a href="/${code}/" hreflang="${htmlLang}"><bdi lang="${htmlLang}">${native}</bdi><span>${english.of(htmlLang)} audio guide</span></a>`
+ })
+ return `<nav class="guide-languages" aria-labelledby="guide-languages-title">
+  <h2 id="guide-languages-title">Online Melbourne guides by language</h2>
+  <p>Choose a language to read the map and listen to stories at all ${sites.length} stops.</p>
+  <div>${links.join('')}</div>
+ </nav>`
+}
+
 export function faq(l){
- let w=words(l),questions=[[w[19],w[21]+' '+w[14]],[text('seo.landing.coversTitle',l),w[1]],[text('seo.landing.audioTitle',l),text('seo.landing.audioBody',l)],[w[15],w[16]],[text('ui.loop.title',l),text('ui.loop.intro',l)],[text('ui.language.label',l),languageCodes.map(code=>`<a href="/${code}/" lang="${code}">${new Intl.DisplayNames([code],{type:'language'}).of(code)}</a>`).join(' · ')]]
- return `<section class="faq"><h2>${text('guide.faqTitle',l)}</h2>${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
+ const w=words(l)
+ const shortWalk=routes.find(route=>route.key==='walking-route')
+ const questions=[
+  [w[19],w[21]+' '+w[14]],
+  [text('seo.landing.coversTitle',l),w[1]],
+  [text('seo.landing.shortQuestion',l),`${text('seo.landing.shortAnswer',l)} <a href="${routePage(shortWalk,l)}">${title(shortWalk,l)}</a>`],
+  [text('seo.landing.audioTitle',l),text('seo.landing.audioBody',l)],
+  [w[15],w[16]],
+  [text('ui.loop.title',l),text('ui.loop.intro',l)]
+ ]
+ if(l!=='en'){
+  const links=languages.map(({code,htmlLang,nameKey})=>`<a href="/${code}/" lang="${htmlLang}">${text('ui.'+nameKey,code)}</a>`)
+  questions.push([text('ui.language.label',l),links.join(' · ')])
+ }
+ const details=questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')
+ return `<section class="faq"><h2>${text('guide.faqTitle',l)}</h2>${details}</section>${l==='en'?guideDirectory():''}`
 }

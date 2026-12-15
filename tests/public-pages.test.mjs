@@ -291,3 +291,38 @@ test('every locale has a standalone About heading and route-specific search summ
     }
   }
 });
+
+test('English readers can reach every translated guide with or without JavaScript', async () => {
+  const shell = await readFile(new URL('index.html', root), 'utf8');
+  const english = new Intl.DisplayNames(['en'], { type: 'language' });
+  for (const [html, prefix] of [[shell, '/'], [pages.files['en/index.html'], '../']]) {
+    const directory = html.match(/<nav class="guide-languages"[^>]+>([\s\S]+?)<\/nav>/)?.[1];
+    assert.ok(directory);
+    assert.equal((directory.match(/<a /g) || []).length, languages.length);
+    for (const { code, htmlLang, nameKey } of languages) {
+      const nativeName = labels['ui.' + nameKey][code];
+      assert.ok(directory.includes(`href="${prefix}${code}/" hreflang="${htmlLang}">` +
+        `<bdi lang="${htmlLang}">${nativeName}</bdi><span>${english.of(htmlLang)} audio guide</span>`), code);
+    }
+  }
+});
+
+test('each language has a localised guide, short walk and return path from every child page', () => {
+  const titles = new Set();
+  for (const { code } of languages) {
+    const html = pages.files[code + '/index.html'];
+    const field = key => labels['seo.landing.' + key][code];
+    const schema = JSON.parse(html.match(/ld\+json">([\s\S]+?)<\/script>/)[1]);
+    titles.add(schema.name);
+    assert.equal(schema.name, field('title'));
+    assert.equal(schema.description, field('description'));
+    assert.ok(html.includes('<h1>' + field('heading') + '</h1>'), code);
+    assert.ok(html.includes('<summary>' + field('shortQuestion') + '</summary>'), code);
+    assert.ok(html.includes(field('shortAnswer') + ` <a href="../${code}/walking-route/">`), code);
+    for (const [path, child] of Object.entries(pages.files)) {
+      if (!path.startsWith(code + '/') || path === code + '/index.html') continue;
+      assert.ok(child.includes(`<footer><a href="../../${code}/">${field('heading')}</a>`), path);
+    }
+  }
+  assert.equal(titles.size, languages.length);
+});

@@ -65,6 +65,7 @@ for(const lang of languages){
  const depth = '../'.repeat(path.split('/').length - 2)
  const alternates = alternate.replaceAll('<link ', '<xhtml:link ').replaceAll('">','"/>')
  urls.push(`  <url><loc>${origin+path}</loc>${alternates}</url>`)
+ const parent = path === home ? '' : `<a href="${home}">${esc(text('seo.landing.heading',l))}</a>`
  const html = `<!DOCTYPE html><html lang="${lang.htmlLang}"${dir}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#203f34">
  ${meta(path,name,desc,photo,entity,lang.htmlLang)}${alternate}<link rel="icon" href="/icons/apple-touch-icon.png">
  <style>body{font-family:${sansStack}}h1,h2{font-family:${serifStack}}</style>
@@ -72,14 +73,15 @@ for(const lang of languages){
  <body data-language="${l}" data-place="${id}" data-walk="${key}"><div class="article">
  <header class="top"><a class="brand" href="${go}"><span class="brand-mark">${icon('tram',27)}</span><span class="wordmark">${t('brand.city')}<small>${t('brand.subtitle')}</small></span></a><details><summary>${icon('globe',18)} ${text('ui.'+lang.nameKey,l)}</summary><nav class="locales">${nav}</nav></details></header>
  <main>${body}</main>
- <footer><a href="${home}about/">${text('seo.route.back',l)}</a><a href="${go}#info">${t('nav.info')}</a><a href="/install.html#${l}">${t('footer.install')}</a><a href="/photo-credits.html">${t('footer.credits')}</a></footer>
+ <footer>${parent}<a href="${home}about/">${text('seo.route.back',l)}</a><a href="${go}#info">${t('nav.info')}</a><a href="/install.html#${l}">${t('footer.install')}</a><a href="/photo-credits.html">${t('footer.credits')}</a></footer>
  </div><script type="module" src="/articles.js"></script></body></html>`
  const relative = html.replace(/(href|src)="\//g, (_,attr)=>attr+'="'+depth)
  files[path.slice(1)+'index.html']=applyPosthogToHtml(relative, posthog, {scriptSrc:depth+'landing-analytics.js'})
  }
  const cover=(url,alt)=>`<img class="cover" src="${url}" alt="${esc(alt)}">`
  const map=`<div class="atlas-box"><div class="atlas"></div><div class="map-controls"><button id="plus" aria-label="${t('map.zoomIn')}">${icon('plus')}</button><button id="minus" aria-label="${t('map.zoomOut')}">${icon('minus')}</button></div></div>`
- emit(home,text('seo.landing.title',l)+' · '+w[0],w[1],`<section class="intro"><div><span class="eyebrow">${t('hero.region')}</span><h1>${w[0]}</h1><p class="description">${esc(w[1])} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
+ const summary=text('seo.landing.description',l)
+ emit(home,text('seo.landing.title',l),summary,`<section class="intro"><div><span class="eyebrow">${t('hero.region')}</span><h1>${esc(text('seo.landing.heading',l))}</h1><p class="description">${esc(summary)} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
  emit(home+'about/',text('seo.route.back',l)+' · Melbourne Field Guide',w[18],`${story(l,tipJarUrl,true)}<div class="tools"><a class="primary" href="${go}">${text('seo.landing.open',l)}</a><a class="quiet" href="${home}">${t('directory.title')}</a></div>${faq(l)}`,{'@type':'Person',name:'Benny'})
  for(const r of routes){
  const {duration,path,topic,description}=routeSummary(r,l)
