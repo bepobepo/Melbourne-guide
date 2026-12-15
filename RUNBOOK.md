@@ -37,9 +37,31 @@ Do this after `melbourneguide.app` answers on HTTPS. Nothing here has been submi
 
 **Google Search Console.** Add a domain property for `melbourneguide.app`, or a URL-prefix property for `https://melbourneguide.app/`. Verify it with the DNS TXT record Search Console shows. Submit `https://melbourneguide.app/sitemap.xml`. Inspect `https://melbourneguide.app/ru/` and `https://melbourneguide.app/ru/walking-route/`.
 
-**Bing Webmaster Tools.** Add the same site, verify it, and submit the same sitemap.
+### IndexNow and webmaster accounts
 
-**Yandex Webmaster.** Optional, for Russian queries. Add the site, verify it, and submit the sitemap.
+After a verified production deployment, the last step in **Voice guides** sends an [IndexNow](https://www.indexnow.org/documentation) notification for the public guide. Participating engines include Bing, Yandex, Naver, Seznam and Yep. They share the submission. Google and Baidu use their own channels. No search account is needed for IndexNow notifications.
+
+- The first run submits the recently published pages in the main sitemap. Subsequent runs compare titles, descriptions and main text against the last received batch. They also report added and removed URLs. A release that changes only styling or verification tags sends nothing.
+- The public proof file is required at the site root. The script checks its exact content and the live sitemap before submitting. Only canonical melbourneguide.app URLs go to IndexNow. The private R2 object `search/melbourneguide.app/indexnow-v1.json` holds URLs and hashes. Nothing under `audio/` changes.
+- In [Actions](https://github.com/bepobepo/Melbourne-guide/actions/workflows/voice-guides.yml), check **Notify IndexNow**. HTTP 200 means received. HTTP 202 means received with key verification pending. Neither guarantees indexing. If there is a warning, check the key and sitemap on the custom domain. A failed submission leaves the previous receipt intact. The next deployment retries outstanding changes. Avoid repeated requests after a rate limit.
+- For ownership dashboards add `https://melbourneguide.app/`. Select HTML tag verification and paste only the public content value into the corresponding [Actions repository variable](https://github.com/bepobepo/Melbourne-guide/settings/variables/actions). Never put a password or submission API token there. Re-run **Voice guides** on main and click Verify once the tag is live. Keep the variable for future checks.
+
+| Portal | Repository variable | Submission |
+| --- | --- | --- |
+| [Yandex Webmaster](https://webmaster.yandex.com/) | `YANDEX_VERIFICATION` | In Sitemap files add https://melbourneguide.app/sitemap.xml |
+| [Bing Webmaster Tools](https://www.bing.com/webmasters/) | `BING_SITE_VERIFICATION` | Alternatively import the verified Google Search Console property. Check the main sitemap. |
+| [Naver Search Advisor](https://searchadvisor.naver.com/) | `NAVER_SITE_VERIFICATION` | Submit the main sitemap for the Korean pages. |
+| [Baidu Search Resource Platform](https://ziyuan.baidu.com/) | `BAIDU_SITE_VERIFICATION` | Under 用户中心 → 站点管理 → 添加网站 add the HTTPS root. Choose HTML标签验证. After verification open [普通收录](https://ziyuan.baidu.com/linksubmit/index) and submit https://melbourneguide.app/sitemap-zh.xml if available. |
+
+The Chinese sitemap contains Simplified and Traditional Chinese pages, derived from the main sitemap. If Baidu only offers manual submission, start with the following URLs within the displayed quota.
+
+```text
+https://melbourneguide.app/zh-hans/
+https://melbourneguide.app/zh-hans/walking-route/
+https://melbourneguide.app/zh-hans/melbourne-essentials/
+https://melbourneguide.app/zh-hant/
+https://melbourneguide.app/zh-hant/walking-route/
+```
 
 Google’s own guidance is that its AI answers use the same crawlable text, titles and links as ordinary search. These pages put that text in the HTML. No extra AI file is required, and none of this promises a ranking.
 

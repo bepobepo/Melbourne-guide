@@ -1,3 +1,4 @@
+import { publishSearchFiles } from './search-files.mjs';
 import { access, cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,4 +54,5 @@ for (const track of staticTracks) {
   if (track.provider === 'elevenlabs') copiedEleven.push(track.id + '/' + track.lang);
 }
 await writeFile(join(destination, 'audio-ready.js'), audioReadyModule(copiedEleven));
+await publishSearchFiles(destination);
 await writeFile(join(destination, 'precache.js'), await makeInventory(destination));
