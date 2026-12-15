@@ -65,7 +65,7 @@ export async function listObjectKeys(client) {
   return keys;
 }
 
-async function readObject(client, key) {
+export async function readObject(client, key) {
   const response = await client.fetch(objectUrl(client.accountId, client.bucket, key), {
     headers: { Authorization: 'Bearer ' + client.apiToken },
     redirect: 'error',
@@ -78,7 +78,7 @@ async function readObject(client, key) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-async function writeObject(client, key, bytes, contentType) {
+export async function writeObject(client, key, bytes, contentType) {
   const response = await client.fetch(objectUrl(client.accountId, client.bucket, key), {
     method: 'PUT',
     headers: {

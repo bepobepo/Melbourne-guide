@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { changes, locations, snapshot, notify, key } from '../scripts/indexnow.mjs';
+import { publishSearchFiles } from '../scripts/search-files.mjs';
+import { renderPublicSite } from '../scripts/build-static-pages.mjs';
+
+const origin = 'https://melbourneguide.app';
+const config = { origin, basePath: '/' };
+const site = renderPublicSite(config, null, null).files;
+const xml = site['sitemap.xml'];
+const root = new URL('../', import.meta.url);
+
+async function fixture(t) {
+  const dir = await mkdtemp(join(tmpdir(), 'guide-indexnow-'));
+  t.after(() => rm(dir, {recursive:true, force:true}));
+  const home = (await readFile(new URL('index.html', root), 'utf8'))
+    .replace(/<link rel="canonical" href="[^"]+">/, '<link rel="canonical" href="' + origin + '/">');
+  await writeFile(join(dir, 'index.html'), home);
+  for (const [file, html] of Object.entries(site)) {
+    await mkdir(join(dir, file, '..'), { recursive: true });
+    await writeFile(join(dir, file), html);
+  }
+  return dir;
+}
+
+test('production files include the public proof and only Chinese canonical URLs in the Baidu sitemap', async t => {
+  const dir = await fixture(t);
+  await publishSearchFiles(dir, { BAIDU_SITE_VERIFICATION:'code-AB_123', YANDEX_VERIFICATION:'abc123' });
+  const read = name => readFile(join(dir,name), 'utf8');
+  assert.equal(await read(key + '.txt'), key);
+  const zh = await read('sitemap-zh.xml');
+  assert.doesNotMatch(zh, /hreflang|pages\.dev/);
+  assert.deepEqual([...zh.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]), locations(xml).filter(url=>url.includes('/zh-')));
+  for (const lang of ['zh-hans','zh-hant']) assert.ok(zh.includes('<loc>'+origin+'/'+lang+'/</loc>'));
+  const html = await read('index.html');
+  assert.match(html, /<meta name="baidu-site-verification" content="code-AB_123">/);
+  assert.match(html, /<meta name="yandex-verification" content="abc123">/);
+  assert.doesNotMatch(html, /msvalidate\.01|naver-site-verification/);
+  await assert.rejects(publishSearchFiles(dir,{ BAIDU_SITE_VERIFICATION:'"><script>' }), /Invalid public code/);
+});
+
+test('reject untrusted origins, query strings, duplicates and invalid saved paths', () => {
+  for (const path of ['https://example.com/',origin+'/?lang=he',origin+'/../',origin+'/']) {
+    assert.throws(()=>locations('<loc>'+origin+'/</loc><loc>'+path+'</loc>'));
+  }
+  assert.throws(()=>changes({'https://example.com/':'b'.repeat(64)},{}));
+  assert.deepEqual(changes({[origin+'/old/']:'a'.repeat(64)},{[origin+'/new/']:'b'.repeat(64)}), [origin+'/new/',origin+'/old/']);
+});
+
+test('verify live ownership before sending, keep failed pages pending, then send only changed text', async t => {
+  const dir = await fixture(t);
+  let state, posts = [], result = 429, proof = 'wrong', liveMap = xml;
+  const client = { accountId:'0'.repeat(32), bucket:'test', apiToken:'private',
+    async fetch(url, init) {
+      assert.match(url,/^https:\/\/api\.cloudflare\.com\/.*\/objects\/search\/melbourneguide.app\/indexnow-v1.json$/);
+      if (init.method==='PUT') state = init.body;
+      return state ? new Response(state) : new Response(null,{status:404});
+    }
+  };
+  const request = async(url,init) => {
+    assert.ok(!JSON.stringify(init).includes('private'));
+    assert.equal(init.redirect,'error');
+    if(url===origin+'/'+key+'.txt') return new Response(proof);
+    if(url===origin+'/sitemap.xml') return new Response(liveMap);
+    assert.equal(url,'https://api.indexnow.org/indexnow');
+    assert.equal(init.method,'POST');
+    const batch = JSON.parse(init.body);
+    assert.equal(batch.host,'melbourneguide.app');
+    assert.equal(batch.keyLocation,origin+'/'+key+'.txt');
+    posts.push(batch.urlList);
+    return new Response(null,{status:result});
+  };
+  await assert.rejects(notify(dir,client,request), /out of date/);
+  proof=key;
+  liveMap='stale';
+  await assert.rejects(notify(dir,client,request), /out of date/);
+  assert.equal(posts.length,0);
+  liveMap=xml;
+  await assert.rejects(notify(dir,client,request), /429/);
+  assert.equal(state,undefined);
+  result=202;
+  assert.match(await notify(dir,client,request),/pending/);
+  assert.deepEqual(posts[1],locations(xml));
+  const page=join(dir,'he/index.html');
+  await writeFile(page,site['he/index.html'].replace('</head>','<style>body{margin:0}</style></head>'));
+  assert.match(await notify(dir,client,request),/No changes/);
+  assert.equal(posts.length,2);
+  await writeFile(page,site['he/index.html'].replace('<h1>','<h1>מדריך חדש '));
+  result=200;
+  assert.match(await notify(dir,client,request),/200, 1 URL/);
+  assert.deepEqual(posts[2],[origin+'/he/']);
+  await writeFile(page,site['he/index.html'].replace('</head>','<meta name="robots" content="noindex"></head>'));
+  await assert.rejects(snapshot(dir,xml),/indexing directive/);
+});
