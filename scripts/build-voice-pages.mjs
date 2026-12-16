@@ -54,5 +54,6 @@ for (const track of staticTracks) {
   if (track.provider === 'elevenlabs') copiedEleven.push(track.id + '/' + track.lang);
 }
 await writeFile(join(destination, 'audio-ready.js'), audioReadyModule(copiedEleven));
+await cp(join(root, 'walk-together'), join(destination, 'walk-together'), { recursive: true });
 await publishSearchFiles(destination);
 await writeFile(join(destination, 'precache.js'), await makeInventory(destination));
