@@ -100,7 +100,7 @@ function header() {
     if (!chooseLanguage(code, 'mobile_select')) return;
     document.querySelector('.language-menu select')?.focus({preventScroll:true});
   };
-  document.querySelector('#footer').innerHTML=`<div class="wrap footer-line"><span>${icon('tram',17)} ${label('brand.name')}</span><a href="./install.html#${lang}">${label('footer.install')}</a><a href="./photo-credits.html">${label('footer.credits')}</a></div>`;
+  document.querySelector('#footer').innerHTML=`<div class="wrap footer-line"><span>${icon('tram',17)} ${label('brand.name')}</span>${lang === 'en' ? '<a href="./field-notes/">Field notes</a>' : ''}<a href="./install.html#${lang}">${label('footer.install')}</a><a href="./photo-credits.html">${label('footer.credits')}</a></div>`;
   syncHeaderClearance();
 }
 function syncHeaderClearance() {

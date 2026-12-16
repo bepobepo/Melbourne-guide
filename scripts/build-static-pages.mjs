@@ -1,3 +1,4 @@
+import { groupSection, groupPage, groupPath } from './multilingual.mjs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +7,7 @@ import { readSiteConfig, siteUrl } from '../site.config.mjs';
 import { readPosthogConfig, applyPosthogToHtml } from './posthog-config.mjs';
 import { sansStack, serifStack } from './font-stack.mjs';
 import { text } from '../guide-copy.js';
+import { renderNotes } from './render-field-notes.mjs';
 import { sites } from '../sites.js';
 
 import { readTipJarUrl } from './tip-jar-config.mjs';
@@ -47,15 +49,18 @@ const origin = siteUrl('', config).slice(0,-1)
 const files = {}
 const urls = [`  <url><loc>${origin}/</loc></url>`]
 const img='/assets/melbourne-field-guide-social-v3.jpg'
-const meta=(path,name,description,photo,entity,lang='en')=>`<title>${esc(name)}</title>
+const meta=(path,name,description,photo,entity,lang='en',type='website')=>`<title>${esc(name)}</title>
 <link rel="canonical" href="${origin+path}"><meta name="description" content="${esc(description)}">
-<meta property="og:site_name" content="Melbourne Field Guide"><meta property="og:title" content="${esc(name)}"><meta property="og:type" content="website"><meta property="og:image" content="${origin+photo}"><meta property="og:url" content="${origin+path}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:site_name" content="Melbourne Field Guide"><meta property="og:title" content="${esc(name)}"><meta property="og:type" content="${type}"><meta property="og:image" content="${origin+photo}"><meta property="og:url" content="${origin+path}"><meta property="og:description" content="${esc(description)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(name)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${origin+photo}">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name,description,inLanguage:lang,url:origin+path,isAccessibleForFree:true,mainEntity:entity}).replaceAll('<','\\u003c')}</script>`
+renderNotes({ origin, files, urls, meta, esc, posthog })
 const list=(ids,l)=>({'@type':'ItemList',itemListElement:ids.map((id,i)=>({'@type':'ListItem',position:i+1,name:places[id].name[l],url:origin+page(l,id)}))})
 const href=(id,l,r)=>'/?lang='+l+'&amp;stop='+id+(r?'&amp;walk='+r.key:'')
 const ids=sites.map(s=>s.id)
 const englishNames = new Intl.DisplayNames(['en'], { type: 'language' })
+files[groupPath.slice(1)+'index.html'] = groupPage({meta,posthog,list,esc})
+urls.push(`  <url><loc>${origin+groupPath}</loc></url>`)
 for(const lang of languages){
  const l=lang.code,w=words(l),t=k=>text('ui.'+k,l),go='/?lang='+l,home='/'+l+'/'
  const dir=lang.dir==='rtl'?' dir="rtl"':''
@@ -85,7 +90,7 @@ for(const lang of languages){
  // Help English-speaking visitors identify the guide they are sharing.
  const guideLabel = l === 'en' ? esc(t('hero.region'))
    : `<bdi lang="en" dir="ltr">Melbourne guide in ${esc(englishNames.of(lang.htmlLang))}</bdi>`
- emit(home,text('seo.landing.title',l),summary,`<section class="intro"><div><span class="eyebrow">${guideLabel}</span><h1>${esc(text('seo.landing.heading',l))}</h1><p class="description">${esc(summary)} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
+ emit(home,text('seo.landing.title',l),summary,`<section class="intro"><div><span class="eyebrow">${guideLabel}</span><h1>${esc(text('seo.landing.heading',l))}</h1><p class="description">${esc(summary)} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${groupSection(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
  emit(home+'about/',text('seo.route.back',l)+' · Melbourne Field Guide',w[18],`${story(l,tipJarUrl,true)}<div class="tools"><a class="primary" href="${go}">${text('seo.landing.open',l)}</a><a class="quiet" href="${home}">${t('directory.title')}</a></div>${faq(l)}`,{'@type':'Person',name:'Benny'})
  for(const r of routes){
  const {duration,path,topic,description}=routeSummary(r,l)

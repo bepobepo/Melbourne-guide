@@ -71,7 +71,7 @@ function guideDirectory() {
   <h2 id="guide-languages-title">Online Melbourne guides by language</h2>
   <p>Choose a language to read the map and listen to stories at all ${sites.length} stops.</p>
   <div>${links.join('')}</div>
- </nav>`
+ </nav><p><a href="/multilingual-walking-tour/">Walking with a group? Explore Melbourne together in different languages</a></p>`
 }
 
 export function faq(l){

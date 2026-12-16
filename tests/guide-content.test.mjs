@@ -55,11 +55,15 @@ test('a reviewed history edit reaches the site and revises only its edited narra
   const dir = await mkdtemp(join(tmpdir(), 'melbourne-guide-edit-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(join(dir, 'scripts'));
+  await mkdir(join(dir, 'content'));
+  for (const file of ['scripts/render-field-notes.mjs', 'content/field-notes.mjs']) {
+    await copyFile(new URL(file, root), join(dir, file));
+  }
   await mkdir(join(dir, 'assets'));
   for (const file of ['scripts/build-content.mjs', 'scripts/build-static-pages.mjs', 'scripts/guide-markdown.mjs',
     'scripts/render-install.mjs', 'scripts/render-credits.mjs', 'scripts/font-stack.mjs', 'scripts/audio-ready.mjs', 'scripts/posthog-config.mjs', 'scripts/tip-jar-config.mjs', 'site.config.mjs',
     'languages.js', 'walking-route.js', 'icons.js', 'journey.js', 'walks.js', 'assets/photos.json', 'package.json', 'index.html', 'manifest.webmanifest',
-    'sites.js', 'guides.js', 'partners.js', 'analytics.js', 'voice-tracks.js']) {
+    'scripts/multilingual.mjs', 'sites.js', 'guides.js', 'partners.js', 'analytics.js', 'voice-tracks.js']) {
     await copyFile(new URL(file, root), join(dir, file));
   }
   const history = sections['site.flinders'].en.history;
