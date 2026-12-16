@@ -131,3 +131,7 @@ In PostHog, create an ordered funnel from `walk_started` to `walk_progress` with
 PostHog identity and duplicate suppression stay in memory. A new page, reload or later visit can separate events from the same walk, and an offline browser may miss events. Treat the funnel as an estimate of uninterrupted use. Check resumed activity separately with `entry_stop > 1`.
 
 For a smoke test with PostHog configured, open the English 30-minute walk, advance to stop 2, go back and forward, and finish the walk. Expect one start, progress at 2, 3 and 4, and one completion. On the route description, download all four recordings and confirm one result with `saved_count = 4` when all four are available.
+
+### Sitemap change dates
+
+Production adds UTC main commit dates for new pages and pages with changed titles, descriptions or main text. The regular and Chinese sitemaps use the same dates. Unchanged pages keep their dates. Older pages without verifiable history omit lastmod. On first use, the last accepted IndexNow hashes provide a baseline when available. After comparing the rebuilt sitemap to the live XML, the notification job saves a separate private R2 record at `search/melbourneguide.app/sitemap-dates-v1.json`. If the comparison fails, check the live release and rerun the failed job. Preview builds need no R2 access.
