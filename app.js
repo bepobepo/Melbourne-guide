@@ -1,3 +1,4 @@
+import {together} from './together-copy.js'
 import {routes,title,routePage,page,words,choices,story,faq,heroTitle} from './walks.js'
 import {setStop,routeFor,journey,finish,share,progress,addressLink,addressText} from './journey.js'
 import {text} from './guide-copy.js';
@@ -156,7 +157,9 @@ function fieldNote(){
 function explore() {
  main.innerHTML=`<div class="wrap explore-page">
  <section class="hero"><div class="hero-copy"><div class="eyebrow geo-tag"><span></span>${label('hero.region')}</div><h1>${heroTitle(lang)}</h1><p>${words(lang)[1]}</p><div class="tools"><a class="primary" href="/?lang=${lang}&amp;walk=walking-route&amp;stop=flinders">${icon('walk',19)} ${words(lang)[7]} · ${new Intl.NumberFormat(lang,{style:"unit",unit:"minute",unitDisplay:"short"}).format(30)}</a><button class="quiet" id="show-map">${icon('map',18)} ${words(lang)[23]}</button></div></div><div class="hero-picture"><img alt="" src="./assets/station-engraving.webp"><span dir="ltr">${label('hero.coordinates')}</span></div></section>
- ${choices(lang)}<div class="discover-grid" id="city"><section class="map-section"><div class="heading-row"><h2>${icon('map',22)}${label('map.title')}</h2><span class="map-count"><i></i>${label('counts.' + new Intl.PluralRules(locale()).select(sites.length), {count:sites.length})}</span></div>
+ ${choices(lang)}
+ <a class="jump" href="/walk-together/?lang=${lang}">${icon('globe',18)} ${together[lang][0]}</a>
+ <div class="discover-grid" id="city"><section class="map-section"><div class="heading-row"><h2>${icon('map',22)}${label('map.title')}</h2><span class="map-count"><i></i>${label('counts.' + new Intl.PluralRules(locale()).select(sites.length), {count:sites.length})}</span></div>
  <div class="map-shell"><div class="map-view"><div id="map"></div><span class="map-tag">${icon('pin',13)} ${label('map.tag')}</span><div class="map-controls"><button id="zoom-in" aria-label="${label('map.zoomIn')}">${icon('plus',17)}</button><button id="zoom-out" aria-label="${label('map.zoomOut')}">${icon('minus',17)}</button></div><span class="north" aria-hidden="true">${label('map.north')}<i></i></span></div><div id="location-bar" aria-live="polite"></div></div></section>
  <section class="near-section"><div class="heading-row"><h2>${icon('pin',22)}<span id="near-title"></span></h2><button class="link-btn" data-all>${label('nearby.all')} ${icon('right',16)}</button></div><div id="near-cards"></div></section></div>
  <section class="field-note" id="field-note">${fieldNote()}</section>
