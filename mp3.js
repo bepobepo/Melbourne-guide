@@ -43,6 +43,16 @@ function scanFrames(bytes, visit) {
   return count > 0 && offset === end;
 }
 
+// Sum sample counts, including for variable-rate files, without decoding audio.
+export function mp3Seconds(bytes) {
+  let seconds = 0;
+  const valid = scanFrames(bytes, (frame, offset, i) => {
+    if (i === 0 && isSeekFrame(bytes, offset, frame)) return;
+    seconds += (frame.version === 3 ? 1152 : 576) / frame.hz;
+  });
+  return valid && seconds ? Math.max(1, Math.round(seconds)) : null;
+}
+
 export function completeMp3(bytes) {
   return scanFrames(bytes);
 }

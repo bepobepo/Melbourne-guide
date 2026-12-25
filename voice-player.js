@@ -2,7 +2,8 @@ import {text} from './guide-copy.js';
 import { completeMp3 } from './mp3.js';
 import { getTrack, assetPath } from './voice-tracks.js';
 import { voiceEndpoint } from './voice-config.js';
-import { isAudioReady } from './audio-ready.js';
+import { languageByCode } from './languages.js';
+import { audioSeconds, isAudioReady } from './audio-ready.js';
 import { analytics, trackType } from './analytics.js';
 import { audioSession } from './partners.js';
 
@@ -130,7 +131,7 @@ async function download(track, signal, player) {
   return { blob, streaming: Boolean(source && started) };
 }
 
-export function mountVoice(container, { id, lang }) {
+export function mountVoice(container, { id, lang, placement = 'app' }) {
   stopVoice();
   const word = key => text('ui.voice.' + key, lang);
   const root = document.createElement('section');
@@ -150,6 +151,8 @@ export function mountVoice(container, { id, lang }) {
   container.replaceChildren(root);
 
   const track = getTrack(id, lang);
+  let clickedAt;
+  let observer;
   let controller;
   let objectURL;
   let autoplayBlocked = false;
@@ -161,6 +164,8 @@ export function mountVoice(container, { id, lang }) {
     objectURL = undefined;
   };
   disposeCurrent = () => {
+    observer?.disconnect();
+    clickedAt = undefined;
     controller?.abort();
     resetSource();
     root.remove();
@@ -174,7 +179,47 @@ export function mountVoice(container, { id, lang }) {
   }
 
   const type = trackType(id);
+  const seconds = audioSeconds[id + '/' + lang];
+  const language = text('ui.' + languageByCode(lang).nameKey, lang);
+  const time = seconds ? ' · \u2066' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + '\u2069' : '';
+  const label = key => word(key) + ' · ' + language + time;
+  button.textContent = label('listen');
+  audio.setAttribute('aria-label', label('listen'));
+  const report = (event, reason) => analytics.audioDiagnostic(event, {
+    track_id: id, track_type: type, lang, placement, reason,
+    load_ms: clickedAt == null ? undefined : performance.now() - clickedAt,
+  });
+  if (analytics.enabled && typeof IntersectionObserver !== 'undefined') {
+    observer = new IntersectionObserver(entries => {
+      if (button.isConnected && entries.some(entry => entry.intersectionRatio >= 0.5)) {
+        observer.disconnect();
+        report('audio_visible');
+      }
+    }, { threshold: 0.5 });
+    observer.observe(button);
+  }
+  audio.addEventListener('playing', () => {
+    if (clickedAt == null) return;
+    report('audio_playing');
+    clickedAt = undefined;
+  });
   let listening = false;
+  function fail(reason) {
+    if (!controller || controller.signal.aborted) return;
+    report('audio_error', reason);
+    clickedAt = undefined;
+    controller.abort();
+    listening = false;
+    resetSource();
+    audio.hidden = true;
+    status.textContent = word(['offline','missing','unconfigured','changed'].includes(reason) ? reason : 'error');
+    button.textContent = label('retry');
+    button.hidden = false;
+    button.disabled = false;
+  }
+  audio.addEventListener('error', () => {
+    if (audio.error && audio.hasAttribute('src')) fail('media');
+  });
   const durationSec = () => Number.isFinite(audio.duration) ? Math.round(audio.duration) : null;
   const percentListened = () => {
     if (!Number.isFinite(audio.duration) || audio.duration <= 0) return 0;
@@ -219,14 +264,17 @@ export function mountVoice(container, { id, lang }) {
     try { await audio.play(); }
     catch (err) {
       if (!signal.aborted && err.name === 'NotAllowedError') {
+        report('audio_error', 'blocked');
         autoplayBlocked = true;
         status.textContent = word('tap');
-      }
+      } else if (!signal.aborted) fail('playback');
     }
   }
 
   button.addEventListener('click', async () => {
     if (button.disabled) return;
+    report('audio_clicked');
+    clickedAt = performance.now();
     controller = new AbortController();
     const { signal } = controller;
     button.disabled = true;
@@ -267,13 +315,7 @@ export function mountVoice(container, { id, lang }) {
       if (!signal.aborted && !autoplayBlocked) status.textContent = stored ? word('saved') : word('ready');
     } catch (err) {
       if (signal.aborted) return;
-      controller.abort();
-      resetSource();
-      audio.hidden = true;
-      status.textContent = !navigator.onLine ? word('offline') : word(err.messageKey || 'error');
-      button.textContent = word('retry');
-      button.hidden = false;
-      button.disabled = false;
+      fail(!navigator.onLine ? 'offline' : err.messageKey || 'download');
     }
   });
 }

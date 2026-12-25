@@ -285,6 +285,15 @@ export function createAnalytics({ config = null, win, doc, getContext } = {}) {
       const result = saved === props.stop_count ? 'success' : saved ? 'partial' : 'failure';
       capture('audio_download_result', { ...props, saved_count: saved, result });
     },
+    audioDiagnostic(event, {track_id, track_type, lang, placement, reason, load_ms}) {
+      if (!enabled || !['audio_visible', 'audio_clicked', 'audio_playing', 'audio_error'].includes(event)) return;
+      const data = {track_id, track_type, lang, placement};
+      if (Number.isFinite(load_ms)) data.load_ms = Math.round(load_ms);
+      if (['offline', 'missing', 'unconfigured', 'changed', 'download', 'blocked', 'playback', 'media'].includes(reason)) {
+        data.reason = reason;
+      }
+      capture(event, data);
+    },
     audioStarted(props) {
       if (!enabled) return;
       plays.set(playKey(props), new Set());
