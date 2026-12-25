@@ -81,11 +81,12 @@ for(const lang of languages){
  }
  const cover=(url,alt)=>`<img class="cover" src="${url}" alt="${esc(alt)}">`
  const map=`<div class="atlas-box"><div class="atlas"></div><div class="map-controls"><button id="plus" aria-label="${t('map.zoomIn')}">${icon('plus')}</button><button id="minus" aria-label="${t('map.zoomOut')}">${icon('minus')}</button></div></div>`
+ const preview = stop => `<div class="voice-preview" data-preview="${stop.id}"><strong>${esc(stop.name[l])}</strong><div id="listen"></div></div>`
  const summary=text('seo.landing.description',l)
  // Help English-speaking visitors identify the guide they are sharing.
  const guideLabel = l === 'en' ? esc(t('hero.region'))
    : `<bdi lang="en" dir="ltr">Melbourne guide in ${esc(englishNames.of(lang.htmlLang))}</bdi>`
- emit(home,text('seo.landing.title',l),summary,`<section class="intro"><div><span class="eyebrow">${guideLabel}</span><h1>${esc(text('seo.landing.heading',l))}</h1><p class="description">${esc(summary)} ${esc(w[14])}</p><a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
+ emit(home,text('seo.landing.title',l),summary,`<section class="intro"><div><span class="eyebrow">${guideLabel}</span><h1>${esc(text('seo.landing.heading',l))}</h1><p class="description">${esc(summary)} ${esc(w[14])}</p>${preview(places.flinders)}<a class="primary" href="${go}">${text('seo.landing.open',l)}</a></div>${cover('/assets/station-engraving.webp','')}</section>${choices(l)}${directory(l)}<p>${esc(text('seo.landing.selfGuided',l))}</p>${story(l,tipJarUrl)}${faq(l)}`,list(ids,l))
  emit(home+'about/',text('seo.route.back',l)+' · Melbourne Field Guide',w[18],`${story(l,tipJarUrl,true)}<div class="tools"><a class="primary" href="${go}">${text('seo.landing.open',l)}</a><a class="quiet" href="${home}">${t('directory.title')}</a></div>${faq(l)}`,{'@type':'Person',name:'Benny'})
  for(const r of routes){
  const {duration,path,topic,description}=routeSummary(r,l)
@@ -93,7 +94,7 @@ for(const lang of languages){
  const directionsLink='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+start.lat+','+start.lon+'&destination='+[places[r.loop?start.id:r.stops.at(-1)].lat,places[r.loop?start.id:r.stops.at(-1)].lon].join(',')+'&waypoints='+r.stops.slice(1,r.loop?undefined:-1).map(id=>[places[id].lat,places[id].lon].join(',')).join('%7C')
  emit(routePage(r,l),routeTitle+' · '+duration+' · '+topic,description,`<a class="back" href="${go}">${w[2]}</a>
  <section class="intro"><div><span class="eyebrow">${esc(text('seo.route.heading',l))}</span><h1>${esc(routeTitle)}</h1><div class="time">${stats(r,l)}</div><p class="estimate">${w[20]}</p>
- <p>${r.loop?esc(t('loop.intro')):esc(path)}</p>
+ ${preview(start)}<p>${r.loop?esc(t('loop.intro')):esc(path)}</p>
  <div class="actions"><a class="primary" href="${href(start.id,l,r)}">${icon('walk')} ${w[7]}</a><button class="quiet" id="download">${w[11]}</button>${share(l)}</div><div id="feedback" role="status"></div></div>${cover('/assets/'+r.photo+'.jpg',places[r.photo].alt[l])}</section>
  <div class="split"><div><h2>${text('seo.route.stopsTitle',l)}</h2>${cards(r.stops,l,true)}${r.loop?'<p>'+t('loop.return')+'</p>':''}</div><div><h2>${t('map.title')}</h2>${map}<div class="tools"><a target="_blank" rel="noopener" class="quiet" href="${esc(directionsLink)}">${t('site.directions')}</a></div></div></div>`,list(r.stops,l),'/assets/'+r.photo+'.jpg','',r.key)
  }

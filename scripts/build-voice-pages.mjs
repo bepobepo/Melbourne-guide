@@ -1,5 +1,6 @@
 import { publishSearchFiles } from './search-files.mjs';
-import { access, cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
+import { mp3Seconds } from '../mp3.js';
+import { readFile, access, cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeInventory } from './prepare-offline.mjs';
@@ -35,6 +36,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
 await writeFile(join(destination, 'voice-config.js'), 'export const voiceEndpoint = ' + JSON.stringify(worker) + ';\n');
 // Inworld tracks can be synthesized by the worker. ElevenLabs languages are files.
 const staticTracks = allTracks().filter(track => !worker || track.provider !== 'inworld');
+const durations = {};
 const copiedEleven = [];
 let audioDir = false;
 for (const track of staticTracks) {
@@ -50,9 +52,11 @@ for (const track of staticTracks) {
     await mkdir(join(destination, 'audio'), { recursive: true });
     audioDir = true;
   }
+  const seconds = mp3Seconds(await readFile(source));
+  if (seconds) durations[track.id + '/' + track.lang] = seconds;
   await copyFile(source, join(destination, 'audio', path));
   if (track.provider === 'elevenlabs') copiedEleven.push(track.id + '/' + track.lang);
 }
-await writeFile(join(destination, 'audio-ready.js'), audioReadyModule(copiedEleven));
+await writeFile(join(destination, 'audio-ready.js'), audioReadyModule(copiedEleven, durations));
 await publishSearchFiles(destination);
 await writeFile(join(destination, 'precache.js'), await makeInventory(destination));

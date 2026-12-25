@@ -14,7 +14,11 @@ if(mapPoints.length){
  document.querySelector('#plus').onclick=()=>map.zoom(1)
  document.querySelector('#minus').onclick=()=>map.zoom(-1)
 }
-if(place)mountVoice(document.querySelector('#listen'),{lang:l,id:'site/'+place.id})
+const preview=document.querySelector('[data-preview]')
+const narration=place||places[preview?.dataset.preview]
+if(narration)mountVoice(document.querySelector('#listen'),{
+ lang:l,id:'site/'+narration.id,placement:place?'landmark':r?'route':'home'
+})
 if(r){
  const step=progress(r)
  if(step>0&&r.stops[step])document.querySelector('.actions').insertAdjacentHTML('afterbegin',`<a class="primary" href="${link(r.stops[step])}">${words(l)[8]} · ${step+1}/${r.stops.length}</a>`)
