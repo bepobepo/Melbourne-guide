@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const defaultRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const supportFiles = new Set(['sw.js', 'precache.js', 'package.json', 'package-lock.json']);
 const publicExtensions = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.woff', '.woff2', '.ttf', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.svg', '.ico', '.txt']);
-const publicDirs = new Set(['assets', 'icons', 'fonts']);
+const publicDirs = new Set(['assets', 'icons', 'fonts', 'walk-together']);
 // Language landings, the sitemap and robots.txt stay out of the offline shell.
 // The installed app is the interactive guide. Those documents are for crawlers
 // and for reading in a browser, and a cache update does not download them again.
@@ -37,7 +37,9 @@ export async function makeInventory(root = defaultRoot) {
   }
   return 'self.PRECACHE = ' + JSON.stringify({
     revision: hash.digest('hex').slice(0, 20),
-    files: files.map(file => './' + file.split('/').map(encodeURIComponent).join('/'))
+    // Cache the planner at the directory URL used by the in-app link.
+    files: files.map(file => file === 'walk-together/index.html'
+      ? './walk-together/' : './' + file.split('/').map(encodeURIComponent).join('/'))
   }, null, 2) + ';\n';
 }
 

@@ -1,8 +1,9 @@
 self.PRECACHE = {
-  "revision": "cd9806c85d5eb34e7ff5",
+  "revision": "807f9c60c452222c25c3",
   "files": [
     "./analytics.js",
     "./app.js",
+    "./articles.js",
     "./assets/alexandra.jpg",
     "./assets/birrarung.jpg",
     "./assets/block.jpg",
@@ -57,6 +58,7 @@ self.PRECACHE = {
     "./icons/maskable-512.png",
     "./index.html",
     "./install.html",
+    "./journey.js",
     "./landing-analytics.js",
     "./languages.js",
     "./manifest.webmanifest",
@@ -67,10 +69,19 @@ self.PRECACHE = {
     "./photo-credits.html",
     "./sites.js",
     "./style.css",
+    "./together-copy.js",
     "./voice-config.js",
     "./voice-player.js",
     "./voice-tracks.js",
     "./voice.css",
-    "./walking-route.js"
+    "./walk-together/group.css",
+    "./walk-together/group.js",
+    "./walk-together/",
+    "./walk-together/plan.js",
+    "./walk-together/qr.js",
+    "./walking-route.js",
+    "./walks.css",
+    "./walks.js",
+    "./welcome.svg"
   ]
 };

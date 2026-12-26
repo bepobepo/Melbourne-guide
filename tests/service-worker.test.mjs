@@ -8,6 +8,7 @@ const pages = {
   '/': '<!doctype html><title>Melbourne Field Guide</title>',
   '/install': '<!doctype html><title>Install the guide</title>',
   '/photo-credits': '<!doctype html><title>Photo credits</title>',
+  '/walk-together/': '<!doctype html><title>Walk together</title>',
   '/style.css': 'body{color:#123}'
 };
 const redirects = {
@@ -180,6 +181,20 @@ test('a redirected index.html is cached clean and served for /?lang=en', async t
   assert.equal(await worker.dispatch('fetch', { request: new Request('https://eu-assets.i.posthog.com/static/array.js') }), undefined);
   assert.equal(await worker.dispatch('fetch', { request: new Request('https://us.i.posthog.com/i/v0/e/') }), undefined);
   assert.equal(await worker.dispatch('fetch', { request: new Request('https://us-assets.i.posthog.com/static/array.js') }), undefined);
+});
+
+test('an offline group invitation keeps its planner page with language and route parameters', async () => {
+  const host = await startHost();
+  const worker = await loadWorker(host.scope, [...files, './walk-together/']);
+  try {
+    await worker.dispatch('install');
+    await worker.dispatch('activate');
+  } finally {
+    await host.close();
+  }
+  const request = navigation(host.scope + 'walk-together/?lang=id&languages=id,en&walk=river-and-gardens');
+  await assertPage(await worker.dispatch('fetch', { request }), '/walk-together/');
+  assert.ok(request.url.endsWith('?lang=id&languages=id,en&walk=river-and-gardens'));
 });
 
 test('install stops when a precached asset is not available', async t => {
