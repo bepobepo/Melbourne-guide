@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { notes } from '../content/field-notes.mjs';
 import { parseGuide } from '../scripts/guide-markdown.mjs';
 import { labels } from '../guide-copy.js';
 import { sections } from '../guide-copy.js';
@@ -96,6 +97,7 @@ test('static pages, canonicals, hreflang, sitemap and robots agree', async () =>
   assert.match(ruRoute, /Пешеходный маршрут по центру Мельбурна/);
   assert.match(ru, /не заказанная экскурсия/);
   const expectedLocs = [origin];
+  expectedLocs.push(origin + 'field-notes/', ...notes.map(note => origin + 'field-notes/' + note.slug + '/'));
   for (const language of languages) {
     const landing = pages.files[language.code + '/index.html'];
     const route = pages.files[language.code + '/walking-route/index.html'];
@@ -136,9 +138,10 @@ test('static pages, canonicals, hreflang, sitemap and robots agree', async () =>
       expectedLocs.push(origin+path.slice(1));
     }
   }
+  expectedLocs.push(origin + 'multilingual-walking-tour/');
   const locs = [...pages.files['sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.deepEqual(locs.sort(), expectedLocs.sort());
-  assert.equal([...pages.files['sitemap.xml'].matchAll(/hreflang="x-default"/g)].length, expectedLocs.length - 1);
+  assert.equal([...pages.files['sitemap.xml'].matchAll(/hreflang="x-default"/g)].length, languages.length * (2 + routes.length + Object.keys(places).length));
   assert.match(pages.files['robots.txt'], new RegExp('Sitemap: ' + origin.replace(/[.]/g, '\\.') + 'sitemap\\.xml'));
   assert.doesNotMatch(pages.files['robots.txt'], /github\.io/);
   assert.equal([...pages.files['robots.txt'].matchAll(/^Disallow:/gm)].length, 0);
@@ -197,11 +200,15 @@ test('the deployment artifact keeps the app and adds the public pages', async t 
     'hosts/index.html', 'welcome.svg', 'articles.js', 'walks.css', 'en/flinders-street-station/index.html', 'walking-route.js', 'audio-ready.js', 'icons/icon-192.png', 'assets/fonts/dm-sans-latin-400-normal.woff2', 'style.css']) {
     assert.equal((await stat(join(dest, file))).isFile(), true, file);
   }
+  for (const file of ['notes.css', 'index.html', ...notes.map(note => note.slug + '/index.html')]) {
+    assert.ok((await stat(join(dest, 'field-notes', file))).isFile());
+  }
   assert.match(await readFile(join(dest, 'audio-ready.js'), 'utf8'), /export const readyAudio = \[]/);
   await assert.rejects(stat(join(dest, 'CNAME')));
   await assert.rejects(stat(join(dest, 'backend')));
   await assert.rejects(stat(join(dest, 'tests')));
   await assert.rejects(stat(join(dest, 'GUIDE.md')));
+  assert.ok((await stat(join(dest, 'multilingual-walking-tour/index.html'))).isFile());
   const packed = await readFile(join(dest, 'ru/index.html'), 'utf8');
   assert.match(packed, /Аудиогид по Мельбурну на русском/);
   assert.match(packed, new RegExp('rel="canonical" href="' + escapeRegExp(origin + 'ru/') + '"'));
@@ -336,4 +343,40 @@ test('translated landing pages identify their language in English alongside the 
     assert.ok(html.includes(`<span class="eyebrow">${label}</span><h1>${labels['seo.landing.heading'][code]}</h1>`), code);
   }
   assert.ok(pages.files['id/index.html'].includes('Melbourne guide in Indonesian</bdi>'));
+});
+
+test('multilingual groups can open the same route in each language', async () => {
+  const html = pages.files['multilingual-walking-tour/index.html'];
+  assert.equal(canonical(html), origin + 'multilingual-walking-tour/');
+  assert.doesNotMatch(html, /noindex|undefined|href="\//);
+  assert.match(html, /href="..\/walk-together\/"/);
+  assert.match(await readFile(new URL('index.html', root), 'utf8'), /href="\/multilingual-walking-tour\/"/);
+  for (const {code, htmlLang} of languages) {
+    const landing = pages.files[code + '/index.html'];
+    assert.ok(landing.includes('href="../multilingual-walking-tour/"'), code);
+    assert.ok(landing.includes(`href="../walk-together/?lang=${code}&amp;walk=walking-route"`), code);
+    assert.ok(html.includes(`href="../${code}/walking-route/" hreflang="${htmlLang}"`), code);
+  }
+});
+
+test('field notes have discoverable article links, valid metadata and matching walk stops', async () => {
+  const shell = await readFile(new URL('index.html', root), 'utf8');
+  assert.ok(shell.includes('href="./field-notes/"'));
+  const collection = pages.files['field-notes/index.html'];
+  assert.equal(canonical(collection), origin + 'field-notes/');
+  for (const note of notes) {
+    assert.ok(collection.includes(`href="./${note.slug}/"`) || collection.includes(`href="../field-notes/${note.slug}/"`));
+    const file = pages.files['field-notes/' + note.slug + '/index.html'];
+    assert.equal(canonical(file), origin + 'field-notes/' + note.slug + '/');
+    const article = JSON.parse(file.match(/ld\+json">([\s\S]+?)<\/script>/)[1]).mainEntity;
+    assert.equal(article['@type'], 'Article');
+    assert.equal(article.headline, note.title);
+    assert.equal(article.mainEntityOfPage, canonical(file));
+    assert.doesNotMatch(file, /undefined|noindex/);
+    if (note.route) {
+      const route = routes.find(r => r.key === note.route);
+      assert.ok(file.includes('href="../..' + routePage(route, 'en') + '"'));
+      assert.deepEqual(note.sections.filter(s => s.stop).map(s => s.stop), route.stops);
+    }
+  }
 });

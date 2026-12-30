@@ -4,6 +4,8 @@ import { mkdtemp, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { changes, locations, snapshot, notify, key } from '../scripts/indexnow.mjs';
+import { prepare } from '../scripts/sitemap-dates.mjs';
+import { readSiteConfig } from '../site.config.mjs';
 import { publishSearchFiles } from '../scripts/search-files.mjs';
 import { renderPublicSite } from '../scripts/build-static-pages.mjs';
 
@@ -137,4 +139,31 @@ test('403 triggers one delayed independent verification, without losing unaccept
   assert.equal(writes,1);
   assert.equal(checks,6);
   assert.equal(waits,3);
+});
+
+test('the Actions fallback dates new pages consistently in the main and Chinese sitemaps', async t => {
+  const fallback = readSiteConfig({ GITHUB_ACTIONS: 'true', SITE_ORIGIN: 'https://melbourne-field-guide.pages.dev' });
+  assert.deepEqual(fallback, config);
+  const dir = await fixture(t);
+  await publishSearchFiles(dir, {});
+  const baselineWithChanges = await snapshot(dir, xml);
+  const baseline = { ...baselineWithChanges };
+  const changed = ['/multilingual-walking-tour/', '/field-notes/', '/zh-hans/', '/zh-hant/'];
+  for (const path of changed) delete baseline[origin + path];
+  const client = {
+    accountId: 'a'.repeat(32), apiToken: 'test', bucket: 'test',
+    fetch: async (url, init) => {
+      assert.notEqual(init.method, 'PUT');
+      return url.endsWith('/indexnow-v1.json') ? Response.json(baseline) : new Response(null, {status:404});
+    },
+  };
+  await prepare(dir, '2026-12-26', client);
+  for (const file of ['sitemap.xml', 'sitemap-zh.xml']) {
+    const output = await readFile(join(dir,file), 'utf8');
+    const dated = [...output.matchAll(/<loc>([^<]+)<\/loc><lastmod>2026-12-26<\/lastmod>/g)].map(m => m[1]);
+    const expected = changed.filter(path => file === 'sitemap.xml' || path.startsWith('/zh-'));
+    assert.deepEqual(dated.sort(), expected.map(path => origin + path).sort());
+    assert.doesNotMatch(output, /walk-together/);
+    if (file === 'sitemap.xml') assert.deepEqual(await snapshot(dir, output), baselineWithChanges);
+  }
 });

@@ -1,3 +1,4 @@
+import { notes } from '../content/field-notes.mjs';
 import { publishSearchFiles } from './search-files.mjs';
 import { mp3Seconds } from '../mp3.js';
 import { readFile, access, cp, copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
@@ -23,16 +24,24 @@ if (worker) {
 // repository metadata, tests and tooling live outside the public directories.
 await mkdir(destination, { recursive: true });
 if ((await readdir(destination)).length) throw new Error('The Pages staging directory must be empty.');
+// Only publish the files listed by the current editorial build.
+for (const path of ['index.html', 'notes.css', ...notes.map(note => note.slug + '/index.html')]) {
+  const target = join(destination, 'field-notes', path);
+  await mkdir(dirname(target), { recursive: true });
+  await copyFile(join(root, 'field-notes', path), target);
+}
 const languageDirs = new Set(languages.map(language => language.code));
 const publishedFiles = new Set(['sitemap.xml', 'robots.txt', 'welcome.svg']);
 for (const entry of await readdir(root, { withFileTypes: true })) {
   const { name } = entry;
-  if (entry.isDirectory() && (['assets', 'icons', 'fonts', 'hosts'].includes(name) || languageDirs.has(name))) {
+  if (entry.isDirectory() && (['assets', 'icons', 'fonts', 'hosts', 'walk-together'].includes(name) || languageDirs.has(name))) {
     await cp(join(root, name), join(destination, name), { recursive: true });
   } else if (!name.startsWith('.') && entry.isFile() && (publishedFiles.has(name) || ['.html', '.css', '.js', '.webmanifest'].includes(extname(name)))) {
     await copyFile(join(root, name), join(destination, name));
   }
 }
+await mkdir(join(destination, 'multilingual-walking-tour'), { recursive: true });
+await copyFile(join(root, 'multilingual-walking-tour/index.html'), join(destination, 'multilingual-walking-tour/index.html'));
 await writeFile(join(destination, 'voice-config.js'), 'export const voiceEndpoint = ' + JSON.stringify(worker) + ';\n');
 // Inworld tracks can be synthesized by the worker. ElevenLabs languages are files.
 const staticTracks = allTracks().filter(track => !worker || track.provider !== 'inworld');

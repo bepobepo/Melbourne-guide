@@ -14,6 +14,7 @@ jobs:
   deploy:
     outputs:
       published: ${{ steps.current.outputs.publish }}
+      production: ${{ steps.dates.outputs.production }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -60,6 +61,15 @@ jobs:
           BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
           NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
         run: node scripts/build-voice-pages.mjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/recordings"
+      - name: Date changed sitemap entries for production
+        id: dates
+        if: github.repository == 'bepobepo/Melbourne-guide'
+        run: |
+          # The Pages fallback also builds production canonicals in Actions.
+          if grep -Fq '<loc>https://melbourneguide.app/</loc>' "$RUNNER_TEMP/site/sitemap.xml"; then
+            node scripts/sitemap-dates.mjs "$RUNNER_TEMP/site" "$(git show -s --format=%cI HEAD)"
+            echo "production=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Ensure this is still the current main commit
         id: current
         env:
@@ -104,7 +114,7 @@ jobs:
   indexnow:
     name: Notify IndexNow
     needs: deploy
-    if: needs.deploy.outputs.published == 'true' && github.repository == 'bepobepo/Melbourne-guide'
+    if: needs.deploy.outputs.published == 'true' && needs.deploy.outputs.production == 'true' && github.repository == 'bepobepo/Melbourne-guide'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -133,4 +143,5 @@ jobs:
             echo "Skipping superseded build for $GITHUB_SHA."
             exit 0
           fi
+          node scripts/sitemap-dates.mjs . "$(git show -s --format=%cI HEAD)" --save
           node scripts/indexnow.mjs .
